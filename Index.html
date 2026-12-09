@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>北海道 9天8夜 滑雪美食手帳 (2027/1/2 - 1/10)</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC 與 Zen Maru Gothic 營造柔和手帳感 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 載入 Font Awesome 圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-cream: #f8f5ee;
+      --ink-dark: #2d2926;
+      --coral-pink: #ef8a82;
+      --mint-green: #b5d59c;
+      --sky-blue: #9ecae1;
+      --soft-yellow: #f9e29c;
+      --soft-purple: #d4c4e8;
+      --card-white: #fffdf9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-cream);
+      /* 日式和風青海波紋理 SVG 背景 */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23e5dfd3' stroke-width='1.2'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M10 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M20 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M30 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M-40 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M-30 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M-20 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M-10 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M40 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M50 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M60 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M70 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M0 20a40 40 0 0 1 80 0'/%3E%3Cpath d='M10 20a30 30 0 0 1 60 0'/%3E%3Cpath d='M20 20a20 20 0 0 1 40 0'/%3E%3Cpath d='M30 20a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* 手帳粗黑描邊與立體陰影風格 */
+    .techo-border {
+      border: 2.5px solid var(--ink-dark);
+      box-shadow: 0 3px 0 var(--ink-dark);
+    }
+
+    .techo-border-sm {
+      border: 2px solid var(--ink-dark);
+      box-shadow: 0 2px 0 var(--ink-dark);
+    }
+
+    .techo-pill-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--coral-pink);
+      color: var(--ink-dark);
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 20px;
+      border-radius: 9999px;
+      border: 2.5px solid var(--ink-dark);
+      box-shadow: 0 3px 0 var(--ink-dark);
+      letter-spacing: 0.05em;
+    }
+
+    /* 膠帶貼紙效果 */
+    .washi-tape-blue {
+      position: absolute;
+      top: -11px;
+      left: 22px;
+      width: 68px;
+      height: 20px;
+      background-color: #9ecae1;
+      border: 2px solid var(--ink-dark);
+      border-radius: 5px;
+      transform: rotate(-2deg);
+      z-index: 10;
+    }
+
+    .washi-tape-pink {
+      position: absolute;
+      top: -11px;
+      right: 22px;
+      width: 68px;
+      height: 20px;
+      background-color: #ef8a82;
+      border: 2px solid var(--ink-dark);
+      border-radius: 5px;
+      transform: rotate(2deg);
+      z-index: 10;
+    }
+
+    .washi-tape-yellow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 76px;
+      height: 18px;
+      background-color: #f9e29c;
+      border: 2px solid var(--ink-dark);
+      border-radius: 5px;
+      z-index: 10;
+    }
+
+    /* 隱藏橫向卷軸但保留順暢觸控滑動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 時間軸虛線 */
+    .timeline-line {
+      border-left: 2.5px dashed #8c8276;
+    }
+
+    /* 按鈕點擊回饋 */
+    .btn-press:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-dark);
+    }
+
+    /* 標籤顏色 */
+    .tag-flight { background-color: #dbeafe; color: #1e3a8a; }
+    .tag-ski { background-color: #e0f2fe; color: #0369a1; }
+    .tag-food { background-color: #ffedd5; color: #9a3412; }
+    .tag-bus { background-color: #dcfce7; color: #166534; }
+    .tag-hotel { background-color: #f3e8ff; color: #6b21a8; }
+    .tag-custom { background-color: #fef3c7; color: #92400e; }
+    .tag-included { background-color: #fce7f3; color: #9d174d; }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- 頂部固定導覽列（仿截圖：首頁、航班、行程、待辦、住宿 + 美食口袋） -->
+  <header class="sticky top-0 z-40 bg-[#f8f5ee]/95 backdrop-blur-sm border-b-2 border-[#2d2926]">
+    <div class="max-w-lg mx-auto px-2 py-2.5 flex items-center justify-between gap-1">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-black transition-all bg-[#ef8a82] text-[#2d2926] border-2 border-[#2d2926]">
+        首頁
+      </button>
+      <button onclick="switchTab('flights')" data-tab="flights" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-bold text-[#2d2926] hover:bg-[#efeae0] border-2 border-transparent">
+        航班
+      </button>
+      <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-bold text-[#2d2926] hover:bg-[#efeae0] border-2 border-transparent">
+        行程
+      </button>
+      <button onclick="switchTab('foodbank')" data-tab="foodbank" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-bold text-[#2d2926] hover:bg-[#efeae0] border-2 border-transparent">
+        美食庫
+      </button>
+      <button onclick="switchTab('stays')" data-tab="stays" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-bold text-[#2d2926] hover:bg-[#efeae0] border-2 border-transparent">
+        住宿
+      </button>
+      <button onclick="switchTab('todo')" data-tab="todo" class="nav-btn flex-1 py-1.5 px-1 rounded-full text-xs sm:text-sm font-bold text-[#2d2926] hover:bg-[#efeae0] border-2 border-transparent">
+        待辦
+      </button>
+    </div>
+  </header>
+
+  <!-- 主內容容器（手機優先，桌面置中呈現手帳寬度） -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-6">
+
+    <!-- 頂部旅行標題橫幅（僅在首頁顯示完整資訊） -->
+    <section id="hero-banner" class="bg-[#fffdf9] rounded-3xl p-4 techo-border relative">
+      <div class="washi-tape-yellow"></div>
+      <div class="flex items-start justify-between gap-2 pt-1">
+        <div>
+          <span class="inline-block bg-[#f9e29c] text-xs font-black px-2.5 py-0.5 rounded-full border border-[#2d2926] mb-1">
+            ❄️ 2027 冬季滑雪＆螃蟹美食
+          </span>
+          <h1 class="text-xl font-black tracking-tight text-[#2d2926]">
+            北海道 9天8夜 自由行手帳
+          </h1>
+          <p class="text-xs font-bold text-[#5c5349] mt-0.5">
+            2027/01/02 (六) － 01/10 (日)｜札幌・二世古・函館
+          </p>
+        </div>
+        <button onclick="openBackupModal()" title="備份/重置資料" class="p-2 rounded-2xl bg-[#f3efe6] border-2 border-[#2d2926] text-xs font-bold btn-press">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+      </div>
+      <!-- 快速統計膠囊 -->
+      <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t-2 border-dashed border-[#ded7c8] text-center">
+        <div class="bg-[#b5d59c]/40 rounded-2xl py-1.5 px-1 border border-[#2d2926]">
+          <div class="text-[11px] font-bold text-[#4a443d]">滑雪天數</div>
+          <div class="text-sm font-black">3 天雪場</div>
+        </div>
+        <div class="bg-[#ffedd5] rounded-2xl py-1.5 px-1 border border-[#2d2926]">
+          <div class="text-[11px] font-bold text-[#4a443d]">標記美食</div>
+          <div class="text-sm font-black" id="stat-food-count">14 間口袋</div>
+        </div>
+        <div class="bg-[#fef3c7] rounded-2xl py-1.5 px-1 border border-[#2d2926]">
+          <div class="text-[11px] font-bold text-[#4a443d]">待定彈性</div>
+          <div class="text-sm font-black">1/7 - 1/10</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 1：航班資訊（仿截圖雙色卡片） ==================== -->
+    <section id="section-flights" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="techo-pill-title">
+          <span>✿</span>
+          <span>航班資訊</span>
+          <span>✿</span>
+        </div>
+        <span class="text-xs font-bold text-[#6e6459]">點擊卡片可編輯時間</span>
+      </div>
+
+      <!-- 去程卡片（綠底 + 藍膠帶） -->
+      <div onclick="editFlight('outbound')" class="relative bg-[#b5d59c] rounded-3xl p-5 techo-border cursor-pointer btn-press transition-transform">
+        <div class="washi-tape-blue"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="bg-[#fffdf9] text-xs font-black px-3 py-0.5 rounded-full border-2 border-[#2d2926]">
+            去程
+          </span>
+          <span class="text-xs font-bold bg-[#fffdf9]/70 px-2 py-0.5 rounded-full border border-[#2d2926]">
+            <i class="fa-solid fa-pen text-[10px] mr-1"></i>點擊修改
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xl sm:text-2xl font-black tracking-tight" id="flight-out-title">台灣虎航 IT234</div>
+            <div class="text-sm font-bold mt-1" id="flight-out-date">1/2（六）出發｜桃園 TPE → 新千歲 CTS</div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl sm:text-3xl font-black" id="flight-out-time">待填時刻</div>
+            <div class="text-[11px] font-bold text-[#2d2926]/80" id="flight-out-terminal">新千歲機場</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3.5">
+          <span class="bg-[#fffdf9] text-xs font-bold px-3 py-1 rounded-full border-2 border-[#2d2926]" id="flight-out-bag1">
+            託運 20 公斤
+          </span>
+          <span class="bg-[#fffdf9] text-xs font-bold px-3 py-1 rounded-full border-2 border-[#2d2926]" id="flight-out-bag2">
+            手提 10 公斤
+          </span>
+        </div>
+      </div>
+
+      <!-- 回程卡片（藍底 + 粉紅膠帶） -->
+      <div onclick="editFlight('inbound')" class="relative bg-[#9ecae1] rounded-3xl p-5 techo-border cursor-pointer btn-press transition-transform">
+        <div class="washi-tape-pink"></div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="bg-[#fffdf9] text-xs font-black px-3 py-0.5 rounded-full border-2 border-[#2d2926]">
+            回程
+          </span>
+          <span class="text-xs font-bold bg-[#fffdf9]/70 px-2 py-0.5 rounded-full border border-[#2d2926]">
+            <i class="fa-solid fa-pen text-[10px] mr-1"></i>點擊修改
+          </span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xl sm:text-2xl font-black tracking-tight" id="flight-in-title">星宇航空 JX861</div>
+            <div class="text-sm font-bold mt-1" id="flight-in-date">1/10（日）出發｜函館 HKD → 桃園 TPE</div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl sm:text-3xl font-black" id="flight-in-time">待填時刻</div>
+            <div class="text-[11px] font-bold text-[#2d2926]/80" id="flight-in-terminal">函館機場</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-3.5">
+          <span class="bg-[#fffdf9] text-xs font-bold px-3 py-1 rounded-full border-2 border-[#2d2926]" id="flight-in-bag1">
+            託運 23 公斤
+          </span>
+          <span class="bg-[#fffdf9] text-xs font-bold px-3 py-1 rounded-full border-2 border-[#2d2926]" id="flight-in-bag2">
+            手提 7 公斤
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 2：每日行程（橫向可滑動 DAY 1 ~ DAY 9） ==================== -->
+    <section id="section-itinerary" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="techo-pill-title">
+          <span>✿</span>
+          <span>每日行程</span>
+          <span>✿</span>
+        </div>
+        <button onclick="openItemModal()" class="bg-[#f9e29c] text-xs font-black px-3 py-1.5 rounded-full techo-border-sm btn-press flex items-center gap-1">
+          <i class="fa-solid fa-plus"></i> 新增行程
+        </button>
+      </div>
+
+      <!-- 橫向可滑動 DAY 膠囊按鈕列 -->
+      <div id="day-pills-container" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1.5 px-0.5">
+        <!-- 由 JS 動態渲染 DAY 1 ~ DAY 9 -->
+      </div>
+
+      <!-- 當日總覽標題與快速操作列 -->
+      <div class="bg-[#fffdf9] rounded-2xl p-3.5 techo-border-sm flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div id="current-day-headline" class="font-black text-sm sm:text-base text-[#2d2926]">
+            DAY 1｜1/2（六）抵達札幌，狸小路美食暖身
+          </div>
+          <button onclick="editDayHeadline()" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#f3efe6] border border-[#2d2926] shrink-0">
+            <i class="fa-solid fa-pen"></i>
+          </button>
+        </div>
+        <div class="flex items-center justify-between text-xs text-[#6e6459] pt-1 border-t border-dashed border-[#ded7c8]">
+          <span><i class="fa-solid fa-hand-pointer mr-1"></i>左右滑動下方區塊可切換天數</span>
+          <button onclick="switchTab('foodbank')" class="font-black text-[#d9534f] underline">
+            + 從美食庫挑選加入
+          </button>
+        </div>
+      </div>
+
+      <!-- 當日時間軸行程列表（支援手機左右滑動手勢切換天數） -->
+      <div id="timeline-swipe-area" class="min-h-[320px] space-y-3.5">
+        <!-- 由 JS 動態渲染當日卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 3：標記美食與函館螃蟹口袋庫 ==================== -->
+    <section id="section-foodbank" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="techo-pill-title">
+          <span>✿</span>
+          <span>美食＆景點口袋庫</span>
+          <span>✿</span>
+        </div>
+        <button onclick="openNewPocketModal()" class="bg-[#b5d59c] text-xs font-black px-3 py-1.5 rounded-full techo-border-sm btn-press">
+          <i class="fa-solid fa-plus"></i> 自訂美食
+        </button>
+      </div>
+
+      <p class="text-xs font-bold text-[#5c5349] bg-[#fffdf9] p-3 rounded-2xl border-2 border-[#2d2926]">
+        💡 已收錄你在 Google 地圖標記的<strong>狸小路美食</strong>與<strong>函館螃蟹／朝市名店</strong>！遇到客滿或突發狀況，隨時點「+ 加入行程」排進任一天！
+      </p>
+
+      <!-- 地區篩選按鈕 -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="filterFood('all')" data-filter="all" class="food-filter-btn bg-[#2d2926] text-white text-xs font-black px-3.5 py-1.5 rounded-full border-2 border-[#2d2926] shrink-0">
+          全部 (14)
+        </button>
+        <button onclick="filterFood('sapporo')" data-filter="sapporo" class="food-filter-btn bg-[#fffdf9] text-[#2d2926] text-xs font-black px-3.5 py-1.5 rounded-full border-2 border-[#2d2926] shrink-0">
+          🍜 札幌・狸小路區
+        </button>
+        <button onclick="filterFood('hakodate-crab')" data-filter="hakodate-crab" class="food-filter-btn bg-[#fffdf9] text-[#2d2926] text-xs font-black px-3.5 py-1.5 rounded-full border-2 border-[#2d2926] shrink-0">
+          🦀 函館螃蟹＆名店
+        </button>
+        <button onclick="filterFood('hakodate-morning')" data-filter="hakodate-morning" class="food-filter-btn bg-[#fffdf9] text-[#2d2926] text-xs font-black px-3.5 py-1.5 rounded-full border-2 border-[#2d2926] shrink-0">
+          🦑 函館朝市＆夜景
+        </button>
+      </div>
+
+      <div id="food-bank-list" class="space-y-3">
+        <!-- 由 JS 渲染美食口袋卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 4：住宿資訊（含 1/7-1/10 自定義） ==================== -->
+    <section id="section-stays" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="techo-pill-title">
+          <span>✿</span>
+          <span>住宿安排</span>
+          <span>✿</span>
+        </div>
+        <button onclick="openStayModal()" class="bg-[#f9e29c] text-xs font-black px-3 py-1.5 rounded-full techo-border-sm btn-press">
+          <i class="fa-solid fa-plus"></i> 新增住宿
+        </button>
+      </div>
+
+      <div id="stays-list" class="space-y-4">
+        <!-- 由 JS 渲染住宿卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 區塊 5：行前與滑雪待辦清單 ==================== -->
+    <section id="section-todo" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="techo-pill-title">
+          <span>✿</span>
+          <span>行前待辦＆裝備</span>
+          <span>✿</span>
+        </div>
+        <span class="text-xs font-black bg-[#fffdf9] px-3 py-1 rounded-full border-2 border-[#2d2926]" id="todo-progress">
+          0 / 0 完成
+        </span>
+      </div>
+
+      <!-- 新增待辦輸入框 -->
+      <div class="flex gap-2">
+        <input id="new-todo-input" type="text" placeholder="新增待辦（如：預約 KANIZA 螃蟹）..." class="flex-1 bg-[#fffdf9] rounded-2xl px-3.5 py-2.5 text-sm font-bold techo-border-sm focus:outline-none">
+        <button onclick="addTodo()" class="bg-[#b5d59c] px-4 py-2.5 rounded-2xl font-black text-sm techo-border-sm btn-press shrink-0">
+          新增
+        </button>
+      </div>
+
+      <div id="todo-list" class="space-y-2.5">
+        <!-- 由 JS 渲染待辦事項 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 底部提示 Toast 訊息框（絕不使用 alert） ==================== -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-[#2d2926] text-[#fffdf9] text-xs font-black px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-[#b5d59c]"></i>
+    <span id="toast-msg">已複製地址</span>
+  </div>
+
+  <!-- ==================== Modal 1：新增 / 編輯行程卡片 ==================== -->
+  <div id="item-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#fffdf9] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 techo-border max-h-[90vh] overflow-y-auto space-y-3.5">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2.5">
+        <h3 class="font-black text-lg" id="item-modal-title">編輯行程卡片</h3>
+        <button onclick="closeModal('item-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-item-id">
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-black mb-1">日期天數</label>
+          <select id="edit-item-day" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+            <option value="1">DAY 1 (1/2 六)</option>
+            <option value="2">DAY 2 (1/3 日)</option>
+            <option value="3">DAY 3 (1/4 一)</option>
+            <option value="4">DAY 4 (1/5 二)</option>
+            <option value="5">DAY 5 (1/6 三)</option>
+            <option value="6">DAY 6 (1/7 四・待定)</option>
+            <option value="7">DAY 7 (1/8 五・待定)</option>
+            <option value="8">DAY 8 (1/9 六・待定)</option>
+            <option value="9">DAY 9 (1/10 日)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">時間區段</label>
+          <input id="edit-item-time" type="text" placeholder="例：18:30 或 下午" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-xs font-black mb-1">分類標籤</label>
+          <select id="edit-item-tag" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+            <option value="美食">🍜 美食（自理）</option>
+            <option value="滑雪">⛷️ 滑雪課程/雪場</option>
+            <option value="交通">🚌 接駁/JR/移動</option>
+            <option value="飛機">✈️ 航班/機場</option>
+            <option value="住宿">🏨 飯店/Check-in</option>
+            <option value="包餐">🍽️ 飯店已包餐食</option>
+            <option value="自定義">✏️ 待定/自定義景點</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">費用說明</label>
+          <input id="edit-item-cost" type="text" placeholder="例：自理 / 飯店已包" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-black mb-1">行程／餐廳標題</label>
+        <input id="edit-item-title" type="text" placeholder="輸入地點或活動名稱" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+
+      <div>
+        <label class="block text-xs font-black mb-1">導航地址（點擊可一鍵複製）</label>
+        <input id="edit-item-address" type="text" placeholder="日本〒..." class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+
+      <div>
+        <label class="block text-xs font-black mb-1">周邊停車資訊</label>
+        <input id="edit-item-parking" type="text" placeholder="例：周邊設有付費停車場" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+
+      <div>
+        <label class="block text-xs font-black mb-1">行程筆記／突發狀況備案</label>
+        <textarea id="edit-item-note" rows="2" placeholder="輸入營業時間提醒、公休日或雨雪備案..." class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]"></textarea>
+      </div>
+
+      <div class="flex gap-2 pt-2">
+        <button id="delete-item-btn" onclick="deleteCurrentItem()" class="hidden px-4 py-2.5 rounded-2xl bg-[#ef8a82] font-black text-sm techo-border-sm btn-press">
+          刪除
+        </button>
+        <button onclick="saveItem()" class="flex-1 py-2.5 rounded-2xl bg-[#b5d59c] font-black text-sm techo-border-sm btn-press">
+          儲存變更
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2：編輯航班資訊 ==================== -->
+  <div id="flight-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] w-full max-w-md rounded-3xl p-5 techo-border space-y-3">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2">
+        <h3 class="font-black text-lg" id="flight-modal-title">編輯航班資訊</h3>
+        <button onclick="closeModal('flight-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+      <input type="hidden" id="edit-flight-type">
+      <div>
+        <label class="block text-xs font-black mb-1">航空公司與班號</label>
+        <input id="edit-flight-airline" type="text" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">日期與航線</label>
+        <input id="edit-flight-route" type="text" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-black mb-1">起飛/抵達時間</label>
+          <input id="edit-flight-time" type="text" placeholder="例：11:55 - 16:40" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">航廈/備註</label>
+          <input id="edit-flight-terminal" type="text" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-black mb-1">託運行李</label>
+          <input id="edit-flight-bag1" type="text" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">手提行李</label>
+          <input id="edit-flight-bag2" type="text" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+      <button onclick="saveFlight()" class="w-full py-2.5 rounded-2xl bg-[#b5d59c] font-black text-sm techo-border-sm btn-press mt-2">
+        儲存航班資訊
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 3：編輯／新增住宿（含 1/7-1/10 待定） ==================== -->
+  <div id="stay-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#fffdf9] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 techo-border space-y-3 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2">
+        <h3 class="font-black text-lg" id="stay-modal-title">編輯住宿資訊</h3>
+        <button onclick="closeModal('stay-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+      <input type="hidden" id="edit-stay-id">
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-black mb-1">入住日期區間</label>
+          <input id="edit-stay-dates" type="text" placeholder="例：1/7 - 1/10 (3晚)" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">餐食包含狀況</label>
+          <input id="edit-stay-meals" type="text" placeholder="例：不含餐 / 含早餐" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">飯店名稱</label>
+        <input id="edit-stay-name" type="text" placeholder="輸入函館飯店名稱..." class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-black mb-1">預訂房型</label>
+          <input id="edit-stay-room" type="text" placeholder="例：雙床房" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">住宿費用</label>
+          <input id="edit-stay-cost" type="text" placeholder="依訂房方案為準" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">飯店地址</label>
+        <input id="edit-stay-address" type="text" placeholder="日本〒..." class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">停車場資訊</label>
+        <input id="edit-stay-parking" type="text" placeholder="例：飯店附設收費停車場" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button id="delete-stay-btn" onclick="deleteStay()" class="hidden px-4 py-2.5 rounded-2xl bg-[#ef8a82] font-black text-sm techo-border-sm btn-press">
+          刪除
+        </button>
+        <button onclick="saveStay()" class="flex-1 py-2.5 rounded-2xl bg-[#b5d59c] font-black text-sm techo-border-sm btn-press">
+          儲存住宿
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 4：將口袋美食加入指定天數 ==================== -->
+  <div id="assign-food-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] w-full max-w-md rounded-3xl p-5 techo-border space-y-3">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2">
+        <h3 class="font-black text-base">加入哪一天的行程？</h3>
+        <button onclick="closeModal('assign-food-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+      <div id="assign-food-preview" class="bg-[#ffedd5] p-3 rounded-2xl border-2 border-[#2d2926] text-xs font-bold"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-black mb-1">選擇天數</label>
+          <select id="assign-day-select" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+            <option value="1">DAY 1 (1/2 六・札幌)</option>
+            <option value="2">DAY 2 (1/3 日・札幌)</option>
+            <option value="3">DAY 3 (1/4 一・二世古)</option>
+            <option value="4">DAY 4 (1/5 二・回札幌)</option>
+            <option value="5">DAY 5 (1/6 三・往函館)</option>
+            <option value="6" selected>DAY 6 (1/7 四・函館)</option>
+            <option value="7">DAY 7 (1/8 五・函館)</option>
+            <option value="8">DAY 8 (1/9 六・函館)</option>
+            <option value="9">DAY 9 (1/10 日・返台)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-black mb-1">預計時段</label>
+          <input id="assign-time-input" type="text" value="18:30 晚餐" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+        </div>
+      </div>
+      <button onclick="confirmAssignFood()" class="w-full py-2.5 rounded-2xl bg-[#ef8a82] font-black text-sm techo-border-sm btn-press">
+        確認加入行程！
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 5：新增自訂美食至口袋庫 ==================== -->
+  <div id="new-pocket-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] w-full max-w-md rounded-3xl p-5 techo-border space-y-3">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2">
+        <h3 class="font-black text-lg">新增自訂口袋美食/景點</h3>
+        <button onclick="closeModal('new-pocket-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">區域分類</label>
+        <select id="pocket-area" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+          <option value="sapporo">札幌・狸小路區</option>
+          <option value="hakodate-crab">函館螃蟹＆名店</option>
+          <option value="hakodate-morning">函館朝市＆夜景</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">店名／景點名稱</label>
+        <input id="pocket-name" type="text" placeholder="輸入店名" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">導航地址</label>
+        <input id="pocket-address" type="text" placeholder="日本〒..." class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <div>
+        <label class="block text-xs font-black mb-1">營業時間 / 備註</label>
+        <input id="pocket-note" type="text" placeholder="例：週三公休、建議預約" class="w-full bg-[#f8f5ee] rounded-xl px-3 py-2 text-sm font-bold border-2 border-[#2d2926]">
+      </div>
+      <button onclick="saveNewPocket()" class="w-full py-2.5 rounded-2xl bg-[#b5d59c] font-black text-sm techo-border-sm btn-press">
+        加入口袋庫
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 6：資料備份與重置 ==================== -->
+  <div id="backup-modal" class="fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] w-full max-w-md rounded-3xl p-5 techo-border space-y-3">
+      <div class="flex items-center justify-between border-b-2 border-[#2d2926] pb-2">
+        <h3 class="font-black text-lg">手帳資料管理</h3>
+        <button onclick="closeModal('backup-modal')" class="w-8 h-8 rounded-full bg-[#f3efe6] border-2 border-[#2d2926] font-black">✕</button>
+      </div>
+      <p class="text-xs font-bold text-[#5c5349]">
+        所有自定義修改都會自動儲存在此手機瀏覽器中。你也可以複製 JSON 備份傳給旅伴，或一鍵還原預設行程。
+      </p>
+      <button onclick="exportTripJson()" class="w-full py-2.5 rounded-2xl bg-[#9ecae1] font-black text-sm techo-border-sm btn-press">
+        <i class="fa-solid fa-copy mr-1"></i> 複製行程備份文字（傳給旅伴）
+      </button>
+      <button onclick="resetAllData()" class="w-full py-2.5 rounded-2xl bg-[#ef8a82] font-black text-sm techo-border-sm btn-press">
+        <i class="fa-solid fa-rotate-left mr-1"></i> 還原成初始預設行程
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 初始預設資料庫 ====================
+    const STORAGE_KEY = 'hokkaido_techo_2027_v1';
+
+    const DEFAULT_DATA = {
+      selectedDay: 1,
+      flights: {
+        outbound: {
+          airline: '台灣虎航 IT234',
+          route: '1/2（六）出發｜桃園 TPE → 新千歲 CTS',
+          time: '依班表',
+          terminal: '新千歲機場 (CTS)',
+          bag1: '託運 20 公斤',
+          bag2: '手提 10 公斤'
+        },
+        inbound: {
+          airline: '星宇航空 JX861',
+          route: '1/10（日）出發｜函館 HKD → 桃園 TPE',
+          time: '依班表',
+          terminal: '函館機場 (HKD)',
+          bag1: '託運 23 公斤',
+          bag2: '手提 7 公斤'
+        }
+      },
+      dayHeadlines: {
+        1: 'DAY 1｜1/2（六）抵達札幌，狸小路美食暖身',
+        2: 'DAY 2｜1/3（日）09:30–15:30 札幌國際滑雪場教練課',
+        3: 'DAY 3｜1/4（一）07:45 搭巴士往二世古，半日滑雪',
+        4: 'DAY 4｜1/5（二）二世古半日滑雪，15:55 返抵札幌',
+        5: 'DAY 5｜1/6（三）札幌美食收尾，移動往函館吃螃蟹',
+        6: 'DAY 6｜1/7（四）【待定】函館市區＆螃蟹大餐',
+        7: 'DAY 7｜1/8（五）【待定】函館朝市＆函館山夜景',
+        8: 'DAY 8｜1/9（六）【待定】函館深度＆彈性緩衝日',
+        9: 'DAY 9｜1/10（日）函館採買收尾 → 函館機場返台'
+      },
+      daysMeta: [
+        { day: 1, label: 'DAY 1', dateStr: '1/2 (六)' },
+        { day: 2, label: 'DAY 2', dateStr: '1/3 (日)' },
+        { day: 3, label: 'DAY 3', dateStr: '1/4 (一)' },
+        { day: 4, label: 'DAY 4', dateStr: '1/5 (二)' },
+        { day: 5, label: 'DAY 5', dateStr: '1/6 (三)' },
+        { day: 6, label: 'DAY 6', dateStr: '1/7 (四)' },
+        { day: 7, label: 'DAY 7', dateStr: '1/8 (五)' },
+        { day: 8, label: 'DAY 8', dateStr: '1/9 (六)' },
+        { day: 9, label: 'DAY 9', dateStr: '1/10 (日)' }
+      ],
+      items: [
+        // DAY 1
+        {
+          id: 'd1-1', day: 1, time: '下午抵達', tag: '飛機',
+          title: '虎航 IT234 抵達新千歲機場',
+          cost: '機票費用依購票方案為準',
+          address: '日本〒066-0012 北海道千歲市美々987-22',
+          parking: '機場附設大型收費停車場（依停車時數/日計費）',
+          note: '入境領取行李後，搭乘 JR 快速 Airport 號或機場巴士前往札幌市區。'
+        },
+        {
+          id: 'd1-2', day: 1, time: '16:00', tag: '住宿',
+          title: '入住 Keio Plaza Hotel Sapporo（連住2晚）',
+          cost: '房費依訂房方案為準（不含餐）',
+          address: '日本〒060-0005 北海道札幌市中央區北5條西7丁目2番地1',
+          parking: '飯店提供付費停車場，參考約 ¥2,000/日（依現場公告為準）',
+          note: '房型：Standard Double Room（1/2 - 1/4）。'
+        },
+        {
+          id: 'd1-3', day: 1, time: '18:30', tag: '美食',
+          title: '狸小路商店街逛街＆標記美食晚餐（自理）',
+          cost: '餐飲自理（依店家菜單計價）',
+          address: '日本〒060-0062 北海道札幌市中央區南2・3條西1～7丁目',
+          parking: '周邊設有多處付費平面/立體停車場，無專屬免費停車場',
+          note: '推薦首日選「札幌拉麵 輝風 薄野店」或「牡蠣屋 Wine&Sake 居酒屋」。若班機延誤可改飯店周邊簡餐。'
+        },
+
+        // DAY 2
+        {
+          id: 'd2-1', day: 2, time: '09:30 - 15:30', tag: '滑雪',
+          title: '札幌國際滑雪場・全日教練課',
+          cost: '2026-27通常季成人1日纜車券參考¥7,000（網購¥6,700）、4小時券¥6,500、IC卡押金¥500；教練課依預約方案',
+          address: '日本〒061-2301 北海道札幌市南區定山溪937番地先',
+          parking: '雪場設有大型停車場（參考約1,850車位，收費/免費依雪場當季公告）',
+          note: '請提早抵達雪場完成報到與租借裝備，午休依教練安排。'
+        },
+        {
+          id: 'd2-2', day: 2, time: '18:30', tag: '美食',
+          title: '札幌晚間自由配：Ougi 串燒 或 KANIZA 螃蟹吃到飽',
+          cost: '餐飲自理（依店家方案/單點計價）',
+          address: '日本〒064-0804 北海道札幌市中央區南4條西2丁目10-1 南4西2ビル 9F',
+          parking: '薄野商圈無專屬免費停車場，鄰近有多處收費停車場',
+          note: '突發備案：若滑雪後體力透支，可於「美食庫」一鍵替換為營業至凌晨的輝風拉麵或外帶回房。'
+        },
+
+        // DAY 3
+        {
+          id: 'd3-1', day: 3, time: '07:45 - 11:50', tag: '交通',
+          title: 'Hokkaido Resort Liner【#501 Sapporo → Niseko】',
+          cost: '巴士車資依預約票價為準',
+          address: '日本〒060-0005 北海道札幌市中央區北5條西7丁目2番地1',
+          parking: '上車地點為 Keio Plaza Hotel Sapporo 集合處',
+          note: '請務必於 07:30 前完成退房並至大廳集合處候車，11:50 抵達北方飯店。'
+        },
+        {
+          id: 'd3-2', day: 3, time: '12:00 - 16:30', tag: '滑雪',
+          title: '抵達 Niseko Northern Resort Annupuri＆下午半日滑雪',
+          cost: '雪票與裝備依現場/方案為準',
+          address: '日本〒048-1511 北海道虻田郡二世古町ニセコ480-1',
+          parking: '度假村提供停車設施（詳情依訂房與冬季方案為準）',
+          note: '先寄放行李並辦理入住（標準雙床悠閒假期版），享受二世古粉雪半日滑行。'
+        },
+        {
+          id: 'd3-3', day: 3, time: '18:30', tag: '包餐',
+          title: '飯店晚餐（住宿方案已包）',
+          cost: '住宿方案已包含（額外酒水另計）',
+          address: '日本〒048-1511 北海道虻田郡二世古町ニセコ480-1',
+          parking: '同度假村設施',
+          note: '今晚無需煩惱餐廳，餐後可享受度假村溫泉放鬆肌肉。'
+        },
+
+        // DAY 4
+        {
+          id: 'd4-1', day: 4, time: '07:30 - 12:00', tag: '包餐',
+          title: '飯店早餐（已包）＆二世古晨間半日滑雪',
+          cost: '早餐已包含於住宿方案中',
+          address: '日本〒048-1511 北海道虻田郡二世古町ニセコ480-1',
+          parking: '同度假村設施',
+          note: '享用飯店早餐後進行上午半日滑雪，留意退房與歸還雪具時間。'
+        },
+        {
+          id: 'd4-2', day: 4, time: '15:55 - 19:45', tag: '交通',
+          title: '搭乘 504 巴士【Niseko → Sapporo】返回札幌',
+          cost: '巴士車資依預約票價為準',
+          address: '日本〒048-1511 北海道虻田郡二世古町ニセコ480-1',
+          parking: '15:55 北方飯店上車 → 19:05–19:45 抵達 Keio Plaza Hotel 下車',
+          note: '下車後辦理 Keio Plaza Hotel Sapporo 入住（1/5 - 1/6 晚）。'
+        },
+        {
+          id: 'd4-3', day: 4, time: '20:15', tag: '美食',
+          title: '回札幌晚餐（自理）：海膽專門店 世壱屋 或 輝風拉麵',
+          cost: '餐飲自理（依店家菜單計價）',
+          address: '日本〒060-0052 北海道札幌市中央區南2條東1丁目1-5',
+          parking: '無專屬免費停車場，周邊設有付費停車場',
+          note: '注意：世壱屋週四、週日僅營業至16:00，今天1/5為週二有晚間營業！若巴士遇雪延誤可改吃宵夜場。'
+        },
+
+        // DAY 5
+        {
+          id: 'd5-1', day: 5, time: '11:30', tag: '美食',
+          title: '札幌美食補齊（自理・可自定義替換）',
+          cost: '餐飲自理',
+          address: '日本〒060-0062 北海道札幌市中央區南2・3條西1～7丁目',
+          parking: '周邊付費停車場',
+          note: '可從美食庫挑選前幾天還沒吃到的狸小路標記店（世壱屋 / 牡蠣屋 / Ougi / KANIZA）。'
+        },
+        {
+          id: 'd5-2', day: 5, time: '下午', tag: '交通',
+          title: '啟程移動前往函館（經沿海線／JR 特急北斗號）',
+          cost: 'JR 車資依購票艙等為準',
+          address: '日本〒047-0261 北海道小樽市錢函2丁目2',
+          parking: '錢函車站參考地址（周邊設有付費停車場/路邊停車格，依現場公告）',
+          note: '搭乘 JR 特急北斗號前往函館（約 3.5～4 小時），抵達後入住函館飯店。'
+        },
+        {
+          id: 'd5-3', day: 5, time: '19:00', tag: '美食',
+          title: '函館首晚螃蟹海鮮（自理）：かに幸 或 くらぶはうす',
+          cost: '餐飲自理（依螃蟹/海鮮料理計價）',
+          address: '日本〒040-0064 北海道函館市大手町9-10',
+          parking: '無專屬免費停車場，周邊設有付費停車場',
+          note: 'はこだて海鮮料理 かに幸（16:00–23:00，週一公休，1/6週三有營業）。'
+        },
+
+        // DAY 6 (待定可自定義)
+        {
+          id: 'd6-1', day: 6, time: '全天彈性', tag: '自定義',
+          title: '【待定｜點擊編輯】函館市區散步＆螃蟹大餐',
+          cost: '自定義預算',
+          address: '日本〒040-0043 北海道函館市寶來町10-11',
+          parking: '壽喜燒 阿さ利本店設有停車位或鄰近收費停車場（車位有限）',
+          note: '點此卡片可修改成你想去的函館景點（如五稜郭、金森紅磚倉庫），或從美食庫加入「壽喜燒 阿さ利本店（週三公休）」、「和牛・蟹・海鮮 遊膳（週五六營業）」。'
+        },
+
+        // DAY 7 (待定可自定義)
+        {
+          id: 'd7-1', day: 7, time: '08:30', tag: '美食',
+          title: '【推薦配置】函館朝市巡禮＆海鮮丼早午餐',
+          cost: '市場入場免費，餐飲依攤位計價',
+          address: '日本〒040-0063 北海道函館市若松町9-22',
+          parking: '函館朝市周邊設有多處收費停車場（依現場公告為準）',
+          note: '標記口袋店：函館朝市廣場、駅二市場、北遊、㈲稲場魚介苑（どんぶり横丁內）。可隨時編輯時間。'
+        },
+        {
+          id: 'd7-2', day: 7, time: '17:30', tag: '自定義',
+          title: '【待定｜點擊編輯】函館山夜景＆Restaurant Genova',
+          cost: '餐點依菜單計價；纜車/交通費另計',
+          address: '日本〒040-0054 北海道函館市元町19-7 函館山展望台2F',
+          parking: '冬季函館山山頂停車場常有交通管制，建議搭乘纜車或接駁巴士上山',
+          note: '若遇暴雪或纜車停駛，可一鍵改為市區螃蟹居酒屋行程。'
+        },
+
+        // DAY 8 (待定可自定義)
+        {
+          id: 'd8-1', day: 8, time: '全天彈性', tag: '自定義',
+          title: '【待定｜點擊編輯】函館深度遊＆標記美食補齊日',
+          cost: '自定義預算',
+          address: '日本〒040-0011 北海道函館市本町32-9',
+          parking: '本町一帶多為付費停車場',
+          note: '預留作為整趟旅程緩衝日！可補吃「和牛・蟹・海鮮 遊膳」或採買伴手禮，隨時點擊「+ 新增行程」擴充。'
+        },
+
+        // DAY 9
+        {
+          id: 'd9-1', day: 9, time: '10:00', tag: '自定義',
+          title: '函館市區最後採買＆午餐（自理・可自定義）',
+          cost: '餐飲與伴手禮自理',
+          address: '日本〒040-0063 北海道函館市若松町9-19',
+          parking: '周邊付費停車場',
+          note: '退房後整理戰利品，把握時間享用函館最後一頓海鮮或湯咖哩/拉麵。'
+        },
+        {
+          id: 'd9-2', day: 9, time: '下午返台', tag: '飛機',
+          title: '前往函館機場 → 搭乘星宇航空 JX861 返回桃園',
+          cost: '機票費用依購票方案為準',
+          address: '日本〒042-0952 北海道函館市高松町511',
+          parking: '函館機場設有收費停車場（依停車時數/日計費）',
+          note: '建議起飛前 2.5 小時抵達函館機場辦理報到與免稅品確認。'
+        }
+      ],
+      foodBank: [
+        {
+          id: 'fb-1', area: 'sapporo', areaLabel: '札幌・狸小路區',
+          name: 'All you can eat crab KANIZA Sapporo',
+          cost: '螃蟹吃到飽方案計價（依時段/等級為準）',
+          address: '日本〒064-0804 北海道札幌市中央區南4條西2丁目10-1 南4西2ビル 9F',
+          parking: '大樓無獨立免費停車場，鄰近薄野/狸小路有多處付費停車場',
+          note: '主打螃蟹吃到飽，適合排在札幌市區晚餐時段，建議事先訂位。'
+        },
+        {
+          id: 'fb-2', area: 'sapporo', areaLabel: '札幌・狸小路區',
+          name: '海膽專門店 世壱屋 札幌南二條店',
+          cost: '海膽丼與單點依店內菜單計價',
+          address: '日本〒060-0052 北海道札幌市中央區南2條東1丁目1-5',
+          parking: '無專屬免費停車場，周邊設有付費停車場',
+          note: '⚠️ 留意營業時間：週四、週日僅營業至 16:00；週一～三、週五～六分午晚兩時段。'
+        },
+        {
+          id: 'fb-3', area: 'sapporo', areaLabel: '札幌・狸小路區',
+          name: '札幌拉麵 輝風 薄野店',
+          cost: '拉麵依碗計價（約千日圓上下起跳）',
+          address: '日本〒064-0805 北海道札幌市中央區南5條西3丁目1 1F',
+          parking: '薄野商圈無專屬免費停車場，可停鄰近收費停車場',
+          note: '✨ 營業至凌晨，最適合滑雪晚歸或二世古巴士 19:45 回到札幌後的晚餐/宵夜備案！'
+        },
+        {
+          id: 'fb-4', area: 'sapporo', areaLabel: '札幌・狸小路區',
+          name: '牡蠣屋 Wine&Sake 居酒屋',
+          cost: '牡蠣料理與酒水單點計價',
+          address: '日本〒060-0063 北海道札幌市中央區南3條西3丁目3 Gダイニングビル 7階',
+          parking: '無專屬免費停車場，周邊有付費停車格/停車場',
+          note: '主打新鮮牡蠣與清酒/葡萄酒搭配，位於狸小路旁大樓 7 樓。'
+        },
+        {
+          id: 'fb-5', area: 'sapporo', areaLabel: '札幌・狸小路區',
+          name: 'Ougi（日式串燒）',
+          cost: '串燒與飲品單點計價',
+          address: '日本〒064-0807 北海道札幌市中央區南7條西4丁目2-3 LC5番館 2F',
+          parking: '無專屬免費停車場，周邊設有付費停車場',
+          note: '日式串燒居酒屋，營業至深夜，適合札幌晚間小酌。'
+        },
+        {
+          id: 'fb-6', area: 'hakodate-crab', areaLabel: '函館螃蟹＆名店',
+          name: 'はこだて海鮮料理 かに幸',
+          cost: '螃蟹與海鮮套餐/單點計價',
+          address: '日本〒040-0064 北海道函館市大手町9-10',
+          parking: '無專屬免費停車場，周邊設有付費停車場',
+          note: '⚠️ 週一公休，週二至週日 16:00–23:00 營業，適合函館晚餐吃螃蟹。'
+        },
+        {
+          id: 'fb-7', area: 'hakodate-crab', areaLabel: '函館螃蟹＆名店',
+          name: 'カニ料理&海鮮居酒屋 くらぶはうす',
+          cost: '螃蟹料理與居酒屋單點計價',
+          address: '日本〒040-0035 北海道函館市松風町7-5',
+          parking: '周邊設有付費停車場（依現場標示為準）',
+          note: '傍晚至晚間營業的螃蟹料理＆海鮮居酒屋，適合函館晚餐。'
+        },
+        {
+          id: 'fb-8', area: 'hakodate-crab', areaLabel: '函館螃蟹＆名店',
+          name: '和牛・蟹・海鮮 遊膳',
+          cost: '套餐或單點價位依菜單為準',
+          address: '日本〒040-0011 北海道函館市本町32-9',
+          parking: '本町一帶多為付費停車場，無專屬免費停車場',
+          note: '⚠️ 營業日較特別（主要為週五、週六晚間營業），適合排在 1/8(五) 或 1/9(六) 晚餐！'
+        },
+        {
+          id: 'fb-9', area: 'hakodate-crab', areaLabel: '函館螃蟹＆名店',
+          name: '壽喜燒 阿さ利本店',
+          cost: '壽喜燒套餐/肉品依等級計價',
+          address: '日本〒040-0043 北海道函館市寶來町10-11',
+          parking: '店家設有停車位或鄰近收費停車場（車位有限）',
+          note: '⚠️ 週三公休，其餘日分午晚兩段營業。函館百年老字號壽喜燒，建議提前預約。'
+        },
+        {
+          id: 'fb-10', area: 'hakodate-morning', areaLabel: '函館朝市＆夜景',
+          name: '函館朝市廣場',
+          cost: '逛市場免費，餐飲與海產依店家標價',
+          address: '日本〒040-0063 北海道函館市若松町9-22',
+          parking: '函館朝市周邊設有多處收費停車場',
+          note: '函館必訪早市區域，適合安排早餐或早午餐品嚐現煮螃蟹與海鮮。'
+        },
+        {
+          id: 'fb-11', area: 'hakodate-morning', areaLabel: '函館朝市＆夜景',
+          name: '函館朝市 駅二市場',
+          cost: '入場免費，餐飲與漁獲依攤位計價',
+          address: '日本〒040-0063 北海道函館市若松町9-19',
+          parking: '周邊有多處收費停車場',
+          note: '早晨至午後營業，著名的釣烏賊體驗與海鮮攤位集中於此。'
+        },
+        {
+          id: 'fb-12', area: 'hakodate-morning', areaLabel: '函館朝市＆夜景',
+          name: '北遊（サクラ観光市場）',
+          cost: '依店家餐點與商品標價為準',
+          address: '日本〒040-0064 北海道函館市大手町22-2 サクラ観光市場',
+          parking: '市場周邊設有收費停車場',
+          note: '清晨至中午時段營業，可作為函館早午餐或海鮮採買選項。'
+        },
+        {
+          id: 'fb-13', area: 'hakodate-morning', areaLabel: '函館朝市＆夜景',
+          name: '㈲稲場魚介苑（どんぶり横丁內）',
+          cost: '海鮮丼與海產料理依菜單計價',
+          address: '日本〒040-0063 北海道函館市若松町9-15 函館朝市どんぶり横丁內',
+          parking: '朝市周邊有多處付費停車場',
+          note: '位於函館朝市蓋飯橫丁內，適合早午餐大啖海鮮丼。'
+        },
+        {
+          id: 'fb-14', area: 'hakodate-morning', areaLabel: '函館朝市＆夜景',
+          name: 'Restaurant Genova（函館山展望台2F）',
+          cost: '餐點依菜單計價；另須留意函館山纜車/交通費',
+          address: '日本〒040-0054 北海道函館市元町19-7 函館山展望台2F',
+          parking: '冬季函館山山頂停車場常有交通管制限制一般車輛通行，建議搭纜車上山',
+          note: '位於函館山展望台 2 樓，可邊欣賞百萬夜景邊用餐。'
+        }
+      ],
+      stays: [
+        {
+          id: 'stay-1',
+          dates: '1/2（六）－ 1/4（一）｜2晚',
+          name: 'Keio Plaza Hotel Sapporo（札幌京王廣場飯店）',
+          room: 'Standard Double Room',
+          meals: '不含餐（自理）',
+          cost: '依訂房方案為準',
+          address: '日本〒060-0005 北海道札幌市中央區北5條西7丁目2番地1',
+          parking: '飯店提供付費停車場，參考約 ¥2,000/日（依現場與訂房方案為準）',
+          isPending: false
+        },
+        {
+          id: 'stay-2',
+          dates: '1/4（一）－ 1/5（二）｜1晚',
+          name: 'Niseko Northern Resort An’nupuri',
+          room: '標準雙床悠閒假期版',
+          meals: '✨ 已含 1/4 晚餐 ＋ 1/5 早餐',
+          cost: '依訂房方案為準',
+          address: '日本〒048-1511 北海道虻田郡二世古町ニセコ480-1',
+          parking: '度假村提供停車設施（詳情依訂房與冬季方案為準）',
+          isPending: false
+        },
+        {
+          id: 'stay-3',
+          dates: '1/5（二）－ 1/6（三）｜1晚',
+          name: 'Keio Plaza Hotel Sapporo（札幌京王廣場飯店）',
+          room: 'Standard Double Room',
+          meals: '不含餐（自理）',
+          cost: '依訂房方案為準',
+          address: '日本〒060-0005 北海道札幌市中央區北5條西7丁目2番地1',
+          parking: '飯店提供付費停車場，參考約 ¥2,000/日',
+          isPending: false
+        },
+        {
+          id: 'stay-4',
+          dates: '1/6（三）或 1/7（四）－ 1/10（日）｜待定自定義',
+          name: '【待定住宿】點擊此卡片自行輸入函館飯店',
+          room: '待填入房型',
+          meals: '待確認餐食',
+          cost: '依實際訂房為準',
+          address: '日本〒040-0063 北海道函館市若松町周邊（待填入）',
+          parking: '待確認飯店停車資訊',
+          isPending: true
+        }
+      ],
+      todos: [
+        { id: 't1', text: '確認虎航 IT234（1/2）與星宇 JX861（1/10）起飛時間與行李額度', done: false },
+        { id: 't2', text: '1/3 札幌國際滑雪場教練課（09:30–15:30）預約憑證與雪具租借確認', done: false },
+        { id: 't3', text: '1/4 07:45 Hokkaido Resort Liner #501 乘車憑證列印/存手機', done: false },
+        { id: 't4', text: '1/5 15:55 Niseko → Sapporo 504 巴士乘車憑證確認', done: false },
+        { id: 't5', text: '預訂 1/6 或 1/7 – 1/10 函館住宿並填入「住宿」分頁', done: false },
+        { id: 't6', text: '預約札幌 KANIZA 螃蟹吃到飽 / 函館螃蟹餐廳（かに幸 / 遊膳）', done: false },
+        { id: 't7', text: '填寫 Visit Japan Web（入境審查＆海關申報 QR Code）', done: false },
+        { id: 't8', text: '冬季滑雪裝備：雪鏡、防水手套、面罩、厚雪襪、暖暖包、防滑鞋套', done: false }
+      ]
+    };
+
+    // 載入或初始化狀態
+    let appState = loadState();
+    let currentFoodFilter = 'all';
+    let assigningFoodId = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('無法讀取 localStorage，使用預設資料', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('儲存失敗', e);
+      }
+    }
+
+    // ==================== 分頁導覽切換 ====================
+    function switchTab(tabName) {
+      // 更新導覽按鈕樣式
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-[#ef8a82]', 'font-black', 'border-[#2d2926]');
+          btn.classList.remove('font-bold', 'border-transparent');
+        } else {
+          btn.classList.remove('bg-[#ef8a82]', 'font-black', 'border-[#2d2926]');
+          btn.classList.add('font-bold', 'border-transparent');
+        }
+      });
+
+      const hero = document.getElementById('hero-banner');
+      const secFlights = document.getElementById('section-flights');
+      const secItinerary = document.getElementById('section-itinerary');
+      const secFoodbank = document.getElementById('section-foodbank');
+      const secStays = document.getElementById('section-stays');
+      const secTodo = document.getElementById('section-todo');
+
+      // 先全部隱藏
+      [hero, secFlights, secItinerary, secFoodbank, secStays, secTodo].forEach(el => el.classList.add('hidden'));
+
+      if (tabName === 'home') {
+        // 首頁像截圖一樣同時展示航班資訊＋每日行程
+        hero.classList.remove('hidden');
+        secFlights.classList.remove('hidden');
+        secItinerary.classList.remove('hidden');
+      } else if (tabName === 'flights') {
+        secFlights.classList.remove('hidden');
+      } else if (tabName === 'itinerary') {
+        secItinerary.classList.remove('hidden');
+      } else if (tabName === 'foodbank') {
+        secFoodbank.classList.remove('hidden');
+        renderFoodBank();
+      } else if (tabName === 'stays') {
+        secStays.classList.remove('hidden');
+        renderStays();
+      } else if (tabName === 'todo') {
+        secTodo.classList.remove('hidden');
+        renderTodos();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 渲染航班卡片 ====================
+    function renderFlights() {
+      const out = appState.flights.outbound;
+      const inn = appState.flights.inbound;
+
+      document.getElementById('flight-out-title').textContent = out.airline;
+      document.getElementById('flight-out-date').textContent = out.route;
+      document.getElementById('flight-out-time').textContent = out.time;
+      document.getElementById('flight-out-terminal').textContent = out.terminal;
+      document.getElementById('flight-out-bag1').textContent = out.bag1;
+      document.getElementById('flight-out-bag2').textContent = out.bag2;
+
+      document.getElementById('flight-in-title').textContent = inn.airline;
+      document.getElementById('flight-in-date').textContent = inn.route;
+      document.getElementById('flight-in-time').textContent = inn.time;
+      document.getElementById('flight-in-terminal').textContent = inn.terminal;
+      document.getElementById('flight-in-bag1').textContent = inn.bag1;
+      document.getElementById('flight-in-bag2').textContent = inn.bag2;
+    }
+
+    function editFlight(type) {
+      const f = appState.flights[type];
+      document.getElementById('edit-flight-type').value = type;
+      document.getElementById('flight-modal-title').textContent = type === 'outbound' ? '編輯去程航班' : '編輯回程航班';
+      document.getElementById('edit-flight-airline').value = f.airline;
+      document.getElementById('edit-flight-route').value = f.route;
+      document.getElementById('edit-flight-time').value = f.time;
+      document.getElementById('edit-flight-terminal').value = f.terminal;
+      document.getElementById('edit-flight-bag1').value = f.bag1;
+      document.getElementById('edit-flight-bag2').value = f.bag2;
+      openModal('flight-modal');
+    }
+
+    function saveFlight() {
+      const type = document.getElementById('edit-flight-type').value;
+      appState.flights[type] = {
+        airline: document.getElementById('edit-flight-airline').value.trim() || '未命名航班',
+        route: document.getElementById('edit-flight-route').value.trim(),
+        time: document.getElementById('edit-flight-time').value.trim() || '依班表',
+        terminal: document.getElementById('edit-flight-terminal').value.trim(),
+        bag1: document.getElementById('edit-flight-bag1').value.trim(),
+        bag2: document.getElementById('edit-flight-bag2').value.trim()
+      };
+      saveState();
+      renderFlights();
+      closeModal('flight-modal');
+      showToast('航班資訊已更新！');
+    }
+
+    // ==================== 渲染每日行程膠囊與時間軸 ====================
+    function renderDayPills() {
+      const container = document.getElementById('day-pills-container');
+      container.innerHTML = '';
+
+      appState.daysMeta.forEach(d => {
+        const isActive = d.day === appState.selectedDay;
+        const btn = document.createElement('button');
+        btn.id = `day-pill-${d.day}`;
+        btn.onclick = () => selectDay(d.day);
+        btn.className = `shrink-0 px-3.5 py-2 rounded-full border-2 border-[#2d2926] transition-all flex flex-col items-center justify-center min-w-[82px] btn-press ${
+          isActive
+            ? 'bg-[#ef8a82] text-[#2d2926] shadow-[0_3px_0_#2d2926] scale-[1.02]'
+            : 'bg-[#fffdf9] text-[#2d2926] shadow-[0_2px_0_#2d2926]'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xs font-black leading-tight">${d.label}</span>
+          <span class="text-[11px] font-bold mt-0.5">${d.dateStr}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      // 自動將選中的 DAY 膠囊捲動至可視範圍
+      setTimeout(() => {
+        const activeEl = document.getElementById(`day-pill-${appState.selectedDay}`);
+        if (activeEl) {
+          activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }, 50);
+    }
+
+    function selectDay(dayNum) {
+      if (dayNum < 1 || dayNum > 9) return;
+      appState.selectedDay = dayNum;
+      saveState();
+      renderDayPills();
+      renderTimeline();
+    }
+
+    function getTagBadgeClass(tag) {
+      switch (tag) {
+        case '飛機': return 'tag-flight';
+        case '滑雪': return 'tag-ski';
+        case '美食': return 'tag-food';
+        case '交通': return 'tag-bus';
+        case '住宿': return 'tag-hotel';
+        case '包餐': return 'tag-included';
+        default: return 'tag-custom';
+      }
+    }
+
+    function renderTimeline() {
+      const day = appState.selectedDay;
+      document.getElementById('current-day-headline').textContent = appState.dayHeadlines[day] || `DAY ${day}`;
+
+      const container = document.getElementById('timeline-swipe-area');
+      const dayItems = appState.items.filter(it => Number(it.day) === Number(day));
+
+      if (dayItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#fffdf9] rounded-3xl p-6 text-center techo-border space-y-3">
+            <div class="text-3xl">🗓️</div>
+            <div class="font-black text-base">這一天目前還沒有安排項目</div>
+            <p class="text-xs font-bold text-[#6e6459]">你可以自由新增景點，或從美食口袋庫把標記的餐廳加進來！</p>
+            <div class="flex justify-center gap-2 pt-1">
+              <button onclick="openItemModal()" class="bg-[#f9e29c] text-xs font-black px-4 py-2 rounded-full techo-border-sm btn-press">+ 自訂新增</button>
+              <button onclick="switchTab('foodbank')" class="bg-[#ef8a82] text-xs font-black px-4 py-2 rounded-full techo-border-sm btn-press">+ 挑標記美食</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = dayItems.map((item, idx) => {
+        const badgeClass = getTagBadgeClass(item.tag);
+        return `
+          <div class="relative pl-6">
+            <!-- 左側時間軸小花與虛線 -->
+            <div class="absolute left-0 top-3 w-4 h-4 rounded-full bg-[#ef8a82] border-2 border-[#2d2926] flex items-center justify-center text-[8px] font-black z-10">
+              ✿
+            </div>
+            ${idx < dayItems.length - 1 ? '<div class="absolute left-[7px] top-7 bottom-[-18px] timeline-line"></div>' : ''}
+
+            <!-- 行程卡片（仿截圖底部粗框卡片並整合完整資訊） -->
+            <div class="bg-[#fffdf9] rounded-3xl p-4 techo-border space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-black text-[#2d2926] bg-[#f8f5ee] px-2.5 py-0.5 rounded-lg border border-[#2d2926]">
+                    ${escapeHtml(item.time)}
+                  </span>
+                  <span class="text-xs font-black px-2.5 py-0.5 rounded-full border border-[#2d2926] ${badgeClass}">
+                    ${escapeHtml(item.tag)}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${idx > 0 ? `<button onclick="moveItem('${item.id}', -1)" title="往上移" class="w-7 h-7 rounded-full bg-[#f3efe6] border border-[#2d2926] text-xs font-black"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
+                  <button onclick="openItemModal('${item.id}')" class="px-2.5 py-1 rounded-full bg-[#f9e29c] border border-[#2d2926] text-xs font-black btn-press">
+                    <i class="fa-solid fa-pen mr-0.5"></i>編輯
+                  </button>
+                </div>
+              </div>
+
+              <h4 class="text-base font-black leading-snug text-[#2d2926]">
+                ${escapeHtml(item.title)}
+              </h4>
+
+              <!-- 費用、地址、停車資訊折疊/精簡呈現 -->
+              <div class="space-y-1.5 text-xs bg-[#f8f5ee] p-3 rounded-2xl border border-[#ded7c8]">
+                ${item.cost ? `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-black text-[#8c5828] shrink-0">💴 費用：</span>
+                    <span class="font-bold text-[#4a443d]">${escapeHtml(item.cost)}</span>
+                  </div>
+                ` : ''}
+                ${item.address ? `
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-start gap-1.5">
+                      <span class="font-black text-[#1d4ed8] shrink-0">📍 地址：</span>
+                      <span class="font-bold text-[#4a443d] break-all">${escapeHtml(item.address)}</span>
+                    </div>
+                    <button onclick="copyText('${escapeJsString(item.address)}')" class="shrink-0 bg-[#fffdf9] px-2 py-0.5 rounded-lg border border-[#2d2926] font-black text-[11px] btn-press">
+                      複製
+                    </button>
+                  </div>
+                ` : ''}
+                ${item.parking ? `
+                  <div class="flex items-start gap-1.5">
+                    <span class="font-black text-[#15803d] shrink-0">🅿️ 停車：</span>
+                    <span class="font-bold text-[#4a443d]">${escapeHtml(item.parking)}</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              ${item.note ? `
+                <div class="text-xs font-bold text-[#5c5349] leading-relaxed pl-1">
+                  📝 ${escapeHtml(item.note)}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function editDayHeadline() {
+      const current = appState.dayHeadlines[appState.selectedDay] || '';
+      // 使用內建簡潔提示框修改標題
+      const modal = document.getElementById('item-modal');
+      // 改用簡單快速編輯當日標題彈窗
+      const newTitle = window.prompt('修改這一天的主標題摘要：', current);
+      if (newTitle !== null && newTitle.trim() !== '') {
+        appState.dayHeadlines[appState.selectedDay] = newTitle.trim();
+        saveState();
+        renderTimeline();
+        showToast('已更新當日標題');
+      }
+    }
+
+    function moveItem(itemId, direction) {
+      const day = Number(appState.selectedDay);
+      const dayIndices = [];
+      appState.items.forEach((it, index) => {
+        if (Number(it.day) === day) dayIndices.push(index);
+      });
+      const posInDay = dayIndices.findIndex(idx => appState.items[idx].id === itemId);
+      if (posInDay === -1) return;
+      const targetPos = posInDay + direction;
+      if (targetPos < 0 || targetPos >= dayIndices.length) return;
+
+      const idxA = dayIndices[posInDay];
+      const idxB = dayIndices[targetPos];
+      const temp = appState.items[idxA];
+      appState.items[idxA] = appState.items[idxB];
+      appState.items[idxB] = temp;
+
+      saveState();
+      renderTimeline();
+      showToast('已調整行程順序');
+    }
+
+    // ==================== 新增/編輯行程 Modal 操作 ====================
+    function openItemModal(itemId = null) {
+      const delBtn = document.getElementById('delete-item-btn');
+      if (itemId) {
+        const item = appState.items.find(i => i.id === itemId);
+        if (!item) return;
+        document.getElementById('item-modal-title').textContent = '編輯行程卡片';
+        document.getElementById('edit-item-id').value = item.id;
+        document.getElementById('edit-item-day').value = item.day;
+        document.getElementById('edit-item-time').value = item.time;
+        document.getElementById('edit-item-tag').value = item.tag;
+        document.getElementById('edit-item-cost').value = item.cost || '';
+        document.getElementById('edit-item-title').value = item.title;
+        document.getElementById('edit-item-address').value = item.address || '';
+        document.getElementById('edit-item-parking').value = item.parking || '';
+        document.getElementById('edit-item-note').value = item.note || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('item-modal-title').textContent = '新增自定義行程';
+        document.getElementById('edit-item-id').value = '';
+        document.getElementById('edit-item-day').value = appState.selectedDay;
+        document.getElementById('edit-item-time').value = '14:00';
+        document.getElementById('edit-item-tag').value = '自定義';
+        document.getElementById('edit-item-cost').value = '';
+        document.getElementById('edit-item-title').value = '';
+        document.getElementById('edit-item-address').value = '';
+        document.getElementById('edit-item-parking').value = '';
+        document.getElementById('edit-item-note').value = '';
+        delBtn.classList.add('hidden');
+      }
+      openModal('item-modal');
+    }
+
+    function saveItem() {
+      const id = document.getElementById('edit-item-id').value;
+      const day = Number(document.getElementById('edit-item-day').value);
+      const time = document.getElementById('edit-item-time').value.trim() || '彈性時段';
+      const tag = document.getElementById('edit-item-tag').value;
+      const cost = document.getElementById('edit-item-cost').value.trim();
+      const title = document.getElementById('edit-item-title').value.trim();
+      const address = document.getElementById('edit-item-address').value.trim();
+      const parking = document.getElementById('edit-item-parking').value.trim();
+      const note = document.getElementById('edit-item-note').value.trim();
+
+      if (!title) {
+        showToast('請輸入行程或餐廳名稱！');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          appState.items[idx] = { id, day, time, tag, cost, title, address, parking, note };
+        }
+      } else {
+        appState.items.push({
+          id: 'item-' + Date.now(),
+          day, time, tag, cost, title, address, parking, note
+        });
+      }
+
+      appState.selectedDay = day;
+      saveState();
+      renderDayPills();
+      renderTimeline();
+      closeModal('item-modal');
+      showToast('行程已儲存！');
+    }
+
+    function deleteCurrentItem() {
+      const id = document.getElementById('edit-item-id').value;
+      appState.items = appState.items.filter(i => i.id !== id);
+      saveState();
+      renderTimeline();
+      closeModal('item-modal');
+      showToast('已刪除此項行程');
+    }
+
+    // ==================== 美食＆景點口袋庫 ====================
+    function filterFood(area) {
+      currentFoodFilter = area;
+      document.querySelectorAll('.food-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === area) {
+          btn.classList.add('bg-[#2d2926]', 'text-white');
+          btn.classList.remove('bg-[#fffdf9]', 'text-[#2d2926]');
+        } else {
+          btn.classList.remove('bg-[#2d2926]', 'text-white');
+          btn.classList.add('bg-[#fffdf9]', 'text-[#2d2926]');
+        }
+      });
+      renderFoodBank();
+    }
+
+    function renderFoodBank() {
+      document.getElementById('stat-food-count').textContent = `${appState.foodBank.length} 間口袋`;
+      const list = document.getElementById('food-bank-list');
+      const filtered = currentFoodFilter === 'all'
+        ? appState.foodBank
+        : appState.foodBank.filter(f => f.area === currentFoodFilter);
+
+      list.innerHTML = filtered.map(food => `
+        <div class="bg-[#fffdf9] rounded-3xl p-4 techo-border space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block text-[11px] font-black px-2.5 py-0.5 rounded-full border border-[#2d2926] bg-[#ffedd5] mb-1">
+                ${escapeHtml(food.areaLabel)}
+              </span>
+              <h4 class="text-base font-black text-[#2d2926]">${escapeHtml(food.name)}</h4>
+            </div>
+            <button onclick="openAssignFoodModal('${food.id}')" class="shrink-0 bg-[#ef8a82] text-xs font-black px-3 py-1.5 rounded-full techo-border-sm btn-press">
+              + 加入行程
+            </button>
+          </div>
+
+          <div class="space-y-1 text-xs bg-[#f8f5ee] p-3 rounded-2xl border border-[#ded7c8]">
+            <div><span class="font-black text-[#8c5828]">💴 費用：</span><span class="font-bold">${escapeHtml(food.cost)}</span></div>
+            <div class="flex items-start justify-between gap-2">
+              <div><span class="font-black text-[#1d4ed8]">📍 地址：</span><span class="font-bold break-all">${escapeHtml(food.address)}</span></div>
+              <button onclick="copyText('${escapeJsString(food.address)}')" class="shrink-0 bg-[#fffdf9] px-2 py-0.5 rounded-lg border border-[#2d2926] font-black text-[11px] btn-press">複製</button>
+            </div>
+            <div><span class="font-black text-[#15803d]">🅿️ 停車：</span><span class="font-bold">${escapeHtml(food.parking)}</span></div>
+          </div>
+
+          <div class="text-xs font-bold text-[#5c5349]">
+            💡 ${escapeHtml(food.note)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openAssignFoodModal(foodId) {
+      assigningFoodId = foodId;
+      const food = appState.foodBank.find(f => f.id === foodId);
+      if (!food) return;
+      document.getElementById('assign-food-preview').innerHTML = `
+        <div class="font-black text-sm mb-1">${escapeHtml(food.name)}</div>
+        <div>${escapeHtml(food.note)}</div>
+      `;
+      document.getElementById('assign-day-select').value = appState.selectedDay;
+      openModal('assign-food-modal');
+    }
+
+    function confirmAssignFood() {
+      const food = appState.foodBank.find(f => f.id === assigningFoodId);
+      if (!food) return;
+      const day = Number(document.getElementById('assign-day-select').value);
+      const time = document.getElementById('assign-time-input').value.trim() || '18:30';
+
+      appState.items.push({
+        id: 'item-' + Date.now(),
+        day,
+        time,
+        tag: '美食',
+        cost: food.cost,
+        title: food.name,
+        address: food.address,
+        parking: food.parking,
+        note: food.note
+      });
+
+      appState.selectedDay = day;
+      saveState();
+      closeModal('assign-food-modal');
+      switchTab('itinerary');
+      renderDayPills();
+      renderTimeline();
+      showToast(`已將「${food.name}」加入 DAY ${day}！`);
+    }
+
+    function openNewPocketModal() {
+      document.getElementById('pocket-name').value = '';
+      document.getElementById('pocket-address').value = '';
+      document.getElementById('pocket-note').value = '';
+      openModal('new-pocket-modal');
+    }
+
+    function saveNewPocket() {
+      const area = document.getElementById('pocket-area').value;
+      const areaMap = {
+        'sapporo': '札幌・狸小路區',
+        'hakodate-crab': '函館螃蟹＆名店',
+        'hakodate-morning': '函館朝市＆夜景'
+      };
+      const name = document.getElementById('pocket-name').value.trim();
+      const address = document.getElementById('pocket-address').value.trim();
+      const note = document.getElementById('pocket-note').value.trim();
+      if (!name) {
+        showToast('請輸入店名或景點名稱！');
+        return;
+      }
+      appState.foodBank.unshift({
+        id: 'fb-' + Date.now(),
+        area,
+        areaLabel: areaMap[area],
+        name,
+        cost: '餐飲自理（依菜單計價）',
+        address: address || '待補地址',
+        parking: '周邊付費停車場',
+        note: note || '自訂標記美食'
+      });
+      saveState();
+      renderFoodBank();
+      closeModal('new-pocket-modal');
+      showToast('已新增至美食口袋庫！');
+    }
+
+    // ==================== 住宿分頁 ====================
+    function renderStays() {
+      const list = document.getElementById('stays-list');
+      list.innerHTML = appState.stays.map(stay => `
+        <div onclick="openStayModal('${stay.id}')" class="relative rounded-3xl p-4 techo-border cursor-pointer btn-press ${stay.isPending ? 'bg-[#fef3c7]' : 'bg-[#fffdf9]'}">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="bg-[#d4c4e8] text-xs font-black px-3 py-0.5 rounded-full border-2 border-[#2d2926]">
+              ${escapeHtml(stay.dates)}
+            </span>
+            <span class="text-xs font-black bg-[#fffdf9] px-2.5 py-0.5 rounded-full border border-[#2d2926]">
+              <i class="fa-solid fa-pen mr-1"></i>點擊編輯
+            </span>
+          </div>
+          <h4 class="text-base sm:text-lg font-black text-[#2d2926]">${escapeHtml(stay.name)}</h4>
+          <div class="flex flex-wrap gap-1.5 my-2">
+            <span class="text-xs font-bold bg-[#f8f5ee] px-2.5 py-0.5 rounded-lg border border-[#2d2926]">🛏️ ${escapeHtml(stay.room)}</span>
+            <span class="text-xs font-bold bg-[#fce7f3] px-2.5 py-0.5 rounded-lg border border-[#2d2926]">🍽️ ${escapeHtml(stay.meals)}</span>
+          </div>
+          <div class="space-y-1 text-xs bg-[#f8f5ee]/90 p-3 rounded-2xl border border-[#ded7c8]">
+            <div><span class="font-black text-[#8c5828]">💴 費用：</span><span class="font-bold">${escapeHtml(stay.cost)}</span></div>
+            <div class="flex items-start justify-between gap-2" onclick="event.stopPropagation()">
+              <div><span class="font-black text-[#1d4ed8]">📍 地址：</span><span class="font-bold break-all">${escapeHtml(stay.address)}</span></div>
+              <button onclick="copyText('${escapeJsString(stay.address)}')" class="shrink-0 bg-[#fffdf9] px-2 py-0.5 rounded-lg border border-[#2d2926] font-black text-[11px] btn-press">複製</button>
+            </div>
+            <div><span class="font-black text-[#15803d]">🅿️ 停車：</span><span class="font-bold">${escapeHtml(stay.parking)}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openStayModal(stayId = null) {
+      const delBtn = document.getElementById('delete-stay-btn');
+      if (stayId) {
+        const stay = appState.stays.find(s => s.id === stayId);
+        if (!stay) return;
+        document.getElementById('stay-modal-title').textContent = '編輯住宿資訊';
+        document.getElementById('edit-stay-id').value = stay.id;
+        document.getElementById('edit-stay-dates').value = stay.dates;
+        document.getElementById('edit-stay-meals').value = stay.meals;
+        document.getElementById('edit-stay-name').value = stay.name;
+        document.getElementById('edit-stay-room').value = stay.room;
+        document.getElementById('edit-stay-cost').value = stay.cost;
+        document.getElementById('edit-stay-address').value = stay.address;
+        document.getElementById('edit-stay-parking').value = stay.parking;
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('stay-modal-title').textContent = '新增自定義住宿';
+        document.getElementById('edit-stay-id').value = '';
+        document.getElementById('edit-stay-dates').value = '1/7（四）－ 1/10（日）｜3晚';
+        document.getElementById('edit-stay-meals').value = '不含餐';
+        document.getElementById('edit-stay-name').value = '';
+        document.getElementById('edit-stay-room').value = '標準雙人/雙床房';
+        document.getElementById('edit-stay-cost').value = '依訂房方案為準';
+        document.getElementById('edit-stay-address').value = '';
+        document.getElementById('edit-stay-parking').value = '';
+        delBtn.classList.add('hidden');
+      }
+      openModal('stay-modal');
+    }
+
+    function saveStay() {
+      const id = document.getElementById('edit-stay-id').value;
+      const stayObj = {
+        id: id || ('stay-' + Date.now()),
+        dates: document.getElementById('edit-stay-dates').value.trim(),
+        meals: document.getElementById('edit-stay-meals').value.trim(),
+        name: document.getElementById('edit-stay-name').value.trim() || '未命名飯店',
+        room: document.getElementById('edit-stay-room').value.trim(),
+        cost: document.getElementById('edit-stay-cost').value.trim(),
+        address: document.getElementById('edit-stay-address').value.trim(),
+        parking: document.getElementById('edit-stay-parking').value.trim(),
+        isPending: false
+      };
+
+      if (id) {
+        const idx = appState.stays.findIndex(s => s.id === id);
+        if (idx !== -1) appState.stays[idx] = stayObj;
+      } else {
+        appState.stays.push(stayObj);
+      }
+      saveState();
+      renderStays();
+      closeModal('stay-modal');
+      showToast('住宿資訊已更新！');
+    }
+
+    function deleteStay() {
+      const id = document.getElementById('edit-stay-id').value;
+      appState.stays = appState.stays.filter(s => s.id !== id);
+      saveState();
+      renderStays();
+      closeModal('stay-modal');
+      showToast('已刪除此筆住宿');
+    }
+
+    // ==================== 待辦清單 ====================
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      const doneCount = appState.todos.filter(t => t.done).length;
+      document.getElementById('todo-progress').textContent = `${doneCount} / ${appState.todos.length} 完成`;
+
+      list.innerHTML = appState.todos.map(todo => `
+        <div class="bg-[#fffdf9] rounded-2xl p-3.5 techo-border-sm flex items-center justify-between gap-3">
+          <button onclick="toggleTodo('${todo.id}')" class="flex items-center gap-3 text-left flex-1">
+            <span class="w-6 h-6 rounded-lg border-2 border-[#2d2926] flex items-center justify-center shrink-0 ${todo.done ? 'bg-[#b5d59c]' : 'bg-[#f8f5ee]'}">
+              ${todo.done ? '<i class="fa-solid fa-check text-xs font-black"></i>' : ''}
+            </span>
+            <span class="text-sm font-bold ${todo.done ? 'line-through text-[#8c8276]' : 'text-[#2d2926]'}">
+              ${escapeHtml(todo.text)}
+            </span>
+          </button>
+          <button onclick="deleteTodo('${todo.id}')" class="text-xs text-[#8c8276] hover:text-[#ef8a82] px-2 py-1">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addTodo() {
+      const input = document.getElementById('new-todo-input');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.todos.unshift({ id: 't-' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderTodos();
+      showToast('已新增待辦事項');
+    }
+
+    function toggleTodo(id) {
+      const t = appState.todos.find(item => item.id === id);
+      if (t) t.done = !t.done;
+      saveState();
+      renderTodos();
+    }
+
+    function deleteTodo(id) {
+      appState.todos = appState.todos.filter(item => item.id !== id);
+      saveState();
+      renderTodos();
+    }
+
+    // ==================== 手機左右滑動手勢切換天數 ====================
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const swipeArea = document.getElementById('timeline-swipe-area');
+
+    swipeArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    swipeArea.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+
+      // 確保主要是水平滑動且距離大於 65px
+      if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.4) {
+        if (diffX < 0 && appState.selectedDay < 9) {
+          selectDay(appState.selectedDay + 1);
+        } else if (diffX > 0 && appState.selectedDay > 1) {
+          selectDay(appState.selectedDay - 1);
+        }
+      }
+    }, { passive: true });
+
+    // ==================== 工具函式：Modal、複製、備份、Toast ====================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openBackupModal() {
+      openModal('backup-modal');
+    }
+
+    function exportTripJson() {
+      const summary = appState.daysMeta.map(d => {
+        const items = appState.items.filter(i => Number(i.day) === d.day);
+        const lines = items.map(it => `  - [${it.time}] ${it.title} (${it.address || '無地址'})`).join('\n');
+        return `${appState.dayHeadlines[d.day]}\n${lines}`;
+      }).join('\n\n');
+      copyText(summary, '已複製完整行程文字！');
+      closeModal('backup-modal');
+    }
+
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderFlights();
+      renderDayPills();
+      renderTimeline();
+      renderFoodBank();
+      renderStays();
+      renderTodos();
+      closeModal('backup-modal');
+      showToast('已還原成初始行程！');
+    }
+
+    function copyText(text, customMsg = '已複製地址，可直接貼上 Google 地圖！') {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(customMsg);
+      } catch (err) {
+        showToast('複製失敗，請手動選取');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeJsString(str) {
+      if (!str) return '';
+      return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    // 頁面載入初始化
+    window.onload = function () {
+      renderFlights();
+      renderDayPills();
+      renderTimeline();
+      document.getElementById('stat-food-count').textContent = `${appState.foodBank.length} 間口袋`;
+    };
+  </script>
+</body>
+</html>
