@@ -1,2664 +1,680 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>北海道 9天8夜 滑雪美食手帳 (2027/1/2 - 1/10)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-cream: #fdf8f0;
-      --ink: #2c221e;
-      --ink-muted: #6b5e56;
-      --coral: #f39a8e;
-      --sage: #b7d9a8;
-      --sky: #a8d2e8;
-      --butter: #fce59b;
-      --lavender: #e5d8f6;
-      --card-bg: #fffdf9;
-      --soft-panel: #f9f3e7;
-      --danger-bg: #ffe2e2;
-      --danger-text: #c81e1e;
-      --danger-border: #dc2626;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --ok-border: #16a34a;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-pill: 9999px;
-      --border-thick: 2.5px solid #2c221e;
-      --border-std: 2px solid #2c221e;
-      --shadow-card: 0 3px 0 #2c221e;
-      --shadow-btn: 0 2px 0 #2c221e;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      color: var(--ink);
-      background-color: var(--bg-cream);
-      /* 日式青海波 (Seigaiha) SVG 淡雅紋理 */
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%23e9e0cf' stroke-width='1.15'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M10 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M20 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M30 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M-40 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M-30 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M-20 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M-10 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M40 40a40 40 0 0 1 80 0'/%3E%3Cpath d='M50 40a30 30 0 0 1 60 0'/%3E%3Cpath d='M60 40a20 20 0 0 1 40 0'/%3E%3Cpath d='M70 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M0 20a40 40 0 0 1 80 0'/%3E%3Cpath d='M10 20a30 30 0 0 1 60 0'/%3E%3Cpath d='M20 20a20 20 0 0 1 40 0'/%3E%3Cpath d='M30 20a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: repeat;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
-    }
-
-    button, input, select, textarea, a {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-    /* 頂部固定導覽與同步列 */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(253, 248, 240, 0.96);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: var(--border-thick);
-    }
-
-    .nav-bar {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 8px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .nav-tab {
-      flex: 1;
-      position: relative;
-      border: 2px solid transparent;
-      background: transparent;
-      border-radius: var(--radius-pill);
-      padding: 7px 2px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      transition: background 0.15s ease, transform 0.08s ease;
-    }
-
-    .nav-tab.active {
-      background: var(--coral);
-      border: 2px solid var(--ink);
-      font-weight: 900;
-      box-shadow: 0 2px 0 var(--ink);
-    }
-
-    .nav-badge {
-      position: absolute;
-      top: -4px;
-      right: -2px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 900;
-      min-width: 18px;
-      height: 18px;
-      line-height: 16px;
-      padding: 0 4px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--ink);
-    }
-
-    /* 雲端同步控制列 */
-    .sync-bar {
-      background: var(--card-bg);
-      border-top: 1.5px dashed #dcd2c0;
-      padding: 7px 10px;
-    }
-
-    .sync-bar-inner {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .sync-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--ink);
-      cursor: pointer;
-      background: var(--butter);
-    }
-
-    .sync-status.synced { background: var(--sage); }
-    .sync-status.syncing { background: var(--butter); }
-    .sync-status.offline { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
-
-    .sync-actions {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .sync-btn {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--ink);
-      background: var(--card-bg);
-      box-shadow: 0 1.5px 0 var(--ink);
-      cursor: pointer;
-    }
-    .sync-btn:active { transform: translateY(1.5px); box-shadow: none; }
-    .sync-btn.btn-pull { background: var(--sky); }
-    .sync-btn.btn-push { background: var(--butter); }
-    .sync-btn.btn-reset { background: var(--coral); }
-
-    /* 主容器 */
-    .app-main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 16px 14px 20px;
-    }
-
-    .tab-section {
-      display: none;
-    }
-    .tab-section.active {
-      display: block;
-    }
-
-    /* 區塊標題列 */
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--coral);
-      color: var(--ink);
-      font-weight: 900;
-      font-size: 15px;
-      padding: 6px 16px;
-      border-radius: var(--radius-pill);
-      border: var(--border-thick);
-      box-shadow: var(--shadow-card);
-      letter-spacing: 0.03em;
-    }
-
-    .action-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--butter);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 900;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      border: var(--border-std);
-      box-shadow: var(--shadow-btn);
-      cursor: pointer;
-    }
-    .action-pill-btn:active { transform: translateY(2px); box-shadow: none; }
-
-    /* 橫向滑動天數膠囊列 */
-    .day-pills-wrap {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
-      margin-bottom: 10px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .day-pills-wrap::-webkit-scrollbar { display: none; }
-
-    .day-pill {
-      flex-shrink: 0;
-      min-width: 82px;
-      padding: 7px 12px;
-      border-radius: var(--radius-pill);
-      border: var(--border-std);
-      background: var(--card-bg);
-      box-shadow: var(--shadow-btn);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.1s ease, background 0.15s ease;
-    }
-
-    .day-pill.active {
-      background: var(--coral);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-1px);
-    }
-
-    .day-pill-num {
-      font-size: 12px;
-      font-weight: 900;
-      line-height: 1.2;
-    }
-
-    .day-pill-date {
-      font-size: 11px;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--ink);
-    }
-
-    /* 手帳卡片共用樣式 */
-    .techo-card {
-      background: var(--card-bg);
-      border: var(--border-thick);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 14px;
-      position: relative;
-    }
-
-    /* 當日總覽橫幅 */
-    .day-banner {
-      margin-bottom: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .day-banner-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .day-banner-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.4;
-    }
-
-    .transit-badge {
-      flex-shrink: 0;
-      font-size: 11px;
-      font-weight: 900;
-      background: #dcfce7;
-      color: #166534;
-      border: 1.5px solid var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 3px 9px;
-      white-space: nowrap;
-    }
-
-    .day-banner-sub {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1.5px dashed #ded5c5;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 12px;
-      font-weight: 900;
-      color: #c81e1e;
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    /* 時間軸容器 */
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      min-height: 300px;
-    }
-
-    .timeline-row {
-      position: relative;
-      padding-left: 22px;
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: 0;
-      top: 18px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--coral);
-      border: 2px solid var(--ink);
-      z-index: 2;
-    }
-
-    .timeline-line {
-      position: absolute;
-      left: 6px;
-      top: 32px;
-      bottom: -22px;
-      border-left: 2.5px dashed #9e9183;
-      z-index: 1;
-    }
-
-    /* 行程卡片細節 */
-    .card-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .card-badges {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .time-pill {
-      font-size: 12px;
-      font-weight: 900;
-      background: var(--soft-panel);
-      border: 1.5px solid var(--ink);
-      border-radius: 8px;
-      padding: 2px 8px;
-    }
-
-    .cat-pill {
-      font-size: 11px;
-      font-weight: 800;
-      border: 1.5px solid var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 2px 8px;
-    }
-
-    .cat-交通 { background: #dcfce7; color: #166534; }
-    .cat-滑雪 { background: #e0f2fe; color: #0369a1; }
-    .cat-美食 { background: #ffedd5; color: #9a3412; }
-    .cat-景點 { background: #fef3c7; color: #92400e; }
-    .cat-購物 { background: #fce7f3; color: #9d174d; }
-    .cat-住宿 { background: #f3e8ff; color: #6b21a8; }
-    .cat-行程 { background: #f3f4f6; color: #374151; }
-
-    /* 顯眼紅色預約標記 & 綠色已預約標記 */
-    .booking-pill {
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: var(--radius-pill);
-      padding: 2px 9px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    .booking-pill.pending {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 2px solid var(--danger-border);
-    }
-
-    .booking-pill.done {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border: 2px solid var(--ok-border);
-    }
-
-    .card-tools {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .icon-mini-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1.5px solid var(--ink);
-      background: var(--soft-panel);
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .edit-mini-btn {
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      border: 1.5px solid var(--ink);
-      background: var(--butter);
-      font-size: 11px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .card-title {
-      margin: 0 0 8px;
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.35;
-    }
-
-    .card-transit-box {
-      background: var(--soft-panel);
-      border: 1.5px solid #e4dac8;
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #3f352e;
-      margin-bottom: 7px;
-    }
-
-    .card-note {
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--ink-muted);
-      margin: 0 0 9px;
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
-    .btn-link-booking {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--danger-bg);
-      color: var(--danger-text);
-      border: 1.5px solid var(--danger-border);
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-
-    .btn-link-phone {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1.5px solid var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-
-    .btn-link-map {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1.5px solid var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 5px 11px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-
-    /* 航班紙膠帶卡片 */
-    .flight-card {
-      position: relative;
-      border: var(--border-thick);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      padding: 18px 16px 16px;
-      margin-bottom: 18px;
-      cursor: pointer;
-    }
-
-    .flight-card.outbound { background: var(--sage); }
-    .flight-card.inbound { background: var(--sky); }
-
-    .washi-tape {
-      position: absolute;
-      top: -11px;
-      width: 72px;
-      height: 20px;
-      border: 2px solid var(--ink);
-      border-radius: 5px;
-      z-index: 3;
-    }
-    .washi-tape.left { left: 22px; background: var(--sky); transform: rotate(-3deg); }
-    .washi-tape.right { right: 22px; background: var(--coral); transform: rotate(3deg); }
-
-    .flight-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .flight-tag {
-      background: var(--card-bg);
-      border: 2px solid var(--ink);
-      border-radius: var(--radius-pill);
-      padding: 2px 12px;
-      font-size: 12px;
-      font-weight: 900;
-    }
-
-    .flight-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .flight-airline {
-      font-size: 19px;
-      font-weight: 900;
-      margin: 0;
-    }
-
-    .flight-route {
-      font-size: 13px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .flight-time {
-      font-size: 19px;
-      font-weight: 900;
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .flight-note-box {
-      margin-top: 12px;
-      background: rgba(255, 253, 249, 0.88);
-      border: 1.5px solid var(--ink);
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    /* 篩選按鈕列 */
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .filter-pill {
-      flex: 1;
-      padding: 7px 6px;
-      border-radius: var(--radius-pill);
-      border: var(--border-std);
-      background: var(--card-bg);
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .filter-pill.active {
-      background: var(--ink);
-      color: #fff;
-    }
-
-    /* 預約清單 & 美食庫 & 住宿列表 */
-    .stack-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .info-callout {
-      background: #fef2f2;
-      border: 2px solid var(--danger-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.55;
-      color: #7f1d1d;
-      margin-bottom: 14px;
-    }
-
-    .booking-card-done {
-      background: #f5fbf5;
-      opacity: 0.85;
-    }
-
-    .line-through {
-      text-decoration: line-through;
-      color: var(--ink-muted);
-    }
-
-    .stay-pending-bg {
-      background: #fffbeb;
-    }
-
-    /* Modal 彈窗 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(44, 34, 30, 0.52);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    @media (min-width: 560px) {
-      .modal-backdrop {
-        align-items: center;
-        padding: 16px;
-      }
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card-bg);
-      border: var(--border-thick);
-      border-radius: 24px 24px 0 0;
-      padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    @media (min-width: 560px) {
-      .modal-sheet {
-        border-radius: 24px;
-        padding: 20px;
-      }
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 900;
-    }
-
-    .modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2px solid var(--ink);
-      background: var(--soft-panel);
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 900;
-      margin-bottom: 4px;
-    }
-
-    .form-control {
-      width: 100%;
-      background: var(--bg-cream);
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .checkbox-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--danger-bg);
-      border: 2px solid var(--danger-border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--danger-text);
-      cursor: pointer;
-    }
-
-    .modal-footer {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .btn-primary {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: var(--border-std);
-      background: var(--sage);
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: var(--shadow-btn);
-      cursor: pointer;
-    }
-    .btn-primary:active { transform: translateY(2px); box-shadow: none; }
-
-    .btn-danger {
-      padding: 11px 16px;
-      border-radius: 14px;
-      border: var(--border-std);
-      background: var(--coral);
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: var(--shadow-btn);
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: var(--border-std);
-      background: var(--soft-panel);
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: var(--shadow-btn);
-      cursor: pointer;
-    }
-
-    /* 底部 Toast */
-    .toast-box {
-      position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
-      background: var(--ink);
-      color: #fffdf9;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      max-width: 92vw;
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    .toast-box.show {
-      opacity: 1;
-    }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>北海道滑雪美食手帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem;}
+body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
+
+:root{
+--bg:#f6eedd;
+--bg-soft:#fdf8ec;
+--card:#fffdf7;
+--ink:#3b2a1e;
+--ink-soft:#6f5b4c;
+--line:#3b2a1e;
+--coral:#e2725b;
+--coral-soft:#f6a08e;
+--coral-pale:#fdeee7;
+--sage:#7d9b6a;
+--sage-pale:#edf3e2;
+--amber:#d9932c;
+--amber-pale:#fdf1da;
+--red:#c93b2e;
+--red-pale:#fdecea;
+--blue:#5b83a6;
+--blue-pale:#e9f1f7;
+--purple:#8a6fae;
+--purple-pale:#f1ebf8;
+--note-bg:#fbf3da;
+--shadow:0 4px 0 rgba(59,42,30,.9);
+--pattern:rgba(59,42,30,.055);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#241a13;
+--bg-soft:#2e2118;
+--card:#33261b;
+--ink:#f3e7d3;
+--ink-soft:#c9b299;
+--line:#0f0a06;
+--coral:#e8836c;
+--coral-soft:#c96a54;
+--coral-pale:#4a2c22;
+--sage:#9dbb86;
+--sage-pale:#33402a;
+--amber:#e0a44a;
+--amber-pale:#46351c;
+--red:#e88a7d;
+--red-pale:#4c2721;
+--blue:#93b4d0;
+--blue-pale:#2b3a49;
+--purple:#bda3d9;
+--purple-pale:#3a2f49;
+--note-bg:#3d3220;
+--shadow:0 4px 0 rgba(0,0,0,.85);
+--pattern:rgba(243,231,211,.05);
+}
+}
+
+*{ box-sizing:border-box;}
+html{ scroll-behavior:smooth;}
+body{
+margin:0;
+font-family:"Noto Sans TC", system-ui, sans-serif;
+color:var(--ink);
+background-color:var(--bg);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%238a6f52' stroke-opacity='0.35'%3E%3Cpath d='M0 28a14 14 0 0 1 28 0a14 14 0 0 1 28 0'/%3E%3Cpath d='M-14 14a14 14 0 0 1 28 0a14 14 0 0 1 28 0a14 14 0 0 1 28 0'/%3E%3Cpath d='M0 28a9 9 0 0 1 18 0a9 9 0 0 1 18 0a9 9 0 0 1 18 0' transform='translate(1 -4)'/%3E%3C/g%3E%3C/svg%3E");
+background-size:56px 28px;
+line-height:1.65;
+}
+h1,h2,h3,.maru{ font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;}
+a{ color:var(--blue);}
+
+.wrap{ max-width:620px; margin:0 auto; padding:0 14px 48px;}
+
+/* ---------- header ---------- */
+header.hero{ text-align:center; padding:30px 10px 6px;}
+.hero.snow{ font-size:15px; letter-spacing:.5em; color:var(--coral);}
+.hero h1{ font-size:clamp(27px,7.4vw,38px); font-weight:900; margin:6px 0 2px; line-height:1.3;}
+.hero.dates{ font-weight:700; color:var(--ink-soft); font-size:15px;}
+.hero.meta{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px;}
+.pill{
+display:inline-flex; align-items:center; gap:6px;
+border:2px solid var(--line); border-radius:999px;
+background:var(--card); padding:5px 14px;
+font-size:13.5px; font-weight:700; box-shadow:0 3px 0 rgba(59,42,30,.85);
+}
+.pill.hot{ background:var(--coral); color:#fff; border-color:var(--line);}
+@media (prefers-color-scheme: dark){.pill.hot{ color:#241a13;}}
+.pill.num{ font-size:17px; font-weight:900;}
+
+/* ---------- top nav ---------- */
+nav.topnav{
+position:sticky; top:0; z-index:20;
+display:flex; gap:6px; justify-content:flex-start; flex-wrap:wrap;
+padding:12px 2px 10px;
+background:linear-gradient(var(--bg) 78%, transparent);
+}
+nav.topnav::-webkit-scrollbar{ display:none;}
+nav.topnav a{
+flex:0 0 auto; text-decoration:none; color:var(--ink);
+border:2px solid var(--line); border-radius:999px;
+background:var(--card); padding:7px 16px;
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+font-weight:700; font-size:14.5px; min-height:38px;
+display:inline-flex; align-items:center;
+box-shadow:0 3px 0 rgba(59,42,30,.85);
+}
+nav.topnav a:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(59,42,30,.85);}
+nav.topnav a.alert{ color:var(--red);}
+
+/* ---------- section titles ---------- */
+.sec-title{
+display:inline-block; margin:30px 0 14px;
+background:var(--coral); color:#fff;
+border:2px solid var(--line); border-radius:999px;
+padding:6px 22px; font-size:18px; font-weight:900;
+box-shadow:var(--shadow);
+}
+@media (prefers-color-scheme: dark){.sec-title{ color:#241a13;}}
+.sec-title.green{ background:var(--sage);}
+.sec-title.blue{ background:var(--blue);}
+.sec-title.purple{ background:var(--purple);}
+.sec-note{ font-size:13.5px; color:var(--ink-soft); margin:-4px 2px 14px;}
+
+/* ---------- day tabs ---------- */
+.daytabs{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 16px;}
+.daytab{
+border:2px solid var(--line); border-radius:999px;
+background:var(--card); color:var(--ink);
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+font-weight:700; font-size:13.5px; line-height:1.25;
+padding:7px 13px; min-height:44px; cursor:pointer;
+box-shadow:0 3px 0 rgba(59,42,30,.85); text-align:center;
+}
+.daytab small{ display:block; font-size:11.5px; font-weight:500;}
+.daytab[aria-selected="true"]{ background:var(--coral); color:#fff;}
+@media (prefers-color-scheme: dark){.daytab[aria-selected="true"]{ color:#241a13;}}
+.daytab:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(59,42,30,.85);}
+
+.day-head{
+display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+background:var(--card); border:2.5px solid var(--line); border-radius:16px;
+padding:12px 16px; box-shadow:var(--shadow); margin-bottom:6px;
+}
+.day-head h3{ margin:0; font-size:17.5px; font-weight:900; flex:1 1 220px;}
+.day-head.transit{
+font-size:12.5px; font-weight:700; color:var(--sage);
+border:1.5px solid var(--sage); background:var(--sage-pale);
+border-radius:999px; padding:2px 10px;
+}
+
+/* ---------- timeline ---------- */
+.timeline{ position:relative; margin:14px 0 4px; padding-left:26px;}
+.timeline::before{
+content:""; position:absolute; left:7px; top:8px; bottom:8px;
+border-left:2px dashed var(--coral-soft);
+}
+.ev{ position:relative; margin-bottom:14px;}
+.ev::before{
+content:""; position:absolute; left:-25px; top:20px;
+width:12px; height:12px; border-radius:50%;
+background:var(--coral); border:2.5px solid var(--card);
+box-shadow:0 0 0 1.5px var(--line);
+}
+.ev-card{
+background:var(--card); border:2.5px solid var(--line); border-radius:16px;
+padding:12px 15px 13px; box-shadow:var(--shadow);
+}
+.ev-top{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:5px;}
+.chip{
+font-size:12px; font-weight:700; border:1.5px solid var(--line);
+border-radius:7px; padding:1px 8px; background:var(--bg-soft);
+}
+.tag{ font-size:12px; font-weight:700; border-radius:999px; padding:1px 10px; border:1.5px solid transparent;}
+.tag.food{ background:var(--coral-pale); color:var(--coral); border-color:var(--coral-soft);}
+.tag.spot{ background:var(--amber-pale); color:var(--amber); border-color:var(--amber);}
+.tag.move{ background:var(--sage-pale); color:var(--sage); border-color:var(--sage);}
+.tag.stay{ background:var(--purple-pale); color:var(--purple); border-color:var(--purple);}
+.tag.ski{ background:var(--blue-pale); color:var(--blue); border-color:var(--blue);}
+.tag.shop{ background:var(--coral-pale); color:var(--coral); border-color:var(--coral-soft);}
+.ev h4{ margin:2px 0 4px; font-size:16.5px; font-weight:900; font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;}
+.ev p{ margin:3px 0; font-size:14px;}
+.ev.note{
+background:var(--note-bg); border-radius:10px; padding:7px 11px;
+font-size:13.5px; margin-top:7px;
+}
+.badge{
+display:inline-flex; align-items:center; gap:4px;
+font-size:12px; font-weight:900; border-radius:999px; padding:2px 10px;
+border:1.5px solid var(--line);
+}
+.badge.done{ background:var(--sage); color:#fff;}
+.badge.todo{ background:var(--amber); color:#fff;}
+.badge.first{ background:var(--red); color:#fff;}
+@media (prefers-color-scheme: dark){
+.badge.done,.badge.todo,.badge.first{ color:#241a13;}
+}
+.ev.links{ display:flex; flex-wrap:wrap; gap:8px; margin-top:9px;}
+.btnlink{
+display:inline-flex; align-items:center; gap:5px;
+text-decoration:none; font-size:13px; font-weight:700;
+border:2px solid var(--line); border-radius:999px; padding:5px 14px;
+min-height:36px; background:var(--blue-pale); color:var(--blue);
+box-shadow:0 3px 0 rgba(59,42,30,.85);
+}
+.btnlink.book{ background:var(--red-pale); color:var(--red);}
+.btnlink:active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(59,42,30,.85);}
+
+.daynav{ display:flex; justify-content:space-between; gap:10px; margin-top:4px;}
+.daynav button{
+border:2px solid var(--line); border-radius:999px; background:var(--card);
+color:var(--ink); font-weight:700; font-size:14px; padding:8px 18px;
+min-height:40px; cursor:pointer; box-shadow:0 3px 0 rgba(59,42,30,.85);
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+}
+.daynav button:disabled{ opacity:.35; cursor:default;}
+.daynav button:not(:disabled):active{ transform:translateY(2px); box-shadow:0 1px 0 rgba(59,42,30,.85);}
+
+/* ---------- generic cards / lists ---------- */
+.card{
+background:var(--card); border:2.5px solid var(--line); border-radius:16px;
+padding:14px 16px; box-shadow:var(--shadow); margin-bottom:14px;
+}
+.card h3{ margin:0 0 6px; font-size:16.5px; font-weight:900;}
+.card p{ margin:4px 0; font-size:14px;}
+.card.note{ background:var(--note-bg); border-radius:10px; padding:7px 11px; font-size:13.5px; margin-top:8px;}
+
+.book-item{ display:flex; gap:12px; align-items:flex-start;}
+.book-rank{
+flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+background:var(--coral); color:#fff; border:2px solid var(--line);
+display:flex; align-items:center; justify-content:center;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:16px;
+margin-top:2px;
+}
+@media (prefers-color-scheme: dark){.book-rank{ color:#241a13;}}
+.book-body{ flex:1 1 auto; min-width:0;}
+.book-body h3{ display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.done-list{ list-style:none; margin:0; padding:0;}
+.done-list li{
+display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center;
+padding:9px 2px; border-bottom:1.5px dashed var(--coral-soft); font-size:14.5px;
+}
+.done-list li:last-child{ border-bottom:none;}
+.done-list.what{ font-weight:700;}
+
+.food-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:480px){.food-grid{ grid-template-columns:1fr;}}
+.food-area{
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif; font-weight:900;
+font-size:15px; margin:16px 0 8px; color:var(--coral);
+}
+.food-area:first-of-type{ margin-top:2px;}
+.food-card{
+background:var(--card); border:2.5px solid var(--line); border-radius:16px;
+padding:12px 14px; box-shadow:var(--shadow);
+}
+.food-card h4{ margin:0 0 3px; font-size:15.5px; font-weight:900; font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;}
+.food-card p{ margin:2px 0; font-size:13px; color:var(--ink-soft);}
+
+.flight-card.route{
+display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+}
+.flight-card.code{ font-size:24px; font-weight:900;}
+.flight-card.arrow{ color:var(--coral); font-weight:900; font-size:19px;}
+.flight-card.time{ font-size:19px; font-weight:900;}
+.flight-card.fname{ font-weight:700; font-size:14px; color:var(--ink-soft);}
+
+.stay-row{
+display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline;
+padding:11px 2px; border-bottom:1.5px dashed var(--coral-soft);
+}
+.stay-row:last-child{ border-bottom:none;}
+.stay-row.when{ font-weight:900; font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif; flex:0 0 86px;}
+.stay-row.where{ font-weight:700; flex:1 1 180px;}
+.stay-row.price{ font-weight:700;}
+.stay-row.terms{ font-size:12.5px; color:var(--ink-soft); flex:1 1 100%;}
+
+.cash-big{
+font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;
+font-size:30px; font-weight:900; color:var(--coral);
+}
+.cash-flow{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:15px; font-weight:700; margin-top:6px;}
+.cash-flow.minus{ color:var(--red);}
+.cash-flow.rest{ color:var(--sage);}
+
+footer{ text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:36px;}
+.hidden{ display:none!important;}
+</style>
 </head>
 <body>
-
-  <!-- ==================== 頂部導覽列 + 雲端同步控制列 ==================== -->
-  <header class="app-header">
-    <nav class="nav-bar" aria-label="主導覽">
-      <button class="nav-tab active" data-tab="itinerary" onclick="switchTab('itinerary')">行程</button>
-      <button class="nav-tab" data-tab="bookings" onclick="switchTab('bookings')">
-        預約‼️
-        <span id="booking-nav-badge" class="nav-badge" style="display:none;">0</span>
-      </button>
-      <button class="nav-tab" data-tab="foodbank" onclick="switchTab('foodbank')">美食庫</button>
-      <button class="nav-tab" data-tab="flights" onclick="switchTab('flights')">航班</button>
-      <button class="nav-tab" data-tab="stays" onclick="switchTab('stays')">住宿</button>
-    </nav>
-
-    <div class="sync-bar">
-      <div class="sync-bar-inner">
-        <button id="sync-status-pill" class="sync-status syncing" onclick="onSyncStatusClick()">🔄 同步中...</button>
-        <div class="sync-actions">
-          <button class="sync-btn btn-pull" onclick="pullFromCloud(true)">🔄 同步</button>
-          <button class="sync-btn btn-push" onclick="askForceUpload()">⬆️ 強制上傳</button>
-          <button class="sync-btn btn-reset" onclick="askResetDefault()">✨ 重設最新預設</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 主內容區域 ==================== -->
-  <main class="app-main">
-
-    <!-- 分頁 1：每日行程 -->
-    <section id="section-itinerary" class="tab-section active">
-      <div class="section-head">
-        <div class="section-pill">❀ 每日行程 ❀</div>
-        <button class="action-pill-btn" onclick="openItemModal()">＋ 新增行程</button>
-      </div>
-
-      <div id="day-pills-wrap" class="day-pills-wrap"></div>
-
-      <div class="techo-card day-banner">
-        <div class="day-banner-top">
-          <h2 id="day-banner-title" class="day-banner-title"></h2>
-          <span class="transit-badge">🚆 全程大眾運輸</span>
-        </div>
-        <div class="day-banner-sub">
-          <span>👈 左右滑動卡片切換天數 👉</span>
-          <button class="link-btn" onclick="switchTab('foodbank')">＋ 從美食庫挑選</button>
-        </div>
-      </div>
-
-      <div id="timeline-swipe-area" class="timeline-list"></div>
-    </section>
-
-    <!-- 分頁 2：預約‼️ 清單 -->
-    <section id="section-bookings" class="tab-section">
-      <div class="section-head">
-        <div class="section-pill">❀ 預約清單 ‼️ ❀</div>
-        <span id="booking-progress-text" class="action-pill-btn" style="background: var(--card-bg); cursor: default;">已預約 0 / 0 項</span>
-      </div>
-
-      <div class="info-callout">
-        ‼️ 這裡自動彙整了 9 天行程與住宿中所有需要提前預約／訂位的餐廳、滑雪課程、交通與飯店。點選「🔗 前往線上訂位」或「📞 撥打訂位」完成後，直接點擊狀態鈕切換成 <strong>✅ 已預約</strong>，系統會立即同步給 Luka！
-      </div>
-
-      <div id="bookings-list" class="stack-list"></div>
-    </section>
-
-    <!-- 分頁 3：美食庫 -->
-    <section id="section-foodbank" class="tab-section">
-      <div class="section-head">
-        <div class="section-pill">❀ 美食口袋庫 ❀</div>
-        <span id="food-count-pill" class="action-pill-btn" style="background: var(--card-bg); cursor: default;">14 間</span>
-      </div>
-
-      <div class="filter-row">
-        <button class="filter-pill active" data-city="all" onclick="setFoodFilter('all')">全部 (14)</button>
-        <button class="filter-pill" data-city="札幌" onclick="setFoodFilter('札幌')">🍜 札幌 (5)</button>
-        <button class="filter-pill" data-city="函館" onclick="setFoodFilter('函館')">🦀 函館 (9)</button>
-      </div>
-
-      <div id="foodbank-list" class="stack-list"></div>
-    </section>
-
-    <!-- 分頁 4：航班資訊 -->
-    <section id="section-flights" class="tab-section">
-      <div class="section-head">
-        <div class="section-pill">❀ 航班資訊 ❀</div>
-        <span style="font-size: 12px; font-weight: 700; color: var(--ink-muted);">點擊卡片可編輯</span>
-      </div>
-
-      <div class="flight-card outbound" onclick="openFlightModal('outbound')">
-        <div class="washi-tape left"></div>
-        <div class="flight-top">
-          <span class="flight-tag">去程</span>
-          <span class="flight-tag" style="font-size:11px;">✏️ 編輯時刻/行李</span>
-        </div>
-        <div class="flight-main">
-          <div>
-            <h3 id="fl-out-airline" class="flight-airline"></h3>
-            <div id="fl-out-route" class="flight-route"></div>
-          </div>
-          <div id="fl-out-time" class="flight-time"></div>
-        </div>
-        <div id="fl-out-note" class="flight-note-box"></div>
-      </div>
-
-      <div class="flight-card inbound" onclick="openFlightModal('inbound')">
-        <div class="washi-tape right"></div>
-        <div class="flight-top">
-          <span class="flight-tag">回程</span>
-          <span class="flight-tag" style="font-size:11px;">✏️ 編輯時刻/行李</span>
-        </div>
-        <div class="flight-main">
-          <div>
-            <h3 id="fl-in-airline" class="flight-airline"></h3>
-            <div id="fl-in-route" class="flight-route"></div>
-          </div>
-          <div id="fl-in-time" class="flight-time"></div>
-        </div>
-        <div id="fl-in-note" class="flight-note-box"></div>
-      </div>
-
-      <!-- 機場大眾運輸指南 -->
-      <div class="techo-card" style="margin-top: 8px;">
-        <h3 class="card-title" style="margin-bottom: 10px;">🚆 機場往返市區・大眾運輸指南</h3>
-        <div class="card-transit-box">
-          <strong>【去程】新千歲機場 (CTS) → 札幌市區</strong><br>
-          • <strong>JR 快速 Airport 號</strong>：往 JR 札幌站約 37 分鐘，自由席 <strong>¥1,150</strong>（每 12 分鐘一班，出站西口步行 5 分即達京王廣場飯店）。<br>
-          • <strong>機場聯絡巴士</strong>：直達札幌市區主要飯店，車資約 <strong>¥1,300</strong>（免搬行李上下樓）。
-        </div>
-        <div class="card-transit-box" style="margin-bottom: 0;">
-          <strong>【回程】JR 函館站 → 函館機場 (HKD)</strong><br>
-          • <strong>函館帝產機場接駁巴士</strong>：於 JR 函館站前 11 號乘車處上車，直達機場約 20 分鐘，車資 <strong>¥700</strong>（免預約，現場付現或刷交通卡）。
-        </div>
-      </div>
-    </section>
-
-    <!-- 分頁 5：住宿安排 -->
-    <section id="section-stays" class="tab-section">
-      <div class="section-head">
-        <div class="section-pill">❀ 住宿安排 ❀</div>
-        <button class="action-pill-btn" onclick="openStayModal()">＋ 新增住宿</button>
-      </div>
-
-      <div id="stays-list" class="stack-list"></div>
-    </section>
-
-  </main>
-
-  <!-- ==================== Toast 提示 ==================== -->
-  <div id="toast-box" class="toast-box">已儲存</div>
-
-  <!-- ==================== Modal 1：新增 / 編輯行程 ==================== -->
-  <div id="item-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 id="item-modal-title" class="modal-title">編輯行程</h3>
-        <button class="modal-close" onclick="closeModal('item-modal')">✕</button>
-      </div>
-
-      <input type="hidden" id="im-id">
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">日期天數</label>
-          <select id="im-day" class="form-control">
-            <option value="1">DAY 1 (1/2 六)</option>
-            <option value="2">DAY 2 (1/3 日)</option>
-            <option value="3">DAY 3 (1/4 一)</option>
-            <option value="4">DAY 4 (1/5 二)</option>
-            <option value="5">DAY 5 (1/6 三)</option>
-            <option value="6">DAY 6 (1/7 四)</option>
-            <option value="7">DAY 7 (1/8 五)</option>
-            <option value="8">DAY 8 (1/9 六)</option>
-            <option value="9">DAY 9 (1/10 日)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">時間</label>
-          <input id="im-time" type="text" class="form-control" placeholder="例：18:30">
-        </div>
-      </div>
-
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">分類</label>
-          <select id="im-category" class="form-control">
-            <option value="交通">🚆 交通</option>
-            <option value="滑雪">⛷️ 滑雪</option>
-            <option value="美食">🍜 美食</option>
-            <option value="景點">📸 景點</option>
-            <option value="購物">🛍️ 購物</option>
-            <option value="住宿">🏨 住宿</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">預約狀態</label>
-          <select id="im-booking-status" class="form-control">
-            <option value="pending">‼️ 尚未預約</option>
-            <option value="done">✅ 已預約</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="checkbox-box">
-          <input id="im-need-booking" type="checkbox" style="width:16px;height:16px;">
-          <span>‼️ 此項目需要提前預約 / 訂位（自動同步至「預約‼️」分頁）</span>
-        </label>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">行程 / 餐廳標題</label>
-        <input id="im-title" type="text" class="form-control" placeholder="輸入地點或活動名稱">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">🚆 大眾運輸方式＆費用</label>
-        <textarea id="im-transit" rows="2" class="form-control" placeholder="例：搭市電至五稜郭公園前步行15分｜門票 ¥1,200"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">📍 Google Maps 導航地址 / 關鍵字</label>
-        <input id="im-address" type="text" class="form-control" placeholder="例：北海道函館市五稜郭町43-9">
-      </div>
-
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">🔗 線上訂位連結（選填）</label>
-          <input id="im-booking-url" type="url" class="form-control" placeholder="https://...">
-        </div>
-        <div class="form-group">
-          <label class="form-label">📞 預約電話（選填）</label>
-          <input id="im-phone" type="tel" class="form-control" placeholder="例：0138-23-0421">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">📝 備註 / 預約提醒</label>
-        <textarea id="im-note" rows="2" class="form-control" placeholder="公休日、集合時間或備案..."></textarea>
-      </div>
-
-      <div class="modal-footer">
-        <button id="im-del-btn" class="btn-danger" style="display:none;" onclick="deleteEditingItem()">刪除</button>
-        <button class="btn-primary" onclick="saveItemModal()">儲存並同步雲端</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Modal 2：新增 / 編輯住宿 ==================== -->
-  <div id="stay-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 id="stay-modal-title" class="modal-title">編輯住宿</h3>
-        <button class="modal-close" onclick="closeModal('stay-modal')">✕</button>
-      </div>
-
-      <input type="hidden" id="sm-id">
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">入住日期區間</label>
-          <input id="sm-dates" type="text" class="form-control" placeholder="1/7 - 1/10 (3晚)">
-        </div>
-        <div class="form-group">
-          <label class="form-label">餐食方案</label>
-          <input id="sm-meals" type="text" class="form-control" placeholder="不含餐 / 含早餐">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">飯店名稱</label>
-        <input id="sm-name" type="text" class="form-control" placeholder="輸入飯店名稱">
-      </div>
-
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">房型</label>
-          <input id="sm-room" type="text" class="form-control" placeholder="Standard Double / 雙床">
-        </div>
-        <div class="form-group">
-          <label class="form-label">預訂狀態</label>
-          <select id="sm-booking-status" class="form-control">
-            <option value="pending">‼️ 待預訂</option>
-            <option value="done">✅ 已預訂</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="checkbox-box">
-          <input id="sm-need-booking" type="checkbox" style="width:16px;height:16px;">
-          <span>‼️ 列入「預約‼️」清單提醒</span>
-        </label>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">🚆 大眾運輸交通說明</label>
-        <input id="sm-transit" type="text" class="form-control" placeholder="例：JR 函館站步行 3 分鐘">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">📍 飯店地址</label>
-        <input id="sm-address" type="text" class="form-control" placeholder="北海道...">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">🔗 訂房連結（選填）</label>
-        <input id="sm-booking-url" type="url" class="form-control" placeholder="https://...">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">📝 備註</label>
-        <textarea id="sm-note" rows="2" class="form-control"></textarea>
-      </div>
-
-      <div class="modal-footer">
-        <button id="sm-del-btn" class="btn-danger" style="display:none;" onclick="deleteEditingStay()">刪除</button>
-        <button class="btn-primary" onclick="saveStayModal()">儲存並同步雲端</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Modal 3：編輯航班 ==================== -->
-  <div id="flight-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 id="fm-title" class="modal-title">編輯航班資訊</h3>
-        <button class="modal-close" onclick="closeModal('flight-modal')">✕</button>
-      </div>
-      <input type="hidden" id="fm-type">
-      <div class="form-group">
-        <label class="form-label">航空公司與班號</label>
-        <input id="fm-airline" type="text" class="form-control">
-      </div>
-      <div class="form-group">
-        <label class="form-label">日期與航線</label>
-        <input id="fm-route" type="text" class="form-control">
-      </div>
-      <div class="form-group">
-        <label class="form-label">起降時刻</label>
-        <input id="fm-time" type="text" class="form-control" placeholder="例：11:55 - 16:40">
-      </div>
-      <div class="form-group">
-        <label class="form-label">行李額度與備註</label>
-        <textarea id="fm-note" rows="3" class="form-control"></textarea>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-primary" onclick="saveFlightModal()">儲存並同步雲端</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Modal 4：美食庫快速加入行程 ==================== -->
-  <div id="assign-food-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 class="modal-title">加入哪一天的行程？</h3>
-        <button class="modal-close" onclick="closeModal('assign-food-modal')">✕</button>
-      </div>
-      <div id="af-preview" class="card-transit-box" style="background:#ffedd5; border-color:var(--ink);"></div>
-      <div class="form-grid-2">
-        <div class="form-group">
-          <label class="form-label">選擇天數</label>
-          <select id="af-day" class="form-control">
-            <option value="1">DAY 1 (1/2 六・札幌)</option>
-            <option value="2">DAY 2 (1/3 日・札幌)</option>
-            <option value="3">DAY 3 (1/4 一・二世古)</option>
-            <option value="4">DAY 4 (1/5 二・札幌)</option>
-            <option value="5">DAY 5 (1/6 三・札幌)</option>
-            <option value="6">DAY 6 (1/7 四・函館)</option>
-            <option value="7">DAY 7 (1/8 五・函館)</option>
-            <option value="8">DAY 8 (1/9 六・函館)</option>
-            <option value="9">DAY 9 (1/10 日・函館)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">預計時間</label>
-          <input id="af-time" type="text" class="form-control" value="18:30">
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-primary" style="background: var(--coral);" onclick="confirmAssignFood()">確認加入並同步雲端</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Modal 5：共用確認視窗 ==================== -->
-  <div id="confirm-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 id="cm-title" class="modal-title">確認操作</h3>
-        <button class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
-      </div>
-      <p id="cm-desc" style="font-size:13px; font-weight:700; line-height:1.6; color:var(--ink-muted); margin:0;"></p>
-      <div class="modal-footer">
-        <button class="btn-secondary" onclick="closeModal('confirm-modal')">取消</button>
-        <button id="cm-ok-btn" class="btn-danger" style="flex:1;">確認</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== Modal 6：同步錯誤診斷 ==================== -->
-  <div id="error-modal" class="modal-backdrop">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3 class="modal-title" style="color:var(--danger-text);">⚠️ 雲端連線診斷</h3>
-        <button class="modal-close" onclick="closeModal('error-modal')">✕</button>
-      </div>
-      <div id="em-msg" class="info-callout" style="word-break:break-all; margin-bottom:0;"></div>
-      <div class="modal-footer">
-        <button class="btn-primary" style="background:var(--sky);" onclick="closeModal('error-modal'); pullFromCloud(true);">重新嘗試連線</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ==================== Supabase 雲端連線常數 ====================
-    const SUPABASE_URL = 'https://ndyzwkynqrbhddtklkir.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
-    const TABLE_NAME = 'hokkaido_trip';
-    const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v3';
-    const SCHEMA_VERSION = 3;
-
-    // ==================== 完整 v3 預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
-    const DEFAULT_STATE = {
-      schemaVersion: SCHEMA_VERSION,
-      flights: {
-        outbound: {
-          airline: '台灣虎航 IT234',
-          route: '2027/1/2 (六)｜桃園 TPE → 新千歲 CTS',
-          time: '依班表',
-          note: '託運 20kg / 手提 10kg（依購票方案為準）。抵達後搭 JR 快速 Airport 號往札幌約 37 分 (¥1,150)。'
-        },
-        inbound: {
-          airline: '星宇航空 JX861',
-          route: '2027/1/10 (日)｜函館 HKD → 桃園 TPE',
-          time: '依班表',
-          note: '託運 23kg / 手提 7kg（依購票方案為準）。起飛前 2～2.5 小時搭帝產機場巴士 (¥700) 抵達函館機場。'
-        }
-      },
-      days: [
-        {
-          day: 1, date: '1/2', weekday: '六',
-          headline: 'DAY 1｜1/2 (六) 抵達札幌・狸小路美食暖身',
-          items: [
-            {
-              id: 'd1-1', time: '下午抵達', category: '交通',
-              title: '虎航 IT234 抵達新千歲機場',
-              transit: '🚆 JR 快速 Airport 號往札幌約37分 (¥1,150) 或機場巴士 (¥1,300)',
-              address: '新千歲機場', note: '',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd1-2', time: '16:00', category: '住宿',
-              title: '入住 Keio Plaza Hotel Sapporo（連住2晚）',
-              transit: '🚶 JR 札幌站西口步行約5分鐘',
-              address: 'Keio Plaza Hotel Sapporo',
-              note: '房型：Standard Double Room（1/2–1/4）。先寄放行李或辦理入住。',
-              needBooking: false, bookingStatus: 'done', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd1-3', time: '18:30', category: '購物',
-              title: '狸小路商店街散步補貨',
-              transit: '🚇 地鐵南北線「大通/薄野」站步行2分',
-              address: '狸小路商店街 札幌', note: '',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd1-4', time: '19:30', category: '美食',
-              title: '牡蠣屋 Wine&Sake 居酒屋',
-              transit: '🚇 薄野站步行2分｜單點預算約 ¥4,000–5,000',
-              address: '北海道札幌市中央區南3條西3丁目3 Gダイニングビル 7階',
-              note: '18:00–00:00（牡蠣售完即打烊）。也可依體力改吃免預約的輝風拉麵。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://inline.app/booking/-Np3bkaYfnrqAO2yZn_H:inline-live-3/-Np3bkn5eObac1DOdpH0?language=zh-cn',
-              phone: ''
-            }
-          ]
-        },
-        {
-          day: 2, date: '1/3', weekday: '日',
-          headline: 'DAY 2｜1/3 (日) 札幌國際滑雪場教練課・螃蟹大餐',
-          items: [
-            {
-              id: 'd2-1', time: '07:30', category: '交通',
-              title: '前往札幌國際滑雪場（JR 錢函站／接駁車）',
-              transit: '🚆 JR 札幌→錢函站約22分 (¥440) 與教練集合，或搭定鐵直達巴士',
-              address: '錢函車站',
-              note: '請提前確認教練集合時間與裝備租借點。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd2-2', time: '09:30', category: '滑雪',
-              title: '札幌國際滑雪場 滑雪教練課（09:30–15:30）',
-              transit: '🎿 1日纜車券 ¥7,000（網購 ¥6,700，押金 ¥500）',
-              address: '札幌國際滑雪場',
-              note: '已預約教練課至 15:30，下課後搭車返回札幌市區整裝。',
-              needBooking: true, bookingStatus: 'done',
-              bookingUrl: 'https://www.sapporo-kokusai.jp/', phone: ''
-            },
-            {
-              id: 'd2-3', time: '18:30', category: '美食',
-              title: 'All you can eat crab KANIZA Sapporo（札幌螃蟹吃到飽）',
-              transit: '🚇 薄野站步行3分｜螃蟹吃到飽依方案計價',
-              address: '北海道札幌市中央區南4條西2丁目10-1 南4西2ビル 9F',
-              note: '旺季晚餐極易客滿，強烈建議提前透過 ebica 線上訂位！',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://booking.ebica.jp/webrsv/search/e014210401/35027', phone: ''
-            },
-            {
-              id: 'd2-4', time: '21:30', category: '美食',
-              title: '宵夜備選：札幌拉麵 輝風 薄野店',
-              transit: '🚇 薄野站步行3分｜拉麵約 ¥1,000 起（免預約現場排隊）',
-              address: '北海道札幌市中央區南5條西3丁目1 1F',
-              note: '開到凌晨，滑完雪想喝熱湯首選。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            }
-          ]
-        },
-        {
-          day: 3, date: '1/4', weekday: '一',
-          headline: 'DAY 3｜1/4 (一) Resort Liner 前往二世古・半日滑雪',
-          items: [
-            {
-              id: 'd3-1', time: '07:45', category: '交通',
-              title: 'Hokkaido Resort Liner #501（京王廣場→北方飯店）',
-              transit: '🚌 07:45 札幌京王廣場飯店上車 → 11:50 抵達北方飯店',
-              address: 'Keio Plaza Hotel Sapporo',
-              note: '已預約 #501 班次，建議提前15分鐘至大廳報到候車。',
-              needBooking: true, bookingStatus: 'done',
-              bookingUrl: 'https://www.access-n.jp/winter2026/en/', phone: ''
-            },
-            {
-              id: 'd3-2', time: '11:50', category: '住宿',
-              title: "Niseko Northern Resort An'nupuri 報到",
-              transit: '🏨 巴士直達飯店門口（標準雙床悠閒假期版）',
-              address: "Niseko Northern Resort An'nupuri",
-              note: '含 1/4 晚餐與 1/5 早餐，大件行李若留札幌可輕裝移動。',
-              needBooking: false, bookingStatus: 'done', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd3-3', time: '13:00', category: '滑雪',
-              title: '二世古安努普利 下午半日滑雪',
-              transit: '🎿 Ski-in / Ski-out 直通雪道｜現場或官網購半日/點數券',
-              address: 'Niseko Annupuri International Ski Area',
-              note: '視巴士抵達與雪況彈性調整，滑完可直接泡溫泉。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd3-4', time: '18:30', category: '美食',
-              title: '飯店包餐晚餐',
-              transit: '🍽️ 已包含於住宿方案（免額外預約外食）',
-              address: "Niseko Northern Resort An'nupuri", note: '',
-              needBooking: false, bookingStatus: 'done', bookingUrl: '', phone: ''
-            }
-          ]
-        },
-        {
-          day: 4, date: '1/5', weekday: '二',
-          headline: 'DAY 4｜1/5 (二) 二世古晨間滑雪・504 巴士返札幌',
-          items: [
-            {
-              id: 'd4-1', time: '07:30', category: '美食',
-              title: '飯店包餐早餐',
-              transit: '🍽️ 已包含於住宿方案',
-              address: "Niseko Northern Resort An'nupuri", note: '',
-              needBooking: false, bookingStatus: 'done', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd4-2', time: '09:00', category: '滑雪',
-              title: '二世古安努普利 上午半日滑雪',
-              transit: '🎿 退房寄放行李後滑上午場，預留時間換裝搭車',
-              address: 'Niseko Annupuri International Ski Area', note: '',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd4-3', time: '15:55', category: '交通',
-              title: 'Hokkaido Resort Liner #504（北方飯店→京王廣場）',
-              transit: '🚌 15:55 北方飯店上車 → 19:05–19:45 京王廣場飯店下車',
-              address: "Niseko Northern Resort An'nupuri",
-              note: '已預約 #504 班次，冬季路況可能微幅影響抵達時間。',
-              needBooking: true, bookingStatus: 'done',
-              bookingUrl: 'https://www.access-n.jp/winter2026/en/', phone: ''
-            },
-            {
-              id: 'd4-4', time: '20:00', category: '住宿',
-              title: '再次入住 Keio Plaza Hotel Sapporo',
-              transit: '🏨 巴士下車即達（1/5–1/6）',
-              address: 'Keio Plaza Hotel Sapporo', note: '',
-              needBooking: false, bookingStatus: 'done', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd4-5', time: '20:30', category: '美食',
-              title: 'Ougi やきとり奥義（日式串燒）',
-              transit: '🚇 薄野站步行5分｜單點串燒（營業至深夜）',
-              address: '北海道札幌市中央區南7條西4丁目2-3 LC5番館 2F',
-              note: '建議先電話預約（011-512-3050），或改吃免預約的輝風拉麵。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://yakitoriougi-susukino.com/', phone: '011-512-3050'
-            }
-          ]
-        },
-        {
-          day: 5, date: '1/6', weekday: '三',
-          headline: 'DAY 5｜1/6 (三) 札幌全日美食逛街（續留札幌）',
-          items: [
-            {
-              id: 'd5-1', time: '11:30', category: '美食',
-              title: '海膽專門店 世壱屋 札幌南二條店',
-              transit: '🚇 地鐵大通/巴士中心前步行5分｜海膽丼依時價',
-              address: '北海道札幌市中央區南2條東1丁目1-5',
-              note: '週三有午晚兩時段，建議提前至官網線上預約避免向隅。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://yoichiya.info/reservation/', phone: ''
-            },
-            {
-              id: 'd5-2', time: '14:00', category: '購物',
-              title: '札幌市區全日逛街採買（札幌站・大通・狸小路）',
-              transit: '🚇 地鐵南北線／地下步行空間串聯（全室內不怕下雪）',
-              address: '狸小路商店街 札幌',
-              note: '大丸百貨、Stella Place、MEGA 唐吉訶德、藥妝與雪具補貨。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd5-3', time: '18:30', category: '美食',
-              title: '札幌標記美食彈性自選',
-              transit: '🚇 薄野／狸小路商圈步行可達',
-              address: '薄野 札幌',
-              note: '點擊上方「+ 從美食庫挑選」自由補吃未吃到的標記店家（牡蠣屋、KANIZA、輝風拉麵、Ougi）。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd5-4', time: '21:00', category: '住宿',
-              title: '1/6–1/7 札幌住宿確認',
-              transit: '🏨 確認是否續住 Keio Plaza Hotel Sapporo（方便隔早搭 JR 往函館）',
-              address: 'Keio Plaza Hotel Sapporo',
-              note: '原訂 1/5–1/6 一晚，因 1/6 續留札幌，請記得補訂 1/6 當晚住宿！',
-              needBooking: true, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            }
-          ]
-        },
-        {
-          day: 6, date: '1/7', weekday: '四',
-          headline: 'DAY 6｜1/7 (四) JR 南下大沼國定公園 → 函館螃蟹大餐',
-          items: [
-            {
-              id: 'd6-1', time: '08:30', category: '交通',
-              title: 'JR 特急北斗號（札幌 → 大沼公園站）',
-              transit: '🚆 車程約3小時15分｜建議提前預訂指定席（全區間至函館約 ¥9,440）',
-              address: 'JR札幌站',
-              note: '冬季雪景列車熱門，建議開賣後提前於 JR 官網劃位（可選海側位）。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://www.jrhokkaido.co.jp/', phone: ''
-            },
-            {
-              id: 'd6-2', time: '12:00', category: '景點',
-              title: '大沼國定公園（中途順遊散步）',
-              transit: '🚶 JR 大沼公園站出站即達｜入園免費（車站有付費寄物櫃可寄行李）',
-              address: '大沼國定公園',
-              note: '必買「沼之家」元祖大沼團子，沿湖拍駒岳雪景，停留約2.5小時。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd6-3', time: '15:00', category: '交通',
-              title: 'JR 列車（大沼公園站 → JR 函館站）',
-              transit: '🚆 特急北斗約28分 (¥1,840) 或普通列車約50分 (¥680)',
-              address: 'JR函館站', note: '',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd6-4', time: '16:00', category: '住宿',
-              title: '函館住宿 Check-in（1/7–1/10 待定）',
-              transit: '🏨 建議訂在 JR 函館站／朝市周邊，搭市電與機場巴士最順',
-              address: 'JR函館站',
-              note: '訂好後可直接點此編輯或至「住宿」分頁填入飯店資訊。',
-              needBooking: true, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd6-5', time: '18:30', category: '美食',
-              title: 'はこだて海鮮料理 かに幸（函館螃蟹大餐）',
-              transit: '🚶 JR 函館站步行6分｜16:00–23:00（週一公休）',
-              address: '北海道函館市大手町9-10',
-              note: '老牌水產直營螃蟹料理，Toreta 支援 24 小時線上訂位，建議提早預約！',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://yoyaku.toreta.in/hakodatekanikou', phone: ''
-            }
-          ]
-        },
-        {
-          day: 7, date: '1/8', weekday: '五',
-          headline: 'DAY 7｜1/8 (五) 函館朝市 → 五稜郭塔 → 熱帶植物園看猴子泡湯',
-          items: [
-            {
-              id: 'd7-1', time: '08:30', category: '美食',
-              title: '函館朝市早午餐（朝市廣場・駅二市場・稲場魚介苑・北遊）',
-              transit: '🚶 JR 函館站步行2分｜免預約，現場吃現烤螃蟹、海鮮丼、釣活魷魚',
-              address: '函館朝市廣場',
-              note: '可現場挑「駅二市場」釣活魷魚、「㈲稲場魚介苑」海鮮丼或「北遊」買海鮮。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd7-2', time: '11:00', category: '景點',
-              title: '五稜郭塔（雪白星形城郭）',
-              transit: '🚋 函館市電「五稜郭公園前」下車步行15分｜門票 ¥1,200（09:00–18:00）',
-              address: '五稜郭塔',
-              note: '建議今日購買函館市電一日券 (¥600) 最划算！無需預約，現場購票登塔。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd7-3', time: '13:30', category: '景點',
-              title: '函館市熱帶植物園（冬季猴子泡溫泉）',
-              transit: '🚋 市電「湯之川溫泉」步行15分或搭函館巴士96號｜門票 ¥300（冬季 09:30–16:30）',
-              address: '函館市熱帶植物園',
-              note: '冬季限定「日本獼猴泡溫泉」就在這裡！16:30 閉園，建議 15:00 前入園，現場可買飼料餵猴子。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd7-4', time: '18:30', category: '美食',
-              title: '和牛・蟹・海鮮 遊膳（或 くらぶはうす）',
-              transit: '🚋 市電「五稜郭公園前」步行2分｜僅週五、六 18:00–22:00 營業',
-              address: '北海道函館市本町32-9',
-              note: '一週只開五六兩晚，務必先預約！若想改吃大門橫丁螃蟹居酒屋可從美食庫換「くらぶはうす」。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://autoreserve.com/zh-hk/restaurants/haJH9nwhAr29cxAEW2w6', phone: ''
-            }
-          ]
-        },
-        {
-          day: 8, date: '1/9', weekday: '六',
-          headline: 'DAY 8｜1/9 (六) 阿さ利壽喜燒 → 金森倉庫 → 八幡坂 → 函館山夜景',
-          items: [
-            {
-              id: 'd8-1', time: '11:30', category: '美食',
-              title: '壽喜燒 阿さ利本店',
-              transit: '🚋 函館市電「寶來町」下車步行1分｜11:00–14:30、16:00–21:00（週三公休）',
-              address: '北海道函館市寶來町10-11',
-              note: '函館超人氣百年壽喜燒！僅接受電話預約（0138-23-0421），建議提早 2 週請信用卡白金秘書或飯店代訂。',
-              needBooking: true, bookingStatus: 'pending', bookingUrl: '', phone: '0138-23-0421'
-            },
-            {
-              id: 'd8-2', time: '13:30', category: '景點',
-              title: '金森紅磚倉庫（海灣逛街・伴手禮）',
-              transit: '🚋 市電「十字街」步行5分（自阿さ利步行約12分）｜免費入場（09:30–19:00）',
-              address: '金森紅磚倉庫',
-              note: "必逛函館限定甜點 Pastry Snaffle's 起司蛋糕、明治館與海灣倉庫群。",
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd8-3', time: '15:15', category: '景點',
-              title: '八幡坂（絕美海景直線坡道）',
-              transit: '🚶 自金森紅磚倉庫步行約10分（或市電「末廣町」步行1分）｜24小時免費',
-              address: '八幡坂 函館',
-              note: '直通港口的經典拍照點，冬季路面易結冰請穿防滑鞋小心行走。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd8-4', time: '16:30', category: '景點',
-              title: '函館山纜車＆百萬夜景',
-              transit: '🚠 自八幡坂步行至山麓站約10分｜纜車來回 ¥1,800（預約 Genova 套餐可免費領取！）',
-              address: '函館山纜車山麓站',
-              note: '1月日落約 16:15–16:25，建議提前排隊上山卡位看藍調時刻與百萬夜景。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://334.co.jp/', phone: ''
-            },
-            {
-              id: 'd8-5', time: '17:30', category: '美食',
-              title: 'Restaurant Genova（函館山山頂景觀餐廳）',
-              transit: '🚠 函館山展望台 2F｜每日僅4組靠窗預約席（須點套餐）',
-              address: '北海道函館市元町19-7 函館山展望台2F',
-              note: '預約套餐可於山腳站1F售票處免費領取纜車來回票（建議提前30分領票）！注意天候因素無法取消。',
-              needBooking: true, bookingStatus: 'pending',
-              bookingUrl: 'https://www.tablecheck.com/zh-TW/genova/reserve/message', phone: ''
-            }
-          ]
-        },
-        {
-          day: 9, date: '1/10', weekday: '日',
-          headline: 'DAY 9｜1/10 (日) 函館最後採買 → 函館機場 JX861 返台',
-          items: [
-            {
-              id: 'd9-1', time: '09:00', category: '購物',
-              title: '函館朝市／車站最後伴手禮採買',
-              transit: '🚶 JR 函館站周邊步行（免預約）',
-              address: 'JR函館站',
-              note: '最後補買干貝、昆布、六花亭或再吃一碗朝市海鮮丼。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd9-2', time: '12:30', category: '交通',
-              title: '函館帝產機場接駁巴士（JR 函館站 → 函館機場）',
-              transit: '🚌 JR 函館站前 11 號乘車處｜車程約20分，車資 ¥700（免預約現場付費/刷卡）',
-              address: '函館機場',
-              note: '國際線建議起飛前 2～2.5 小時抵達機場辦理報到與免稅採買。',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            },
-            {
-              id: 'd9-3', time: '下午起飛', category: '交通',
-              title: '星宇航空 JX861 返回桃園機場',
-              transit: '✈️ 函館機場 (HKD) → 桃園機場 (TPE)',
-              address: '函館機場',
-              note: '航班時刻請依星宇航空最新公告為準，平安回家！',
-              needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: ''
-            }
-          ]
-        }
-      ],
-      stays: [
-        {
-          id: 'st-1', dates: '1/2 - 1/4 (2晚)', name: 'Keio Plaza Hotel Sapporo',
-          room: 'Standard Double Room', meals: '不含餐',
-          transit: 'JR 札幌站西口步行 5 分鐘',
-          address: '北海道札幌市中央區北5條西7丁目2番地1',
-          note: '已預訂完成。',
-          needBooking: false, bookingStatus: 'done', bookingUrl: ''
-        },
-        {
-          id: 'st-2', dates: '1/4 - 1/5 (1晚)', name: "Niseko Northern Resort An'nupuri",
-          room: '標準雙床悠閒假期版', meals: '含 1/4 晚餐 & 1/5 早餐',
-          transit: 'Hokkaido Resort Liner 直達飯店門口',
-          address: '北海道虻田郡二世古町ニセコ480-1',
-          note: '已預訂完成，Ski-in / Ski-out。',
-          needBooking: false, bookingStatus: 'done', bookingUrl: ''
-        },
-        {
-          id: 'st-3', dates: '1/5 - 1/6 (1晚)', name: 'Keio Plaza Hotel Sapporo',
-          room: 'Standard Double Room', meals: '不含餐',
-          transit: 'Resort Liner 504 下車即達，JR 札幌站步行 5 分',
-          address: '北海道札幌市中央區北5條西7丁目2番地1',
-          note: '已預訂完成。',
-          needBooking: false, bookingStatus: 'done', bookingUrl: ''
-        },
-        {
-          id: 'st-4', dates: '1/6 - 1/7 (1晚)', name: '札幌住宿（待確認續住）',
-          room: '待確認', meals: '待確認',
-          transit: '建議續住京王廣場或選札幌站／薄野周邊，方便 1/7 搭 JR 特急',
-          address: '北海道札幌市中央區',
-          note: '1/6 全日留札幌吃美食逛街，提醒確認京王廣場續住或改訂他館！',
-          needBooking: true, bookingStatus: 'pending', bookingUrl: ''
-        },
-        {
-          id: 'st-5', dates: '1/7 - 1/10 (3晚)', name: '函館住宿（待定・點擊自定義填寫）',
-          room: '待填入房型', meals: '待確認',
-          transit: '建議選 JR 函館站或朝市周邊，方便搭市電與機場巴士',
-          address: '北海道函館市若松町周邊',
-          note: '訂好後點「編輯」填入飯店名稱與地址即可同步給 Luka。',
-          needBooking: true, bookingStatus: 'pending', bookingUrl: ''
-        }
-      ],
-      foodBank: [
-        {
-          id: 'fb-1', city: '札幌', name: 'All you can eat crab KANIZA Sapporo',
-          transit: '🚇 薄野站步行3分｜螃蟹吃到飽',
-          address: '北海道札幌市中央區南4條西2丁目10-1 南4西2ビル 9F',
-          note: '旺季晚餐極易客滿，強烈建議提前透過 ebica 線上訂位。',
-          needBooking: true, bookingUrl: 'https://booking.ebica.jp/webrsv/search/e014210401/35027', phone: ''
-        },
-        {
-          id: 'fb-2', city: '札幌', name: '海膽專門店 世壱屋 札幌南二條店',
-          transit: '🚇 大通/巴士中心前步行5分｜海膽丼依時價',
-          address: '北海道札幌市中央區南2條東1丁目1-5',
-          note: '建議提前至官網線上預約；注意週四、週日僅開至 16:00。',
-          needBooking: true, bookingUrl: 'https://yoichiya.info/reservation/', phone: ''
-        },
-        {
-          id: 'fb-3', city: '札幌', name: '牡蠣屋 Wine&Sake 居酒屋',
-          transit: '🚇 薄野站步行2分｜單點預算約 ¥4,000–5,000',
-          address: '北海道札幌市中央區南3條西3丁目3 Gダイニングビル 7階',
-          note: '18:00–00:00（牡蠣售完即打烊），支援 inline 線上訂位。',
-          needBooking: true, bookingUrl: 'https://inline.app/booking/-Np3bkaYfnrqAO2yZn_H:inline-live-3/-Np3bkn5eObac1DOdpH0?language=zh-cn', phone: ''
-        },
-        {
-          id: 'fb-4', city: '札幌', name: 'Ougi やきとり奥義',
-          transit: '🚇 薄野站步行5分｜日式串燒（營業至深夜）',
-          address: '北海道札幌市中央區南7條西4丁目2-3 LC5番館 2F',
-          note: '建議電話預約（011-512-3050）。',
-          needBooking: true, bookingUrl: 'https://yakitoriougi-susukino.com/', phone: '011-512-3050'
-        },
-        {
-          id: 'fb-5', city: '札幌', name: '札幌拉麵 輝風 薄野店',
-          transit: '🚇 薄野站步行3分｜拉麵約 ¥1,000 起',
-          address: '北海道札幌市中央區南5條西3丁目1 1F',
-          note: '免預約・開到凌晨，滑完雪想喝熱湯首選。',
-          needBooking: false, bookingUrl: '', phone: ''
-        },
-        {
-          id: 'fb-6', city: '函館', name: 'はこだて海鮮料理 かに幸',
-          transit: '🚶 JR 函館站步行6分｜16:00–23:00（週一公休）',
-          address: '北海道函館市大手町9-10',
-          note: '水產直營螃蟹料理，Toreta 支援 24 小時線上訂位。',
-          needBooking: true, bookingUrl: 'https://yoyaku.toreta.in/hakodatekanikou', phone: ''
-        },
-        {
-          id: 'fb-7', city: '函館', name: 'カニ料理&海鮮居酒屋 くらぶはうす',
-          transit: '🚶 JR 函館站步行5分｜傍晚至晚間營業',
-          address: '北海道函館市松風町7-5',
-          note: '函館螃蟹料理＆海鮮居酒屋，建議提前預約。',
-          needBooking: true, bookingUrl: 'https://autoreserve.com/ja/restaurants/M3V9h2dTqqyvoSGZct4F', phone: '0138-23-2233'
-        },
-        {
-          id: 'fb-8', city: '函館', name: '和牛・蟹・海鮮 遊膳',
-          transit: '🚋 市電「五稜郭公園前」步行2分｜僅週五、六 18:00–22:00',
-          address: '北海道函館市本町32-9',
-          note: '週五六限定營業，務必先預約！',
-          needBooking: true, bookingUrl: 'https://autoreserve.com/zh-hk/restaurants/haJH9nwhAr29cxAEW2w6', phone: ''
-        },
-        {
-          id: 'fb-9', city: '函館', name: '壽喜燒 阿さ利本店',
-          transit: '🚋 市電「寶來町」步行1分｜週三公休',
-          address: '北海道函館市寶來町10-11',
-          note: '僅電話預約（0138-23-0421），建議提早 2 週請白金秘書或飯店代訂。',
-          needBooking: true, bookingUrl: '', phone: '0138-23-0421'
-        },
-        {
-          id: 'fb-10', city: '函館', name: 'Restaurant Genova 函館山山頂餐廳',
-          transit: '🚠 函館山展望台 2F｜每日限量靠窗席',
-          address: '北海道函館市元町19-7 函館山展望台2F',
-          note: '預約套餐免費贈纜車來回票（山腳站1F領取），天候因素不可取消。',
-          needBooking: true, bookingUrl: 'https://www.tablecheck.com/zh-TW/genova/reserve/message', phone: ''
-        },
-        {
-          id: 'fb-11', city: '函館', name: '函館朝市廣場',
-          transit: '🚶 JR 函館站步行2分｜早午餐免預約',
-          address: '北海道函館市若松町9-22',
-          note: '現烤螃蟹、海鮮丼、水果攤位集中地。',
-          needBooking: false, bookingUrl: '', phone: ''
-        },
-        {
-          id: 'fb-12', city: '函館', name: '函館朝市 駅二市場',
-          transit: '🚶 JR 函館站步行2分｜免預約',
-          address: '北海道函館市若松町9-19',
-          note: '現場體驗釣活魷魚與現切刺身。',
-          needBooking: false, bookingUrl: '', phone: ''
-        },
-        {
-          id: 'fb-13', city: '函館', name: '㈲稲場魚介苑',
-          transit: '🚶 JR 函館站步行2分｜どんぶり横丁內',
-          address: '北海道函館市若松町9-15 函館朝市どんぶり横丁內',
-          note: '朝市蓋飯橫丁人氣海鮮丼，免預約。',
-          needBooking: false, bookingUrl: '', phone: ''
-        },
-        {
-          id: 'fb-14', city: '函館', name: '北遊',
-          transit: '🚶 JR 函館站步行5分｜サクラ観光市場',
-          address: '北海道函館市大手町22-2 サクラ観光市場',
-          note: '早午餐海鮮與漁獲採買，免預約。',
-          needBooking: false, bookingUrl: '', phone: ''
-        }
-      ]
-    };
-
-    // ==================== 狀態管理與 Schema v3 驗證 ====================
-    let state = loadValidLocalState();
-    let selectedDay = 1;
-    let currentTab = 'itinerary';
-    let foodFilter = 'all';
-    let assigningFoodId = null;
-    let lastCloudUpdatedAt = null;
-    let lastSyncError = '';
-    let isSyncing = false;
-
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
-    }
-
-    function isValidV3State(obj) {
-      return Boolean(
-        obj &&
-        typeof obj === 'object' &&
-        obj.schemaVersion === SCHEMA_VERSION &&
-        Array.isArray(obj.days) &&
-        obj.days.length > 0 &&
-        obj.days[0] &&
-        typeof obj.days[0].date === 'string' &&
-        obj.days[0].date.trim() !== '' &&
-        Array.isArray(obj.stays) &&
-        Array.isArray(obj.foodBank)
-      );
-    }
-
-    function loadValidLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (isValidV3State(parsed)) return parsed;
-        }
-      } catch (e) {
-        console.warn('localStorage 讀取異常，使用 v3 預設資料', e);
-      }
-      return cloneDefault();
-    }
-
-    function saveLocalState() {
-      try {
-        state.schemaVersion = SCHEMA_VERSION;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage 寫入失敗', e);
-      }
-    }
-
-    // ==================== Supabase REST API 同步 ====================
-    function getHeaders(extra = {}) {
-      return {
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY,
-        'Content-Type': 'application/json',
-        ...extra
-      };
-    }
-
-    function setSyncPill(mode) {
-      const el = document.getElementById('sync-status-pill');
-      el.classList.remove('synced', 'syncing', 'offline');
-      el.classList.add(mode);
-      if (mode === 'synced') el.textContent = '☁️ 已與雲端同步';
-      else if (mode === 'syncing') el.textContent = '🔄 同步中...';
-      else el.textContent = '⚠️ 離線模式';
-    }
-
-    function onSyncStatusClick() {
-      if (lastSyncError) {
-        document.getElementById('em-msg').textContent = lastSyncError;
-        openModal('error-modal');
-      } else {
-        pullFromCloud(true);
-      }
-    }
-
-    async function pushToCloud(dataObj, showMsg = false) {
-      isSyncing = true;
-      setSyncPill('syncing');
-      const nowIso = new Date().toISOString();
-      dataObj.schemaVersion = SCHEMA_VERSION;
-
-      try {
-        let res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}`, {
-          method: 'POST',
-          headers: getHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
-          body: JSON.stringify({ id: ROW_ID, data: dataObj, updated_at: nowIso })
-        });
-
-        if (!res.ok) {
-          res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${ROW_ID}`, {
-            method: 'PATCH',
-            headers: getHeaders({ 'Prefer': 'return=representation' }),
-            body: JSON.stringify({ data: dataObj, updated_at: nowIso })
-          });
-        }
-
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`HTTP ${res.status}: ${txt}`);
-        }
-
-        const rows = await res.json();
-        lastCloudUpdatedAt = (Array.isArray(rows) && rows[0] && rows[0].updated_at) ? rows[0].updated_at : nowIso;
-        lastSyncError = '';
-        setSyncPill('synced');
-        if (showMsg) showToast('☁️ 已同步至 Supabase 雲端！');
-        return true;
-      } catch (err) {
-        lastSyncError = `寫入失敗：${err.message}`;
-        setSyncPill('offline');
-        if (showMsg) showToast('⚠️ 雲端寫入異常，已暫存於手機');
-        return false;
-      } finally {
-        isSyncing = false;
-      }
-    }
-
-    async function initCloudSync() {
-      setSyncPill('syncing');
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${ROW_ID}&select=data,updated_at`, {
-          method: 'GET',
-          headers: getHeaders()
-        });
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`HTTP ${res.status}: ${txt}`);
-        }
-        const rows = await res.json();
-        const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
-        const cloudData = row ? row.data : null;
-
-        if (!isValidV3State(cloudData)) {
-          // 偵測到舊版或空資料：自動升級至 v3 並立刻覆蓋雲端
-          state = cloneDefault();
-          saveLocalState();
-          renderAll();
-          const ok = await pushToCloud(state, false);
-          if (ok) {
-            showToast('✨ 已自動升級至最新行程（全程大眾運輸＋函館景點＋‼️預約連結）並同步雲端！', 4000);
-          }
-        } else {
-          state = cloudData;
-          lastCloudUpdatedAt = row.updated_at || null;
-          saveLocalState();
-          renderAll();
-          lastSyncError = '';
-          setSyncPill('synced');
-        }
-      } catch (err) {
-        lastSyncError = `連線失敗：${err.message}`;
-        setSyncPill('offline');
-      }
-    }
-
-    async function pullFromCloud(isManual = false) {
-      if (isSyncing) return;
-      if (!isManual && isAnyModalOpen()) return;
-      if (isManual) setSyncPill('syncing');
-
-      try {
-        const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${ROW_ID}&select=data,updated_at`, {
-          method: 'GET',
-          headers: getHeaders()
-        });
-        if (!res.ok) {
-          const txt = await res.text();
-          throw new Error(`HTTP ${res.status}: ${txt}`);
-        }
-        const rows = await res.json();
-        const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
-        const cloudData = row ? row.data : null;
-
-        if (isValidV3State(cloudData)) {
-          if (isManual || !lastCloudUpdatedAt || row.updated_at !== lastCloudUpdatedAt) {
-            state = cloudData;
-            lastCloudUpdatedAt = row.updated_at || null;
-            saveLocalState();
-            renderAll();
-          }
-          lastSyncError = '';
-          setSyncPill('synced');
-          if (isManual) showToast('🔄 已同步雲端最新行程！');
-        } else {
-          // 若雲端仍是舊結構，自動推送目前 v3
-          await pushToCloud(state, isManual);
-        }
-      } catch (err) {
-        lastSyncError = `拉取失敗：${err.message}`;
-        setSyncPill('offline');
-        if (isManual) showToast('⚠️ 無法連線雲端，點擊紅字查看原因');
-      }
-    }
-
-    async function commitChange(showMsg = true) {
-      saveLocalState();
-      renderAll();
-      await pushToCloud(state, showMsg);
-    }
-
-    // 每 20 秒自動背景同步（非編輯中）
-    setInterval(() => {
-      if (document.visibilityState === 'visible' && !isAnyModalOpen()) {
-        pullFromCloud(false);
-      }
-    }, 20000);
-
-    // ==================== 確認視窗動作 ====================
-    function openConfirm(title, desc, onOk) {
-      document.getElementById('cm-title').textContent = title;
-      document.getElementById('cm-desc').textContent = desc;
-      document.getElementById('cm-ok-btn').onclick = async () => {
-        closeModal('confirm-modal');
-        await onOk();
-      };
-      openModal('confirm-modal');
-    }
-
-    function askForceUpload() {
-      openConfirm(
-        '⬆️ 強制上傳本機資料',
-        '確定要將目前這支手機的行程覆蓋寫入 Supabase 雲端，並同步給 Luka 嗎？',
-        async () => { await pushToCloud(state, true); }
-      );
-    }
-
-    function askResetDefault() {
-      openConfirm(
-        '✨ 重設最新預設行程',
-        '確定要重設為最新版「全程大眾運輸＋函館五大景點＋‼️預約連結」預設行程，並立刻覆蓋同步至雲端嗎？',
-        async () => {
-          state = cloneDefault();
-          await commitChange(false);
-          showToast('✨ 已重設最新預設行程並同步雲端！', 3200);
-        }
-      );
-    }
-
-    // ==================== 分頁切換 ====================
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      ['itinerary', 'bookings', 'foodbank', 'flights', 'stays'].forEach(name => {
-        document.getElementById(`section-${name}`).classList.toggle('active', name === tab);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // ==================== 渲染核心（全防禦性 fallback，絕不出現 undefined） ====================
-    function renderAll() {
-      renderDayPills();
-      renderTimeline();
-      renderBookings();
-      renderFoodBank();
-      renderFlights();
-      renderStays();
-    }
-
-    function getDayObj(dayNum) {
-      const days = Array.isArray(state.days) ? state.days : [];
-      return days.find(d => Number(d.day) === Number(dayNum)) || days[0] || { day: 1, date: '1/2', weekday: '六', headline: 'DAY 1', items: [] };
-    }
-
-    function mapUrl(addr, fallback) {
-      const q = encodeURIComponent(addr || fallback || '北海道');
-      return `https://www.google.com/maps/search/?api=1&query=${q}`;
-    }
-
-    function renderDayPills() {
-      const wrap = document.getElementById('day-pills-wrap');
-      const days = Array.isArray(state.days) ? state.days : [];
-      wrap.innerHTML = days.map(d => {
-        const dayNum = Number(d.day) || 1;
-        const dateStr = d.date || '';
-        const wkStr = d.weekday ? `(${d.weekday})` : '';
-        const active = dayNum === selectedDay ? 'active' : '';
-        return `
-          <button id="day-pill-${dayNum}" class="day-pill ${active}" onclick="selectDay(${dayNum})">
-            <span class="day-pill-num">DAY ${dayNum}</span>
-            <span class="day-pill-date">${esc(dateStr)} ${esc(wkStr)}</span>
-          </button>
-        `;
-      }).join('');
-
-      setTimeout(() => {
-        const el = document.getElementById(`day-pill-${selectedDay}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }, 30);
-    }
-
-    function selectDay(dayNum) {
-      const maxDay = (Array.isArray(state.days) && state.days.length) ? state.days.length : 9;
-      if (dayNum < 1 || dayNum > maxDay) return;
-      selectedDay = dayNum;
-      renderDayPills();
-      renderTimeline();
-    }
-
-    function renderTimeline() {
-      const dayObj = getDayObj(selectedDay);
-      document.getElementById('day-banner-title').textContent = dayObj.headline || `DAY ${dayObj.day || 1}｜${dayObj.date || ''}`;
-
-      const listEl = document.getElementById('timeline-swipe-area');
-      const items = Array.isArray(dayObj.items) ? dayObj.items : [];
-
-      if (items.length === 0) {
-        listEl.innerHTML = `
-          <div class="techo-card" style="text-align:center; padding:28px 16px;">
-            <div style="font-size:28px; margin-bottom:6px;">🗓️</div>
-            <div style="font-weight:900; font-size:14px; margin-bottom:10px;">這一天目前沒有安排行程</div>
-            <button class="action-pill-btn" onclick="openItemModal()">＋ 新增行程</button>
-          </div>
-        `;
-        return;
-      }
-
-      listEl.innerHTML = items.map((it, idx) => {
-        const cat = it.category || '行程';
-        const time = it.time || '彈性';
-        const title = it.title || '未命名行程';
-        const transit = it.transit || '';
-        const note = it.note || '';
-        const addr = it.address || '';
-        const bUrl = it.bookingUrl || '';
-        const phone = it.phone || '';
-        const needBooking = Boolean(it.needBooking);
-        const isDone = it.bookingStatus === 'done';
-
-        const bookingBadge = needBooking
-          ? `<button class="booking-pill ${isDone ? 'done' : 'pending'}" onclick="toggleItemBooking(${dayObj.day}, '${esc(it.id)}')">
-              ${isDone ? '✅ 已預約' : '‼️ 需預約'}
-            </button>`
-          : '';
-
-        return `
-          <div class="timeline-row">
-            <div class="timeline-dot"></div>
-            ${idx < items.length - 1 ? '<div class="timeline-line"></div>' : ''}
-            <div class="techo-card">
-              <div class="card-top-row">
-                <div class="card-badges">
-                  <span class="time-pill">${esc(time)}</span>
-                  <span class="cat-pill cat-${esc(cat)}">${esc(cat)}</span>
-                  ${bookingBadge}
-                </div>
-                <div class="card-tools">
-                  ${idx > 0 ? `<button class="icon-mini-btn" title="往上移" onclick="moveItem(${dayObj.day}, '${esc(it.id)}', -1)">↑</button>` : ''}
-                  ${idx < items.length - 1 ? `<button class="icon-mini-btn" title="往下移" onclick="moveItem(${dayObj.day}, '${esc(it.id)}', 1)">↓</button>` : ''}
-                  <button class="edit-mini-btn" onclick="openItemModal('${esc(it.id)}', ${dayObj.day})">編輯</button>
-                </div>
-              </div>
-
-              <h3 class="card-title">${esc(title)}</h3>
-
-              ${transit ? `<div class="card-transit-box">${esc(transit)}</div>` : ''}
-              ${note ? `<p class="card-note">📝 ${esc(note)}</p>` : ''}
-
-              <div class="card-actions">
-                ${bUrl ? `<a class="btn-link-booking" href="${esc(bUrl)}" target="_blank" rel="noopener noreferrer">🔗 線上訂位 / 預約</a>` : ''}
-                ${phone ? `<a class="btn-link-phone" href="tel:${esc(phone)}">📞 撥打訂位 ${esc(phone)}</a>` : ''}
-                ${addr ? `<a class="btn-link-map" href="${mapUrl(addr, title)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // ==================== 預約‼️ 分頁 ====================
-    function renderBookings() {
-      const list = [];
-      (state.days || []).forEach(d => {
-        (d.items || []).forEach(it => {
-          if (it.needBooking) {
-            list.push({
-              kind: 'item',
-              day: d.day,
-              id: it.id,
-              when: `DAY ${d.day || ''} (${d.date || ''} ${d.weekday || ''}) ${it.time || ''}`,
-              title: it.title || '未命名項目',
-              note: it.note || it.transit || '',
-              isDone: it.bookingStatus === 'done',
-              bookingUrl: it.bookingUrl || '',
-              phone: it.phone || ''
-            });
-          }
-        });
-      });
-
-      (state.stays || []).forEach(st => {
-        if (st.needBooking) {
-          list.push({
-            kind: 'stay',
-            id: st.id,
-            when: `住宿｜${st.dates || ''}`,
-            title: st.name || '待定住宿',
-            note: st.note || st.transit || '',
-            isDone: st.bookingStatus === 'done',
-            bookingUrl: st.bookingUrl || '',
-            phone: ''
-          });
-        }
-      });
-
-      const doneCount = list.filter(x => x.isDone).length;
-      const pendingCount = list.length - doneCount;
-      document.getElementById('booking-progress-text').textContent = `已預約 ${doneCount} / ${list.length} 項`;
-
-      const badge = document.getElementById('booking-nav-badge');
-      if (pendingCount > 0) {
-        badge.textContent = pendingCount;
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
-
-      const container = document.getElementById('bookings-list');
-      if (list.length === 0) {
-        container.innerHTML = `<div class="techo-card" style="text-align:center; font-size:13px; font-weight:700;">目前沒有標記需要預約的項目！</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(b => `
-        <div class="techo-card ${b.isDone ? 'booking-card-done' : ''}">
-          <div class="card-top-row">
-            <span class="time-pill">${esc(b.when)}</span>
-            <button class="booking-pill ${b.isDone ? 'done' : 'pending'}"
-              onclick="${b.kind === 'item' ? `toggleItemBooking(${b.day}, '${esc(b.id)}')` : `toggleStayBooking('${esc(b.id)}')`}">
-              ${b.isDone ? '✅ 已預約' : '‼️ 尚未預約'}
-            </button>
-          </div>
-          <h3 class="card-title ${b.isDone ? 'line-through' : ''}">${esc(b.title)}</h3>
-          ${b.note ? `<p class="card-note">${esc(b.note)}</p>` : ''}
-          <div class="card-actions">
-            ${b.bookingUrl ? `<a class="btn-link-booking" href="${esc(b.bookingUrl)}" target="_blank" rel="noopener noreferrer">🔗 前往線上訂位</a>` : ''}
-            ${b.phone ? `<a class="btn-link-phone" href="tel:${esc(b.phone)}">📞 撥打訂位 ${esc(b.phone)}</a>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function toggleItemBooking(dayNum, itemId) {
-      const dayObj = getDayObj(dayNum);
-      const it = (dayObj.items || []).find(x => x.id === itemId);
-      if (!it) return;
-      it.bookingStatus = it.bookingStatus === 'done' ? 'pending' : 'done';
-      await commitChange(false);
-      showToast(it.bookingStatus === 'done' ? '✅ 已標記為「已預約」並同步雲端' : '‼️ 已改回「尚未預約」');
-    }
-
-    async function toggleStayBooking(stayId) {
-      const st = (state.stays || []).find(x => x.id === stayId);
-      if (!st) return;
-      st.bookingStatus = st.bookingStatus === 'done' ? 'pending' : 'done';
-      await commitChange(false);
-      showToast(st.bookingStatus === 'done' ? '✅ 住宿已標記預訂完成！' : '‼️ 住宿已改回待預訂');
-    }
-
-    // ==================== 美食庫分頁 ====================
-    function setFoodFilter(city) {
-      foodFilter = city;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.city === city);
-      });
-      renderFoodBank();
-    }
-
-    function renderFoodBank() {
-      const all = Array.isArray(state.foodBank) ? state.foodBank : [];
-      const filtered = foodFilter === 'all' ? all : all.filter(f => f.city === foodFilter);
-      document.getElementById('food-count-pill').textContent = `${filtered.length} 間`;
-
-      document.getElementById('foodbank-list').innerHTML = filtered.map(f => `
-        <div class="techo-card">
-          <div class="card-top-row">
-            <div class="card-badges">
-              <span class="cat-pill cat-美食">${esc(f.city || '北海道')}</span>
-              ${f.needBooking
-                ? `<span class="booking-pill pending" style="cursor:default;">‼️ 需預約</span>`
-                : `<span class="cat-pill cat-交通">免預約</span>`}
-            </div>
-            <button class="edit-mini-btn" style="background:var(--coral);" onclick="openAssignFood('${esc(f.id)}')">＋ 加入行程</button>
-          </div>
-          <h3 class="card-title">${esc(f.name || '')}</h3>
-          ${f.transit ? `<div class="card-transit-box">${esc(f.transit)}</div>` : ''}
-          ${f.note ? `<p class="card-note">📝 ${esc(f.note)}</p>` : ''}
-          <div class="card-actions">
-            ${f.bookingUrl ? `<a class="btn-link-booking" href="${esc(f.bookingUrl)}" target="_blank" rel="noopener noreferrer">🔗 線上訂位</a>` : ''}
-            ${f.phone ? `<a class="btn-link-phone" href="tel:${esc(f.phone)}">📞 ${esc(f.phone)}</a>` : ''}
-            <a class="btn-link-map" href="${mapUrl(f.address, f.name)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openAssignFood(foodId) {
-      assigningFoodId = foodId;
-      const f = (state.foodBank || []).find(x => x.id === foodId);
-      if (!f) return;
-      document.getElementById('af-preview').innerHTML = `<strong>${esc(f.name)}</strong><br>${esc(f.transit || '')}`;
-      document.getElementById('af-day').value = selectedDay;
-      openModal('assign-food-modal');
-    }
-
-    async function confirmAssignFood() {
-      const f = (state.foodBank || []).find(x => x.id === assigningFoodId);
-      if (!f) return;
-      const dayNum = Number(document.getElementById('af-day').value) || 1;
-      const time = document.getElementById('af-time').value.trim() || '18:30';
-      const dayObj = getDayObj(dayNum);
-      if (!Array.isArray(dayObj.items)) dayObj.items = [];
-
-      dayObj.items.push({
-        id: 'it-' + Date.now(),
-        time,
-        category: '美食',
-        title: f.name || '標記美食',
-        transit: f.transit || '',
-        address: f.address || '',
-        note: f.note || '',
-        needBooking: Boolean(f.needBooking),
-        bookingStatus: 'pending',
-        bookingUrl: f.bookingUrl || '',
-        phone: f.phone || ''
-      });
-
-      selectedDay = dayNum;
-      closeModal('assign-food-modal');
-      switchTab('itinerary');
-      await commitChange(true);
-    }
-
-    // ==================== 航班分頁 ====================
-    function renderFlights() {
-      const o = (state.flights && state.flights.outbound) || DEFAULT_STATE.flights.outbound;
-      const i = (state.flights && state.flights.inbound) || DEFAULT_STATE.flights.inbound;
-
-      document.getElementById('fl-out-airline').textContent = o.airline || '';
-      document.getElementById('fl-out-route').textContent = o.route || '';
-      document.getElementById('fl-out-time').textContent = o.time || '';
-      document.getElementById('fl-out-note').textContent = o.note || '';
-
-      document.getElementById('fl-in-airline').textContent = i.airline || '';
-      document.getElementById('fl-in-route').textContent = i.route || '';
-      document.getElementById('fl-in-time').textContent = i.time || '';
-      document.getElementById('fl-in-note').textContent = i.note || '';
-    }
-
-    function openFlightModal(type) {
-      const f = (state.flights && state.flights[type]) || DEFAULT_STATE.flights[type];
-      document.getElementById('fm-type').value = type;
-      document.getElementById('fm-title').textContent = type === 'outbound' ? '編輯去程航班' : '編輯回程航班';
-      document.getElementById('fm-airline').value = f.airline || '';
-      document.getElementById('fm-route').value = f.route || '';
-      document.getElementById('fm-time').value = f.time || '';
-      document.getElementById('fm-note').value = f.note || '';
-      openModal('flight-modal');
-    }
-
-    async function saveFlightModal() {
-      const type = document.getElementById('fm-type').value;
-      if (!state.flights) state.flights = {};
-      state.flights[type] = {
-        airline: document.getElementById('fm-airline').value.trim() || '航班',
-        route: document.getElementById('fm-route').value.trim(),
-        time: document.getElementById('fm-time').value.trim() || '依班表',
-        note: document.getElementById('fm-note').value.trim()
-      };
-      closeModal('flight-modal');
-      await commitChange(true);
-    }
-
-    // ==================== 住宿分頁 ====================
-    function renderStays() {
-      const stays = Array.isArray(state.stays) ? state.stays : [];
-      document.getElementById('stays-list').innerHTML = stays.map(st => {
-        const isDone = st.bookingStatus === 'done';
-        const showPendingBg = st.needBooking && !isDone;
-        return `
-          <div class="techo-card ${showPendingBg ? 'stay-pending-bg' : ''}">
-            <div class="card-top-row">
-              <span class="cat-pill cat-住宿">${esc(st.dates || '')}</span>
-              <div class="card-tools">
-                ${st.needBooking ? `
-                  <button class="booking-pill ${isDone ? 'done' : 'pending'}" onclick="toggleStayBooking('${esc(st.id)}')">
-                    ${isDone ? '✅ 已預訂' : '‼️ 待預訂'}
-                  </button>` : `<span class="booking-pill done" style="cursor:default;">✅ 已預訂</span>`}
-                <button class="edit-mini-btn" onclick="openStayModal('${esc(st.id)}')">編輯</button>
-              </div>
-            </div>
-            <h3 class="card-title">${esc(st.name || '')}</h3>
-            <div class="card-badges" style="margin-bottom:8px;">
-              <span class="time-pill">🛏️ ${esc(st.room || '未填房型')}</span>
-              <span class="cat-pill cat-購物">🍽️ ${esc(st.meals || '不含餐')}</span>
-            </div>
-            ${st.transit ? `<div class="card-transit-box">🚆 ${esc(st.transit)}</div>` : ''}
-            ${st.note ? `<p class="card-note">📝 ${esc(st.note)}</p>` : ''}
-            <div class="card-actions">
-              ${st.bookingUrl ? `<a class="btn-link-booking" href="${esc(st.bookingUrl)}" target="_blank" rel="noopener noreferrer">🔗 訂房連結</a>` : ''}
-              ${st.address ? `<a class="btn-link-map" href="${mapUrl(st.address, st.name)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // ==================== 行程與住宿編輯 Modal ====================
-    function openItemModal(itemId = null, dayNum = selectedDay) {
-      const delBtn = document.getElementById('im-del-btn');
-      if (itemId) {
-        const dayObj = getDayObj(dayNum);
-        const it = (dayObj.items || []).find(x => x.id === itemId);
-        if (!it) return;
-        document.getElementById('item-modal-title').textContent = '編輯行程卡片';
-        document.getElementById('im-id').value = it.id;
-        document.getElementById('im-day').value = dayObj.day;
-        document.getElementById('im-time').value = it.time || '';
-        document.getElementById('im-category').value = it.category || '景點';
-        document.getElementById('im-need-booking').checked = Boolean(it.needBooking);
-        document.getElementById('im-booking-status').value = it.bookingStatus === 'done' ? 'done' : 'pending';
-        document.getElementById('im-title').value = it.title || '';
-        document.getElementById('im-transit').value = it.transit || '';
-        document.getElementById('im-address').value = it.address || '';
-        document.getElementById('im-booking-url').value = it.bookingUrl || '';
-        document.getElementById('im-phone').value = it.phone || '';
-        document.getElementById('im-note').value = it.note || '';
-        delBtn.style.display = 'inline-block';
-      } else {
-        document.getElementById('item-modal-title').textContent = '新增自定義行程';
-        document.getElementById('im-id').value = '';
-        document.getElementById('im-day').value = selectedDay;
-        document.getElementById('im-time').value = '14:00';
-        document.getElementById('im-category').value = '景點';
-        document.getElementById('im-need-booking').checked = false;
-        document.getElementById('im-booking-status').value = 'pending';
-        document.getElementById('im-title').value = '';
-        document.getElementById('im-transit').value = '';
-        document.getElementById('im-address').value = '';
-        document.getElementById('im-booking-url').value = '';
-        document.getElementById('im-phone').value = '';
-        document.getElementById('im-note').value = '';
-        delBtn.style.display = 'none';
-      }
-      openModal('item-modal');
-    }
-
-    async function saveItemModal() {
-      const id = document.getElementById('im-id').value;
-      const targetDay = Number(document.getElementById('im-day').value) || 1;
-      const title = document.getElementById('im-title').value.trim();
-      if (!title) {
-        showToast('請輸入行程或餐廳名稱！');
-        return;
-      }
-
-      const newObj = {
-        id: id || ('it-' + Date.now()),
-        time: document.getElementById('im-time').value.trim() || '彈性',
-        category: document.getElementById('im-category').value || '行程',
-        title,
-        transit: document.getElementById('im-transit').value.trim(),
-        address: document.getElementById('im-address').value.trim(),
-        bookingUrl: document.getElementById('im-booking-url').value.trim(),
-        phone: document.getElementById('im-phone').value.trim(),
-        note: document.getElementById('im-note').value.trim(),
-        needBooking: document.getElementById('im-need-booking').checked,
-        bookingStatus: document.getElementById('im-booking-status').value || 'pending'
-      };
-
-      // 若是編輯且跨天移動，先從原本的天數移除
-      if (id) {
-        (state.days || []).forEach(d => {
-          if (Array.isArray(d.items)) {
-            const idx = d.items.findIndex(x => x.id === id);
-            if (idx !== -1) {
-              if (Number(d.day) === targetDay) {
-                d.items[idx] = newObj;
-              } else {
-                d.items.splice(idx, 1);
-                const dest = getDayObj(targetDay);
-                dest.items.push(newObj);
-              }
-            }
-          }
-        });
-      } else {
-        const dest = getDayObj(targetDay);
-        if (!Array.isArray(dest.items)) dest.items = [];
-        dest.items.push(newObj);
-      }
-
-      selectedDay = targetDay;
-      closeModal('item-modal');
-      await commitChange(true);
-    }
-
-    async function deleteEditingItem() {
-      const id = document.getElementById('im-id').value;
-      (state.days || []).forEach(d => {
-        if (Array.isArray(d.items)) {
-          d.items = d.items.filter(x => x.id !== id);
-        }
-      });
-      closeModal('item-modal');
-      await commitChange(true);
-    }
-
-    async function moveItem(dayNum, itemId, dir) {
-      const dayObj = getDayObj(dayNum);
-      const items = dayObj.items || [];
-      const idx = items.findIndex(x => x.id === itemId);
-      const target = idx + dir;
-      if (idx === -1 || target < 0 || target >= items.length) return;
-      [items[idx], items[target]] = [items[target], items[idx]];
-      await commitChange(false);
-    }
-
-    function openStayModal(stayId = null) {
-      const delBtn = document.getElementById('sm-del-btn');
-      if (stayId) {
-        const st = (state.stays || []).find(x => x.id === stayId);
-        if (!st) return;
-        document.getElementById('stay-modal-title').textContent = '編輯住宿資訊';
-        document.getElementById('sm-id').value = st.id;
-        document.getElementById('sm-dates').value = st.dates || '';
-        document.getElementById('sm-meals').value = st.meals || '';
-        document.getElementById('sm-name').value = st.name || '';
-        document.getElementById('sm-room').value = st.room || '';
-        document.getElementById('sm-need-booking').checked = Boolean(st.needBooking);
-        document.getElementById('sm-booking-status').value = st.bookingStatus === 'done' ? 'done' : 'pending';
-        document.getElementById('sm-transit').value = st.transit || '';
-        document.getElementById('sm-address').value = st.address || '';
-        document.getElementById('sm-booking-url').value = st.bookingUrl || '';
-        document.getElementById('sm-note').value = st.note || '';
-        delBtn.style.display = 'inline-block';
-      } else {
-        document.getElementById('stay-modal-title').textContent = '新增住宿';
-        document.getElementById('sm-id').value = '';
-        document.getElementById('sm-dates').value = '1/7 - 1/10 (3晚)';
-        document.getElementById('sm-meals').value = '不含餐';
-        document.getElementById('sm-name').value = '';
-        document.getElementById('sm-room').value = '雙床房';
-        document.getElementById('sm-need-booking').checked = true;
-        document.getElementById('sm-booking-status').value = 'pending';
-        document.getElementById('sm-transit').value = '';
-        document.getElementById('sm-address').value = '';
-        document.getElementById('sm-booking-url').value = '';
-        document.getElementById('sm-note').value = '';
-        delBtn.style.display = 'none';
-      }
-      openModal('stay-modal');
-    }
-
-    async function saveStayModal() {
-      const id = document.getElementById('sm-id').value;
-      const name = document.getElementById('sm-name').value.trim();
-      if (!name) {
-        showToast('請輸入飯店名稱！');
-        return;
-      }
-      const obj = {
-        id: id || ('st-' + Date.now()),
-        dates: document.getElementById('sm-dates').value.trim(),
-        meals: document.getElementById('sm-meals').value.trim(),
-        name,
-        room: document.getElementById('sm-room').value.trim(),
-        needBooking: document.getElementById('sm-need-booking').checked,
-        bookingStatus: document.getElementById('sm-booking-status').value || 'pending',
-        transit: document.getElementById('sm-transit').value.trim(),
-        address: document.getElementById('sm-address').value.trim(),
-        bookingUrl: document.getElementById('sm-booking-url').value.trim(),
-        note: document.getElementById('sm-note').value.trim()
-      };
-      if (!Array.isArray(state.stays)) state.stays = [];
-      if (id) {
-        const idx = state.stays.findIndex(x => x.id === id);
-        if (idx !== -1) state.stays[idx] = obj;
-      } else {
-        state.stays.push(obj);
-      }
-      closeModal('stay-modal');
-      await commitChange(true);
-    }
-
-    async function deleteEditingStay() {
-      const id = document.getElementById('sm-id').value;
-      state.stays = (state.stays || []).filter(x => x.id !== id);
-      closeModal('stay-modal');
-      await commitChange(true);
-    }
-
-    // ==================== 手機左右滑動切換天數 ====================
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const swipeArea = document.getElementById('timeline-swipe-area');
-
-    swipeArea.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    swipeArea.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      const dy = e.changedTouches[0].screenY - touchStartY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) selectDay(selectedDay + 1);
-        else selectDay(selectedDay - 1);
-      }
-    }, { passive: true });
-
-    // ==================== 通用工具 ====================
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function isAnyModalOpen() {
-      return document.querySelectorAll('.modal-backdrop.open').length > 0;
-    }
-
-    let toastTimer = null;
-    function showToast(msg, duration = 2600) {
-      const box = document.getElementById('toast-box');
-      box.textContent = msg;
-      box.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => box.classList.remove('show'), duration);
-    }
-
-    function esc(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    window.onload = function () {
-      renderAll();
-      initCloudSync();
-    };
-  </script>
+<div class="wrap">
+
+<header class="hero">
+<div class="snow">❄ ❄ ❄</div>
+<h1>北海道 9天8夜<br />滑雪美食手帳</h1>
+<div class="dates">2027/1/2（六）— 1/10（日）・札幌 → 二世谷 → 小樽 → 函館</div>
+<div class="meta">
+<span class="pill hot">出發倒數 <span class="num" id="countdown">21</span> 天</span>
+<span class="pill">🚆 全程大眾運輸</span>
+<span class="pill">👥 2 人同行</span>
+<span class="pill">💴 日幣現金 ¥110,000</span>
+</div>
+</header>
+
+<nav class="topnav" aria-label="章節導覽">
+<a href="#itinerary">行程</a>
+<a href="#booking" class="alert">預約 ‼️</a>
+<a href="#food">美食庫</a>
+<a href="#flights">航班</a>
+<a href="#stay">住宿</a>
+<a href="#cash">現金備忘</a>
+</nav>
+
+<!-- ================= 每日行程 ================= -->
+<section id="itinerary">
+<h2 class="sec-title">❀ 每日行程 ❀</h2>
+<div class="daytabs" role="tablist" aria-label="選擇天數" id="daytabs"></div>
+<div id="daypanels"></div>
+<div class="daynav">
+<button type="button" id="prevDay">← 前一天</button>
+<button type="button" id="nextDay">後一天 →</button>
+</div>
+</section>
+
+<!-- ================= 預約清單 ================= -->
+<section id="booking">
+<h2 class="sec-title">❀ 預約清單 ‼️ ❀</h2>
+<p class="sec-note">依「位子最稀缺、最該先訂」的順序排。價格為 2026/12/10–12/11 查詢結果，訂之前會再重查一次。</p>
+<div id="booking-list"></div>
+
+<div class="card">
+<h3>✅ 已預約完成</h3>
+<ul class="done-list">
+<li><span class="what">✈️ 來回機票</span><span>虎航 IT234 ＋ 星宇 JX861</span><span class="badge done">已訂</span></li>
+<li><span class="what">🎿 MY CASA 滑雪教練課</span><span>1/3 札幌國際 09:30–15:30・2 人・含接送（尾款 ¥51,000 現金）</span><span class="badge done">已訂</span></li>
+<li><span class="what">🚌 Resort Liner</span><span>1/4 去程 07:45 ＋ 1/5 回程 15:55</span><span class="badge done">已訂</span></li>
+<li><span class="what">🚆 JR 快速 Airport 67号 指定席</span><span>1/2 11:59 新千歲 → 12:37 札幌・4 號車 12A／12B（基本車資 ¥1,230/人當天刷 IC）</span><span class="badge done">已訂</span></li>
+<li><span class="what">🏨 京王廣場札幌</span><span>1/2–1/4（2 晚）＋ 1/5–1/6（1 晚）</span><span class="badge done">已訂</span></li>
+<li><span class="what">🏨 Niseko Northern Resort Annupuri</span><span>1/4 住 1 晚・含早晚餐</span><span class="badge done">已訂</span></li>
+</ul>
+</div>
+</section>
+
+<!-- ================= 美食口袋庫 ================= -->
+<section id="food">
+<h2 class="sec-title green">❀ 美食口袋庫 ❀</h2>
+<p class="sec-note">13 間・都是這次行程排得上的店，標示預計去的那一天。</p>
+<div id="food-list"></div>
+</section>
+
+<!-- ================= 航班 ================= -->
+<section id="flights">
+<h2 class="sec-title blue">❀ 航班資訊 ❀</h2>
+
+<div class="card flight-card">
+<div class="route">
+<span class="fname">去程・虎航 IT234</span>
+<span class="badge done">已訂</span>
+</div>
+<div class="route" style="margin-top:6px;">
+<span class="code">TPE</span><span class="time">06:20</span>
+<span class="arrow">✈ →</span>
+<span class="code">CTS</span><span class="time">10:55</span>
+</div>
+<p>1/2（六）桃園 → 新千歲・托運行李每人 20kg</p>
+</div>
+
+<div class="card flight-card">
+<div class="route">
+<span class="fname">回程・星宇 JX861</span>
+<span class="badge done">已訂</span>
+</div>
+<div class="route" style="margin-top:6px;">
+<span class="code">HKD</span><span class="time">18:00</span>
+<span class="arrow">✈ →</span>
+<span class="code">TPE</span><span class="time">21:40</span>
+</div>
+<p>1/10（日）函館 → 桃園</p>
+</div>
+
+<div class="card">
+<h3>🚆 機場往返・交通指南</h3>
+<p><strong>新千歲機場 → 札幌市區</strong></p>
+<p>・<strong>JR 快速 Airport 67号（已訂指定席）</strong>：1/2 11:59 新千歲 → 12:37 札幌，4 號車 12A／12B。指定席費已刷卡，<strong>基本車資 ¥1,230/人當天各自刷 IC 卡</strong>進站，不用領紙票。抵達後出站西口步行約 5 分鐘到京王廣場飯店。</p>
+<p><strong>JR 函館站 → 函館機場</strong></p>
+<p>・<strong>函館帝產機場接駁巴士</strong>：JR 函館站前上車，直達機場約 20 分鐘，車資 <strong>¥700</strong>，免預約。</p>
+</div>
+</section>
+
+<!-- ================= 住宿 ================= -->
+<section id="stay">
+<h2 class="sec-title purple">❀ 住宿安排 ❀</h2>
+<div class="card" id="stay-list"></div>
+<div class="card">
+<h3>💰 住宿狀態小結</h3>
+<p>1/6–1/8 狸小路格蘭貝爾 Deluxe 雙人房 2 晚含稅 <strong>NT$5,223</strong>，訂房中、待確認。1/8–1/10 函館 2 晚<strong>尚未預訂</strong>，決定後再更新這裡。</p>
+<div class="note">📌 狸小路格蘭貝爾頂樓有露天大浴場（分男女），1/7 從小樽回來、1/8 出發前都能泡。飯店在狸小路西端，進拱廊後往薄野站與地下步行空間全程室內，推行李不碰雪。</div>
+</div>
+</section>
+
+<!-- ================= 現金備忘 ================= -->
+<section id="cash">
+<h2 class="sec-title">❀ 現金備忘 ❀</h2>
+<div class="card">
+<h3>💴 日幣現金</h3>
+<div class="cash-big">¥110,000</div>
+<div class="cash-flow">
+<span>手邊日幣現金</span><span class="minus">− 教練尾款 ¥51,000</span><span>＝</span><span class="rest">剩 ¥59,000 在日本花用</span>
+</div>
+<div class="note">📌 1/3 滑雪課當天記得帶 ¥51,000 現金付 MY CASA 尾款。熱帶植物園門票 ¥300/人也只收現金。在日本花這筆現金時不用再逐筆記帳（換匯時已入帳）。</div>
+</div>
+<div class="card">
+<h3>🧾 還沒花的已知金額</h3>
+<p>函館住宿（未定）＋ 北斗折扣票 ¥17,580（2 人，未訂）＋ 二世谷雪票 ¥26,800 ＋ 押金 ¥2,000（可退）＋ Airport 基本車資 ¥2,460（2 人，當天刷 IC）</p>
+<div class="note">📌 不含餐廳與其他餐食交通。Genova 套餐附函館山纜車來回票，訂套餐就不用再另買纜車票。🛍️ 退稅品記得放手提行李：先付含稅價、出境經海關確認後退款，退稅商品不能托運。</div>
+</div>
+</section>
+
+<footer>北海道滑雪美食手帳・2027/1/2 – 1/10・價格為 2026/12/10–12/12 查詢，下訂前重查</footer>
+</div>
+
+<script>
+/* ---------- 出發倒數 ---------- */
+(function(){
+var target = new Date(2027, 0, 2); // 2027/1/2 local
+var now = new Date();
+var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+var days = Math.round((target - start) / 86400000);
+var el = document.getElementById('countdown');
+if (el) el.textContent = days >= 0? days: 0;
+})();
+
+/* ---------- 每日行程資料 ---------- */
+var DAYS = [
+{ tab:'DAY 1', date:'1/2（六）', title:'抵達札幌・狸小路美食暖身', events:[
+{ time:'06:20', tag:'move', tagText:'交通', title:'虎航 IT234 桃園 → 新千歲', badge:'done', badgeText:'已訂',
+body:'10:55 抵達新千歲機場，托運行李每人 20kg。',
+note:'🚆 已訂 JR 快速 Airport 67号：11:59 新千歲 → 12:37 札幌，指定席 4 號車 12A／12B。指定席費已刷卡，基本車資 ¥1,230/人當天各自刷 IC 卡進站、不用領紙票；出站西口步行約 5 分到京王廣場飯店。'},
+{ time:'下午', tag:'stay', tagText:'住宿', title:'京王廣場飯店放行李', badge:'done', badgeText:'已訂',
+body:'先寄放行李或辦理入住，輕裝出門逛札幌市區。'},
+{ time:'下午', tag:'spot', tagText:'景點', title:'大通公園・電視塔・狸小路',
+body:'大通公園散步看電視塔，再到狸小路商店街逛街補貨。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'拉麵 輝風（薄野）＋ NANAKAMADOU 聖代',
+body:'第一晚用札幌拉麵暖身，飯後到 NANAKAMADOU 吃聖代收尾。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'京王廣場飯店札幌（連住 2 晚）', badge:'done', badgeText:'已訂',
+body:'NT$7,743・2026/12/28 00:00（札幌時間）前免費取消。'}
+]},
+{ tab:'DAY 2', date:'1/3（日）', title:'札幌國際滑雪場・全天教練課', events:[
+{ time:'09:30–15:30', tag:'ski', tagText:'滑雪', title:'MY CASA 單板全天教練課（2 人）', badge:'done', badgeText:'已訂',
+body:'札幌國際滑雪場全天課程，含免費接送。',
+note:'💴 記得帶現金 ¥51,000 付教練尾款！付完日幣現金剩 ¥59,000。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'拉麵 輝風（薄野店）',
+body:'滑雪課後晚餐吃札幌拉麵。週日營業 11:00–凌晨 5:00，不用訂位、直接排隊。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'京王廣場飯店札幌', badge:'done', badgeText:'已訂', body:'連住第 2 晚。'}
+]},
+{ tab:'DAY 3', date:'1/4（一）', title:'前往二世谷 Annupuri・下午滑雪', events:[
+{ time:'07:45', tag:'move', tagText:'交通', title:'Resort Liner：京王廣場札幌 → 二世谷', badge:'done', badgeText:'已訂',
+body:'07:45 出發，11:50 抵達 Niseko Northern Resort Annupuri。'},
+{ time:'抵達後', tag:'ski', tagText:'滑雪', title:'租雪具＋買 5 小時雪票', badge:'',
+body:'5 小時券 ¥6,700/人，另付鑰匙卡押金 ¥1,000/人（可退）。',
+note:'💡 兩天各買 5 小時券，2 人共 ¥26,800，比 2 日券（¥29,000）省 ¥2,200。'},
+{ time:'下午', tag:'ski', tagText:'滑雪', title:'Annupuri 下午滑雪', body:'用 5 小時券滑到傍晚，回飯店泡湯休息。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'Niseko Northern Resort Annupuri（含早晚餐）', badge:'done', badgeText:'已訂',
+body:'¥67,047 含早晚餐・已過免費取消期（12/6 截止）。晚餐就在飯店吃，不用出門覓食。'}
+]},
+{ tab:'DAY 4', date:'1/5（二）', title:'二世谷上午滑雪・回札幌', events:[
+{ time:'上午', tag:'ski', tagText:'滑雪', title:'Annupuri 上午滑雪', body:'再買一張 5 小時券，把握離開前的雪場時光；退房與寄放行李先跟飯店確認。'},
+{ time:'15:55', tag:'move', tagText:'交通', title:'Resort Liner 回札幌', badge:'done', badgeText:'已訂',
+body:'15:55 安努普利出發，約 19:05–19:45 抵達京王廣場札幌。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'晚餐未定（薄野一帶）',
+body:'回札幌約 19:05–19:45，晚餐還沒決定；牡蠣小屋 ルンゴ 是候選之一，Ougi 已改排 1/6。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'京王廣場飯店札幌', badge:'done', badgeText:'已訂',
+body:'NT$3,064・2026/12/31 00:00 前免費取消。'}
+]},
+{ tab:'DAY 5', date:'1/6（三）', title:'札幌市區・海膽丼＋白色戀人點燈＋T38 夜景', events:[
+{ time:'09:00', tag:'spot', tagText:'景點', title:'北海道大學', body:'北大校園散步，看銀杏大道與校園雪景。'},
+{ time:'10:30', tag:'spot', tagText:'景點', title:'北海道神宮', body:'到北海道神宮參拜，順路逛圓山一帶。'},
+{ time:'12:00', tag:'food', tagText:'美食', title:'世壹屋（薄野店）海膽丼', body:'午餐吃海膽丼；這間只營業到 14:00，抓好時間別遲到。'},
+{ time:'13:45', tag:'food', tagText:'點心', title:'Trattoria KUJIRA', body:'只吃點心、不吃正餐，留點肚子給晚餐。'},
+{ time:'15:15', tag:'spot', tagText:'景點', title:'白色戀人公園', body:'15:15 抵達先逛園區，16:00 看點燈亮起。'},
+{ time:'17:15', tag:'spot', tagText:'景點', title:'JR 塔 T38 夜景', body:'JR 札幌站直結的展望室 T38 看札幌夜景（藻岩山改為備案）。'},
+{ time:'18:30', tag:'food', tagText:'美食', title:'Ougi 烤雞串', badge:'todo', badgeText:'待訂位',
+body:'晚餐吃 Ougi；只有 22 個座位，可線上訂位，先訂先安心。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'狸小路格蘭貝爾（連住 2 晚）', badge:'todo', badgeText:'訂房中',
+body:'Deluxe 雙人房・含稅 NT$5,223。頂樓露天大浴場（分男女），回飯店先泡湯再休息。'}
+]},
+{ tab:'DAY 6', date:'1/7（四）', title:'小樽當天來回・運河點燈＋天狗山', events:[
+{ time:'上午', tag:'move', tagText:'交通', title:'JR 札幌 → 小樽', body:'當天來回、不住小樽，行李留在狸小路格蘭貝爾。搭 JR 到小樽約 45 分。'},
+{ time:'白天', tag:'spot', tagText:'景點', title:'小樽運河・堺町通', body:'運河沿岸散步，堺町通逛玻璃工藝與音樂盒。'},
+{ time:'午餐', tag:'food', tagText:'美食', title:'KAWASHIMA 海鮮丼 或 Kukizen 壽司', body:'二選一，看當天排隊狀況（世壹屋海膽 1/6 已吃）。'},
+{ time:'下午', tag:'food', tagText:'甜點', title:'LeTAO・北菓樓', body:'堺町通甜點巡禮，雙層乳酪蛋糕別錯過。'},
+{ time:'下午', tag:'spot', tagText:'景點', title:'天狗山', body:'搭纜車上天狗山看小樽全景；天候不佳就改市區行程。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'Yakitori Taniyan', body:'小樽在地串燒店當晚餐，吃到約 20:30。'},
+{ time:'晚上', tag:'spot', tagText:'景點', title:'小樽運河點燈', body:'晚餐後回運河看夜間點燈，再散步回小樽站。'},
+{ time:'21:16', tag:'move', tagText:'交通', title:'JR 小樽 → 札幌，轉地鐵回飯店',
+body:'21:16 小樽發 → 22:03 抵札幌站（普通車 ¥800/人）。站內轉地鐵南北線 2 站到薄野，出站走狸小路拱廊約 8 分，回飯店約 22:25。',
+note:'🚇 南北線往薄野方向末班 00:09，不怕接不上；回飯店還能泡頂樓露天風呂到凌晨 1 點。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'狸小路格蘭貝爾', badge:'todo', badgeText:'訂房中', body:'連住第 2 晚。'}
+]},
+{ tab:'DAY 7', date:'1/8（五）', title:'特急北斗到函館・函館山夜景', events:[
+{ time:'08:00', tag:'move', tagText:'交通', title:'飯店出發・拱廊＋地鐵到札幌站',
+body:'退房後走狸小路拱廊到薄野站（約 8 分），搭南北線 2 站到札幌站，全程室內不碰雪，約 08:20 到 JR 札幌站，預留 20 分轉乘。'},
+{ time:'08:43', tag:'move', tagText:'交通', title:'特急北斗 6 号 札幌 → 函館', badge:'todo', badgeText:'待訂票',
+body:'北斗 6 号 08:43 札幌發 → 12:33 抵函館。',
+note:'🎟️ トクだ値折扣票 ¥8,790/人（原價 ¥9,770），2 人省 ¥1,960，12/11 查時剩少量。紙票要搭車前在 JR 北海道車站領取，記得帶付款的信用卡。',
+link:'https://www.eki-net.com/', linkText:'🔗 えきねっと訂票', linkClass:'book'},
+{ time:'下午', tag:'spot', tagText:'景點', title:'金森紅磚倉庫・八幡坂・元町', body:'抵達後先放行李，下午逛灣區紅磚倉庫、八幡坂與元町教會群。'},
+{ time:'傍晚', tag:'spot', tagText:'景點', title:'函館山夕陽＋夜景', body:'上山卡位看夕陽沉下去、夜景亮起來，山上風大要穿暖。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'Restaurant Genova（函館山頂）', badge:'first', badgeText:'優先訂位',
+body:'靠窗位一天最多只收 4 組，只能訂套餐、不能只訂位，套餐附纜車來回票。',
+note:'‼️ 全程最搶手的訂位，決定好就第一個處理。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'函館住宿（未定）', badge:'todo', badgeText:'待訂',
+body:'1/8–1/10 連住 2 晚，尚未預訂，決定後再更新。'}
+]},
+{ tab:'DAY 8', date:'1/9（六）', title:'函館朝市・大沼釣公魚・五稜郭', events:[
+{ time:'早上', tag:'food', tagText:'美食', title:'函館朝市', body:'早起逛朝市，海鮮丼或現烤海鮮當早餐。'},
+{ time:'白天', tag:'spot', tagText:'景點', title:'大沼國定公園・冰上釣公魚', body:'JR 到大沼公園站，冰上釣公魚約 ¥2,000–3,000/人，注意末班回程車時間。'},
+{ time:'下午', tag:'spot', tagText:'景點', title:'五稜郭塔・五稜郭公園', body:'上塔看星形要塞全景，傍晚接公園點燈。'},
+{ time:'晚餐', tag:'food', tagText:'美食', title:'壽喜燒 阿さ利 本店', badge:'todo', badgeText:'待訂位',
+body:'幾乎一定要事先電話訂位，不能直接 walk-in。'},
+{ time:'住宿', tag:'stay', tagText:'住宿', title:'函館住宿（未定）', badge:'todo', badgeText:'待訂', body:'連住第 2 晚，尚未預訂。'}
+]},
+{ tab:'DAY 9', date:'1/10（日）', title:'猴子泡湯・湯之川溫泉・回台灣', events:[
+{ time:'09:30', tag:'spot', tagText:'景點', title:'函館市熱帶植物園・猴子泡湯', body:'入園 ¥300/人，只收現金。看猴子泡溫泉是這趟的收尾亮點。'},
+{ time:'中午', tag:'spot', tagText:'溫泉', title:'湯之川溫泉日歸＋午餐', body:'行李先寄放函館飯店；植物園就在湯之川溫泉區，順路泡日歸溫泉、吃午餐，再回飯店拿行李。'},
+{ time:'下午', tag:'move', tagText:'交通', title:'JR 函館站 → 函館機場', body:'函館帝產巴士約 20 分（¥700），抓好 18:00 起飛前的報到時間。'},
+{ time:'18:00', tag:'move', tagText:'交通', title:'星宇 JX861 函館 → 桃園', badge:'done', badgeText:'已訂', body:'21:40 抵達桃園，北海道 9 天 8 夜結束。',
+note:'🛍️ 退稅商品放手提行李、不要托運：出境時要經海關確認後才退款。'}
+]}
+];
+
+var tabsEl = document.getElementById('daytabs');
+var panelsEl = document.getElementById('daypanels');
+var current = 0;
+
+DAYS.forEach(function(d, i){
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'daytab';
+b.setAttribute('role','tab');
+b.innerHTML = d.tab + '<small>' + d.date + '</small>';
+b.addEventListener('click', function(){ showDay(i);});
+tabsEl.appendChild(b);
+
+var panel = document.createElement('div');
+var head = '<div class="day-head"><h3>DAY ' + (i+1) + '｜' + d.date + ' ' + d.title + '</h3><span class="transit">🚆 全程大眾運輸</span></div>';
+var tl = '<div class="timeline">';
+d.events.forEach(function(ev){
+tl += '<div class="ev"><div class="ev-card"><div class="ev-top">'
++ '<span class="chip">' + ev.time + '</span>'
++ '<span class="tag ' + ev.tag + '">' + ev.tagText + '</span>'
++ (ev.badge? '<span class="badge ' + ev.badge + '">' + (ev.badge==='done'? '✅ ': ev.badge==='first'? '‼️ ': '🕐 ') + ev.badgeText + '</span>': '')
++ '</div><h4>' + ev.title + '</h4>'
++ (ev.body? '<p>' + ev.body + '</p>': '')
++ (ev.note? '<div class="note">' + ev.note + '</div>': '')
++ (ev.link? '<div class="links"><a class="btnlink ' + (ev.linkClass||'') + '" href="' + ev.link + '" target="_blank" rel="noopener">' + ev.linkText + '</a></div>': '')
++ '</div></div>';
+});
+tl += '</div>';
+panel.innerHTML = head + tl;
+panelsEl.appendChild(panel);
+});
+
+var prevBtn = document.getElementById('prevDay');
+var nextBtn = document.getElementById('nextDay');
+function showDay(i){
+current = i;
+var tabs = tabsEl.children;
+for (var t = 0; t < tabs.length; t++) tabs[t].setAttribute('aria-selected', t === i? 'true': 'false');
+var panels = panelsEl.children;
+for (var p = 0; p < panels.length; p++) panels[p].classList.toggle('hidden', p!== i);
+prevBtn.disabled = i === 0;
+nextBtn.disabled = i === DAYS.length - 1;
+prevBtn.textContent = i > 0? '← ' + DAYS[i-1].tab + ' ' + DAYS[i-1].date: '← 前一天';
+nextBtn.textContent = i < DAYS.length - 1? DAYS[i+1].tab + ' ' + DAYS[i+1].date + ' →': '後一天 →';
+}
+prevBtn.addEventListener('click', function(){ if (current > 0) showDay(current - 1);});
+nextBtn.addEventListener('click', function(){ if (current < DAYS.length - 1) showDay(current + 1);});
+showDay(0);
+
+/* ---------- 預約清單 ---------- */
+var BOOKING = [
+{ rank:1, title:'Restaurant Genova 訂位', badge:'first', badgeText:'最優先', when:'1/8 晚餐・函館山頂',
+body:'靠窗位一天最多只收 4 組，只能訂套餐（附纜車來回票），不能只訂位。全程最稀缺，先決定、先訂。'},
+{ rank:2, title:'特急北斗 6 号 折扣票', badge:'todo', badgeText:'待訂・剩少量', when:'1/8 08:43 札幌 → 12:33 函館',
+body:'トクだ値 ¥8,790/人（原價 ¥9,770，2 人省 ¥1,960）。需註冊えきねっと會員刷卡購買，紙票搭車前在 JR 北海道車站領取（帶付款卡）。出發前一天 23:50 前可免費線上變更一次。',
+link:'https://www.eki-net.com/', linkText:'🔗 前往 えきねっと'},
+{ rank:3, title:'函館住宿 1/8–1/10', badge:'todo', badgeText:'待訂', when:'1/8–1/10 函館・連住 2 晚',
+body:'尚未預訂。決定飯店後再更新住宿表與行程。'},
+{ rank:4, title:'狸小路格蘭貝爾 訂房確認', badge:'todo', badgeText:'訂房中・待確認', when:'1/6–1/8 連住 2 晚・札幌狸小路',
+body:'Deluxe 雙人房・含稅 NT$5,223。頂樓露天大浴場（分男女）；確認免費取消期限與訂房完成後改標已訂。'},
+{ rank:5, title:'Ougi 烤雞串 訂位', badge:'todo', badgeText:'待訂位', when:'1/6 18:30 晚餐・札幌',
+body:'只有 22 個座位，可線上訂位。'},
+{ rank:6, title:'壽喜燒 阿さ利 電話訂位', badge:'todo', badgeText:'待訂位', when:'1/9 晚餐・函館',
+body:'幾乎一定要事先電話訂位，不能直接 walk-in。'}
+];
+var bl = document.getElementById('booking-list');
+BOOKING.forEach(function(item){
+var card = document.createElement('div');
+card.className = 'card';
+card.innerHTML = '<div class="book-item"><div class="book-rank">' + item.rank + '</div><div class="book-body">'
++ '<h3>' + item.title + ' <span class="badge ' + item.badge + '">' + item.badgeText + '</span></h3>'
++ '<p><strong>' + item.when + '</strong></p><p>' + item.body + '</p>'
++ (item.link? '<div class="links" style="display:flex;margin-top:9px;"><a class="btnlink book" href="' + item.link + '" target="_blank" rel="noopener">' + item.linkText + '</a></div>': '')
++ '</div></div>';
+bl.appendChild(card);
+});
+
+/* ---------- 美食口袋庫 ---------- */
+var FOOD = [
+{ area:'🦀 札幌', items:[
+{ name:'拉麵 輝風（薄野）', desc:'1/2 晚餐＋1/3 晚餐・札幌拉麵・免訂位排隊', badge:'', badgeText:''},
+{ name:'NANAKAMADOU 聖代', desc:'1/2 飯後甜點・聖代', badge:'', badgeText:''},
+{ name:'世壹屋（薄野店）', desc:'1/6 12:00 午餐・海膽丼・只營業到 14:00', badge:'', badgeText:''},
+{ name:'Trattoria KUJIRA', desc:'1/6 13:45・只吃點心', badge:'', badgeText:''},
+{ name:'Ougi 烤雞串', desc:'1/6 18:30 晚餐・僅 22 席', badge:'todo', badgeText:'待訂位'},
+{ name:'牡蠣小屋 ルンゴ カキ小屋', desc:'牡蠣・1/5 晚餐候選', badge:'', badgeText:''}
+]},
+{ area:'🍣 小樽', items:[
+{ name:'KAWASHIMA 海鮮丼', desc:'1/7 午餐二選一・海鮮丼', badge:'', badgeText:''},
+{ name:'Kukizen 壽司', desc:'1/7 午餐二選一・壽司', badge:'', badgeText:''},
+{ name:'LeTAO', desc:'1/7 下午・雙層乳酪蛋糕', badge:'', badgeText:''},
+{ name:'北菓樓', desc:'1/7 下午・甜點伴手禮', badge:'', badgeText:''},
+{ name:'Yakitori Taniyan', desc:'1/7 晚餐・串燒', badge:'', badgeText:''}
+]},
+{ area:'🍽️ 函館', items:[
+{ name:'Restaurant Genova', desc:'1/8 晚餐・函館山頂・靠窗一天 4 組', badge:'first', badgeText:'優先訂位'},
+{ name:'壽喜燒 阿さ利 本店', desc:'1/9 晚餐・需電話訂位', badge:'todo', badgeText:'待訂位'}
+]}
+];
+var fl = document.getElementById('food-list');
+FOOD.forEach(function(group){
+var h = document.createElement('div');
+h.className = 'food-area';
+h.textContent = group.area;
+fl.appendChild(h);
+var grid = document.createElement('div');
+grid.className = 'food-grid';
+group.items.forEach(function(f){
+var c = document.createElement('div');
+c.className = 'food-card';
+c.innerHTML = '<h4>' + f.name + '</h4><p>' + f.desc + '</p>'
++ (f.badge? '<p style="margin-top:6px;"><span class="badge ' + f.badge + '">' + f.badgeText + '</span></p>': '');
+grid.appendChild(c);
+});
+fl.appendChild(grid);
+});
+
+/* ---------- 住宿 ---------- */
+var STAYS = [
+{ when:'1/2–1/4', where:'京王廣場飯店 札幌（2 晚）', price:'NT$7,743', badge:'done', badgeText:'已訂', terms:'2026/12/28 00:00（札幌時間）前免費取消'},
+{ when:'1/4–1/5', where:'Niseko Northern Resort Annupuri（1 晚・含早晚餐）', price:'¥67,047', badge:'done', badgeText:'已訂', terms:'已過免費取消期（12/6 截止，之後 100%）'},
+{ when:'1/5–1/6', where:'京王廣場飯店 札幌（1 晚）', price:'NT$3,064', badge:'done', badgeText:'已訂', terms:'2026/12/31 00:00 前免費取消'},
+{ when:'1/6–1/8', where:'狸小路格蘭貝爾 札幌（Deluxe 雙人房・連住 2 晚・頂樓露天大浴場）', price:'NT$5,223', badge:'todo', badgeText:'訂房中', terms:'含稅總價・大浴場分男女・免費取消期限待確認'},
+{ when:'1/8–1/10', where:'函館住宿（未定・連住 2 晚）', price:'—', badge:'todo', badgeText:'待訂', terms:'尚未預訂・決定後更新'}
+];
+var sl = document.getElementById('stay-list');
+STAYS.forEach(function(s){
+var row = document.createElement('div');
+row.className = 'stay-row';
+row.innerHTML = '<span class="when">' + s.when + '</span>'
++ '<span class="where">' + s.where + '</span>'
++ '<span class="price">' + s.price + '</span>'
++ '<span class="badge ' + s.badge + '">' + (s.badge==='done'? '✅ ': '🕐 ') + s.badgeText + '</span>'
++ '<span class="terms">' + s.terms + '</span>';
+sl.appendChild(row);
+});
+</script>
 </body>
 </html>
