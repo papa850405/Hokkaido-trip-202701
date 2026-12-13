@@ -1280,8 +1280,8 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v7';
-    const SCHEMA_VERSION = 7;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v8';
+    const SCHEMA_VERSION = 8;
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
@@ -1381,11 +1381,24 @@
                   "headline": "DAY 2｜1/3 (日) 札幌國際滑雪教練・輝風拉麵",
                   "items": [
                         {
+                              "id": "d2-0",
+                              "time": "待通知",
+                              "category": "交通",
+                              "title": "JR 札幌站 → 錢函車站，教練開車接送上滑雪場",
+                              "transit": "🚆 JR函館本線 札幌→錢函約22分鐘 ¥440/人；抵達錢函車站後教練開車載往札幌國際滑雪場",
+                              "address": "錢函車站",
+                              "note": "教練已通知搭到錢函車站集合，他會開車載上滑雪場；集合時間尚未通知，待教練確認後再決定搭哪班JR。",
+                              "needBooking": false,
+                              "bookingStatus": "pending",
+                              "bookingUrl": "",
+                              "phone": ""
+                        },
+                        {
                               "id": "d2-1",
                               "time": "09:30",
                               "category": "滑雪",
                               "title": "MY CASA 單板教練課 札幌國際滑雪場（09:30–15:30）",
-                              "transit": "🎿 含免費接送（依預約確認）",
+                              "transit": "🎿 錢函車站教練開車接送上山（集合時間待通知）",
                               "address": "札幌國際滑雪場",
                               "note": "已訂，2人。尾款 ¥51,000 現金當天付教練，請分開放。",
                               "needBooking": true,
