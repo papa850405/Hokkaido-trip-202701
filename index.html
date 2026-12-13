@@ -1280,8 +1280,8 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v8';
-    const SCHEMA_VERSION = 8;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v9';
+    const SCHEMA_VERSION = 9;
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
@@ -1305,7 +1305,7 @@
                   "day": 1,
                   "date": "1/2",
                   "weekday": "六",
-                  "headline": "DAY 1｜1/2 (六) 抵達札幌・Sports Depo・牡蠣屋",
+                  "headline": "DAY 1｜1/2 (六) 抵達札幌・Sports Depo・Sapporo Factory・牡蠣屋",
                   "items": [
                         {
                               "id": "d1-1",
@@ -1350,10 +1350,23 @@
                               "id": "d1-4",
                               "time": "14:00",
                               "category": "購物",
-                              "title": "Sports Depo 光星店逛滑雪用品",
+                              "title": "Sports Depo 光星店買護膝＋護手",
                               "transit": "🚶 京王廣場步行約15分鐘／地鐵東豐線北13條東站步行7分鐘",
                               "address": "スポーツデポ光星店 札幌市東区北9条東4丁目1-10",
-                              "note": "營業10:00–21:00，免稅店。逛到約16:30回飯店check-in休息。",
+                              "note": "營業10:00–21:00，免稅店。重點買還缺的護膝與護手（滑雪護具），約15:15離開前往 Sapporo Factory。新年營業時間待12/26出發前檢查確認。",
+                              "needBooking": false,
+                              "bookingStatus": "pending",
+                              "bookingUrl": "",
+                              "phone": ""
+                        },
+                        {
+                              "id": "d1-4b",
+                              "time": "15:30",
+                              "category": "購物",
+                              "title": "Sapporo Factory 逛 mont-bell／Mammut",
+                              "transit": "🚗／🚇 Sports Depo 光星店→Sapporo Factory 約15分鐘車程",
+                              "address": "サッポロファクトリー 札幌市中央区北2条東4丁目",
+                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛到約18:00前往薄野牡蠣屋晚餐；新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1361,12 +1374,12 @@
                         },
                         {
                               "id": "d1-5",
-                              "time": "18:30",
+                              "time": "19:00",
                               "category": "美食",
                               "title": "牡蠣屋 Wine&Sake 晚餐",
                               "transit": "🚇 薄野站步行2分鐘",
                               "address": "北海道札幌市中央区南3条西3丁目3 Gダイニングビル 7階",
-                              "note": "營業17:00–24:00，預算¥4,000–5,000/人。inline顯示1/1–1/3可訂、1/4–1/7店休，故改1/2吃。訂位整點制（17:00–22:00），18:30需改訂18:00或19:00，尚未訂位，需綁信用卡、3天前免費取消。",
+                              "note": "營業17:00–24:00，預算¥4,000–5,000/人。inline顯示1/1–1/3可訂、1/4–1/7店休，故改1/2吃。訂位整點制（17:00–22:00），建議訂19:00（Sports Depo＋Sapporo Factory 後較保險），尚未訂位，需綁信用卡、3天前免費取消。",
                               "needBooking": true,
                               "bookingStatus": "pending",
                               "bookingUrl": "https://inline.app/booking/-Np3bkaYfnrqAO2yZn_H:inline-live-3/-Np3bkn5eObac1DOdpH0?language=zh-tw",
