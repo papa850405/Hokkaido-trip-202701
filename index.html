@@ -1280,8 +1280,8 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v13';
-    const SCHEMA_VERSION = 13;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v14';
+    const SCHEMA_VERSION = 14;
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
@@ -1330,6 +1330,19 @@
                               "note": "基本車資 ¥1,230/人當天另刷各自IC卡或買紙本乘車券；指定席費已刷。",
                               "needBooking": true,
                               "bookingStatus": "done",
+                              "bookingUrl": "",
+                              "phone": ""
+                        },
+                        {
+                              "id": "d1-2b",
+                              "time": "12:40",
+                              "category": "交通",
+                              "title": "⚠️ 札幌站領北斗6号紙票（第一天先領）",
+                              "transit": "🎫 JR札幌站指定席售票機／窗口領票",
+                              "address": "JR札幌站",
+                              "note": "提醒：1/8北斗6号08:43札幌→12:33函館、6號車13C／13D、¥17,580已訂，為紙票。抵達札幌站後先領票，帶えきねっと完成信QR碼／領票代碼與付款信用卡；領好再去寄放行李吃湯咖哩。",
+                              "needBooking": false,
+                              "bookingStatus": "pending",
                               "bookingUrl": "",
                               "phone": ""
                         },
@@ -1840,12 +1853,12 @@
                               "id": "d7-2",
                               "time": "08:43",
                               "category": "交通",
-                              "title": "特急北斗6号 札幌→函館（12:33抵達）",
-                              "transit": "🚆 預計班次，票尚未買",
+                              "title": "特急北斗6号 札幌→函館（12:33抵達）已訂",
+                              "transit": "🚆 指定席6號車 13C／13D 已訂",
                               "address": "JR札幌站",
-                              "note": "待決定購票管道：外國旅客版原價¥9,770/人紙票，或札幌站窗口買。不要誤認已訂。",
+                              "note": "已訂：2027/1/8 08:43札幌→12:33函館，2人，トクだ値10%OFF總額¥17,580，紙票。1/2抵達札幌站先領票（見Day1提醒），帶QR碼／領票代碼與付款信用卡。",
                               "needBooking": true,
-                              "bookingStatus": "pending",
+                              "bookingStatus": "done",
                               "bookingUrl": "",
                               "phone": ""
                         },
