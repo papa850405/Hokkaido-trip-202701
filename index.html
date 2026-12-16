@@ -1280,12 +1280,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v14';
-    const SCHEMA_VERSION = 14;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v15';
+    const PREV_STORAGE_KEY = 'hokkaido_trip_2027_v14';
+    const SCHEMA_VERSION = 15;
+    const PREV_SCHEMA_VERSION = 14;
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 4,
+      "schemaVersion": 15,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1307,6 +1309,19 @@
                   "weekday": "六",
                   "headline": "DAY 1｜1/2 (六) 抵達札幌・湯咖哩・Sports Depo・Sapporo Factory・牡蠣屋",
                   "items": [
+                        {
+                              "id": "d1-0",
+                              "time": "03:50",
+                              "category": "交通",
+                              "title": "機場接送上車前往桃園機場（已訂）",
+                              "transit": "🚐 03:50 上車 → 桃園機場，搭 06:20 虎航 IT234",
+                              "address": "上車地點依接送訂單",
+                              "note": "已訂，NT$888 已刷卡。03:20 先準備好護照與付款卡，03:50 準時上車前往桃園機場搭 06:20 IT234。",
+                              "needBooking": true,
+                              "bookingStatus": "done",
+                              "bookingUrl": "",
+                              "phone": ""
+                        },
                         {
                               "id": "d1-1",
                               "time": "06:20",
@@ -2260,11 +2275,10 @@
       return JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
 
-    function isValidState(obj) {
+    function hasStateShape(obj) {
       return Boolean(
         obj &&
         typeof obj === 'object' &&
-        obj.schemaVersion === SCHEMA_VERSION &&
         Array.isArray(obj.days) &&
         obj.days.length > 0 &&
         obj.days[0] &&
@@ -2275,12 +2289,37 @@
       );
     }
 
+    function isValidState(obj) {
+      return hasStateShape(obj) && obj.schemaVersion === SCHEMA_VERSION;
+    }
+
+    function isMigratableState(obj) {
+      return hasStateShape(obj) && (obj.schemaVersion === SCHEMA_VERSION || obj.schemaVersion === PREV_SCHEMA_VERSION);
+    }
+
+    function migrateState(obj) {
+      const migrated = JSON.parse(JSON.stringify(obj));
+      const day1 = migrated.days.find(d => d.day === 1) || migrated.days[0];
+      if (day1 && Array.isArray(day1.items) && !day1.items.some(it => it.id === 'd1-0' || String(it.title || '').includes('機場接送上車'))) {
+        day1.items.unshift({
+          id: 'd1-0', time: '03:50', category: '交通',
+          title: '機場接送上車前往桃園機場（已訂）',
+          transit: '🚐 03:50 上車 → 桃園機場，搭 06:20 虎航 IT234',
+          address: '上車地點依接送訂單',
+          note: '已訂，NT$888 已刷卡。03:20 先準備好護照與付款卡，03:50 準時上車前往桃園機場搭 06:20 IT234。',
+          needBooking: true, bookingStatus: 'done', bookingUrl: '', phone: ''
+        });
+      }
+      migrated.schemaVersion = SCHEMA_VERSION;
+      return migrated;
+    }
+
     function loadValidLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(PREV_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (isValidState(parsed)) return parsed;
+          if (isMigratableState(parsed)) return migrateState(parsed);
         }
       } catch (e) {
         console.warn('localStorage 讀取異常，使用 v4 最新預設資料', e);
@@ -2382,17 +2421,19 @@
         const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
         const cloudData = row ? row.data : null;
 
-        if (!isValidState(cloudData)) {
-          // 偵測到舊版或空資料：自動升級至 v4 並立刻覆蓋雲端
+        if (!isMigratableState(cloudData)) {
+          // 偵測到舊版或空資料：自動升級至最新版並立刻覆蓋雲端
           state = cloneDefault();
           saveLocalState();
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程 v4（住宿全訂・小樽當天來回・OMO5函館）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（新增 1/2 03:50 機場接送）並同步雲端！', 4000);
           }
         } else {
-          state = cloudData;
+          const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
+          state = migrateState(cloudData);
+          if (needsMigration) await pushToCloud(state, false);
           lastCloudUpdatedAt = row.updated_at || null;
           saveLocalState();
           renderAll();
@@ -2423,9 +2464,9 @@
         const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
         const cloudData = row ? row.data : null;
 
-        if (isValidState(cloudData)) {
+        if (isMigratableState(cloudData)) {
           if (isManual || !lastCloudUpdatedAt || row.updated_at !== lastCloudUpdatedAt) {
-            state = cloudData;
+            state = migrateState(cloudData);
             lastCloudUpdatedAt = row.updated_at || null;
             saveLocalState();
             renderAll();
@@ -2434,7 +2475,7 @@
           setSyncPill('synced');
           if (isManual) showToast('🔄 已同步雲端最新行程！');
         } else {
-          // 若雲端仍是舊結構，自動推送目前 v4
+          // 若雲端仍是舊結構，自動推送目前最新版
           await pushToCloud(state, isManual);
         }
       } catch (err) {
