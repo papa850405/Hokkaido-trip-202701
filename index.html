@@ -1280,14 +1280,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v15';
-    const PREV_STORAGE_KEY = 'hokkaido_trip_2027_v14';
-    const SCHEMA_VERSION = 15;
-    const PREV_SCHEMA_VERSION = 14;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v16';
+    const PREV_STORAGE_KEY = 'hokkaido_trip_2027_v15';
+    const SCHEMA_VERSION = 16;
+    const PREV_SCHEMA_VERSION = 15;
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 15,
+      "schemaVersion": 16,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1625,7 +1625,7 @@
                   "day": 5,
                   "date": "1/6",
                   "weekday": "三",
-                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・Ougi",
+                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN炭火焼肉",
                   "items": [
                         {
                               "id": "d5-1",
@@ -1709,14 +1709,14 @@
                               "id": "d5-7",
                               "time": "18:30",
                               "category": "美食",
-                              "title": "Ougi 烤雞串晚餐（待訂位）",
-                              "transit": "🍽️ 22個座位，可線上訂位，週三17:00–24:00",
-                              "address": "Ougi やきとり 札幌",
-                              "note": "尚未訂位，待與Luka確認後訂。",
+                              "title": "RAZAN炭火焼肉すすきの店 晚餐（待訂位）",
+                              "transit": "🍽️ 薄野南5西6，17:00–24:00，自己烤",
+                              "address": "札幌市中央区南5条西6丁目18 RAZAN炭火焼肉すすきの店",
+                              "note": "尚未訂位。預算約¥6,000/人，自己烤（非桌邊代烤），建議事先訂位。",
                               "needBooking": true,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://yakitoriougi-susukino.com/",
-                              "phone": ""
+                              "bookingUrl": "https://www.razan1990.com/susukino/",
+                              "phone": "011-211-5600"
                         },
                         {
                               "id": "d5-8",
@@ -2195,13 +2195,13 @@
             {
                   "id": "fb-4",
                   "city": "札幌",
-                  "name": "Ougi やきとり",
-                  "transit": "22座位，可線上訂位",
-                  "address": "薄野 札幌",
-                  "note": "1/6 18:30待訂位。",
+                  "name": "RAZAN炭火焼肉すすきの店",
+                  "transit": "薄野南5西6，17:00–24:00，自己烤",
+                  "address": "札幌市中央区南5条西6丁目18",
+                  "note": "1/6 18:30待訂位，預算約¥6,000/人，自己烤。",
                   "needBooking": true,
-                  "bookingUrl": "https://yakitoriougi-susukino.com/",
-                  "phone": ""
+                  "bookingUrl": "https://www.razan1990.com/susukino/",
+                  "phone": "011-211-5600"
             },
             {
                   "id": "fb-5",
@@ -2308,6 +2308,35 @@
           address: '上車地點依接送訂單',
           note: '已訂，NT$888 已刷卡。03:20 先準備好護照與付款卡，03:50 準時上車前往桃園機場搭 06:20 IT234。',
           needBooking: true, bookingStatus: 'done', bookingUrl: '', phone: ''
+        });
+      }
+      const razanItem = {
+        time: '18:30', category: '美食',
+        title: 'RAZAN炭火焼肉すすきの店 晚餐（待訂位）',
+        transit: '🍽️ 薄野南5西6，17:00–24:00，自己烤',
+        address: '札幌市中央区南5条西6丁目18 RAZAN炭火焼肉すすきの店',
+        note: '尚未訂位。預算約¥6,000/人，自己烤（非桌邊代烤），建議事先訂位。',
+        needBooking: true, bookingStatus: 'pending',
+        bookingUrl: 'https://www.razan1990.com/susukino/', phone: '011-211-5600'
+      };
+      const day5 = migrated.days.find(d => d.day === 5 || d.date === '1/6');
+      if (day5) {
+        if (typeof day5.headline === 'string') day5.headline = day5.headline.replace(/Ougi/g, 'RAZAN炭火焼肉');
+        if (Array.isArray(day5.items)) {
+          const idx = day5.items.findIndex(it => it.id === 'd5-7' || String(it.title || '').includes('Ougi'));
+          if (idx >= 0) day5.items[idx] = { ...day5.items[idx], ...razanItem, id: day5.items[idx].id || 'd5-7' };
+          else if (!day5.items.some(it => String(it.title || '').includes('RAZAN炭火焼肉'))) day5.items.push({ id: 'd5-7', ...razanItem });
+        }
+      }
+      if (Array.isArray(migrated.foodBank)) {
+        const fb = migrated.foodBank.find(it => it.id === 'fb-4' || String(it.name || '').includes('Ougi'));
+        if (fb) Object.assign(fb, {
+          name: 'RAZAN炭火焼肉すすきの店',
+          transit: '薄野南5西6，17:00–24:00，自己烤',
+          address: '札幌市中央区南5条西6丁目18',
+          note: '1/6 18:30待訂位，預算約¥6,000/人，自己烤。',
+          needBooking: true,
+          bookingUrl: 'https://www.razan1990.com/susukino/', phone: '011-211-5600'
         });
       }
       migrated.schemaVersion = SCHEMA_VERSION;
@@ -2428,7 +2457,7 @@
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程（新增 1/2 03:50 機場接送）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（1/6晚餐改RAZAN炭火焼肉）並同步雲端！', 4000);
           }
         } else {
           const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
