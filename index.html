@@ -1280,14 +1280,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v16';
-    const PREV_STORAGE_KEY = 'hokkaido_trip_2027_v15';
-    const SCHEMA_VERSION = 16;
-    const PREV_SCHEMA_VERSION = 15;
+    const STORAGE_KEY = 'hokkaido_trip_2027_v17';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 17;
+    const PREV_SCHEMA_VERSIONS = [16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 16,
+      "schemaVersion": 17,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1307,7 +1307,7 @@
                   "day": 1,
                   "date": "1/2",
                   "weekday": "六",
-                  "headline": "DAY 1｜1/2 (六) 抵達札幌・湯咖哩・Sports Depo・Sapporo Factory・牡蠣屋",
+                  "headline": "DAY 1｜1/2 (六) 抵達札幌・Toriton⚠️1/2休業待改・Sports Depo・Sapporo Factory・奧芝湯咖哩晚餐",
                   "items": [
                         {
                               "id": "d1-0",
@@ -1355,7 +1355,7 @@
                               "title": "⚠️ 札幌站領北斗6号紙票（第一天先領）",
                               "transit": "🎫 JR札幌站指定席售票機／窗口領票",
                               "address": "JR札幌站",
-                              "note": "提醒：1/8北斗6号08:43札幌→12:33函館、6號車13C／13D、¥17,580已訂，為紙票。抵達札幌站後先領票，帶えきねっと完成信QR碼／領票代碼與付款信用卡；領好再去寄放行李吃湯咖哩。",
+                              "note": "提醒：1/8北斗6号08:43札幌→12:33函館、6號車13C／13D、¥17,580已訂，為紙票。抵達札幌站後先領票，帶えきねっと完成信QR碼／領票代碼與付款信用卡；領好再去寄放行李。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1363,7 +1363,7 @@
                         },
                         {
                               "id": "d1-3",
-                              "time": "13:00",
+                              "time": "12:50",
                               "category": "住宿",
                               "title": "Keio Plaza Hotel Sapporo 寄放行李／入住（1/2–1/4）",
                               "transit": "🚶 JR札幌站步行約5分鐘",
@@ -1378,23 +1378,23 @@
                               "id": "d1-3b",
                               "time": "13:00",
                               "category": "美食",
-                              "title": "湯咖哩午餐 奥芝商店 駅前創成寺",
-                              "transit": "🚶 京王廣場步行約10分鐘至札幌站南口／地下直結；吃完搭地鐵東豐線或計程車前往 Sports Depo 光星店",
-                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
-                              "note": "用戶標記店。午餐11:00–15:00（L.O.14:30），招牌甘海老出汁湯咖哩，預算約¥1,500–1,900/人，不可訂位。札幌站南口步行約2–3分鐘、地下直結，寄放行李後順路吃；新年營業時間待12/26出發前檢查確認，約14:00離開。",
+                              "title": "⚠️ Toriton 北8条光星店午餐（1/2休業，待改備案）",
+                              "transit": "🚕 京王廣場→北8条光星約10分鐘車程；Sports Depo 光星店就在附近",
+                              "address": "回転寿しトリトン 北8条光星店 札幌市東区北8条東5丁目19-1",
+                              "note": "⚠️ 2026/12/17查證：Toriton官方2026–2027年末年始公告顯示北海道店1/1–1/2休業、1/3恢復通常營業，因此1/2午餐無法吃，需改其他日期或午餐備案。通常營業11:00–22:00（L.O.21:30），不可訂位、現場排隊；12/26出發前檢查再複查公告。",
                               "needBooking": false,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://okushiba.net/soseiji/",
-                              "phone": "011-207-0266"
+                              "bookingUrl": "https://toriton-kita1.jp/shop/kita8/",
+                              "phone": "011-374-8666"
                         },
                         {
                               "id": "d1-4",
-                              "time": "14:30",
+                              "time": "15:00",
                               "category": "購物",
                               "title": "Sports Depo 光星店買護膝＋護手",
-                              "transit": "🚶 京王廣場步行約15分鐘／地鐵東豐線北13條東站步行7分鐘",
+                              "transit": "🚶 Toriton 北8条光星店附近步行前往／地鐵東豐線北13條東站步行7分鐘",
                               "address": "スポーツデポ光星店 札幌市東区北9条東4丁目1-10",
-                              "note": "營業10:00–21:00，免稅店。重點買還缺的護膝與護手（滑雪護具），約15:45離開前往 Sapporo Factory。新年營業時間待12/26出發前檢查確認。",
+                              "note": "營業10:00–21:00，免稅店。重點買還缺的護膝與護手（滑雪護具），約15:45離開前往 Sapporo Factory（16:00–18:30）。新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1407,7 +1407,7 @@
                               "title": "Sapporo Factory 逛 mont-bell／Mammut",
                               "transit": "🚗／🚇 Sports Depo 光星店→Sapporo Factory 約15分鐘車程",
                               "address": "サッポロファクトリー 札幌市中央区北2条東4丁目",
-                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛到約18:15前往薄野牡蠣屋晚餐；新年營業時間待12/26出發前檢查確認。",
+                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:30，18:30離開前往札幌站奧芝商店排19:00晚餐；新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1417,14 +1417,14 @@
                               "id": "d1-5",
                               "time": "19:00",
                               "category": "美食",
-                              "title": "牡蠣屋 Wine&Sake 晚餐",
-                              "transit": "🚇 薄野站步行2分鐘",
-                              "address": "北海道札幌市中央区南3条西3丁目3 Gダイニングビル 7階",
-                              "note": "營業17:00–24:00，預算¥4,000–5,000/人。inline顯示1/1–1/3可訂、1/4–1/7店休，故改1/2吃。訂位整點制（17:00–22:00），建議訂19:00（Sports Depo＋Sapporo Factory 後較保險），尚未訂位，需綁信用卡、3天前免費取消。",
-                              "needBooking": true,
+                              "title": "奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）",
+                              "transit": "🚇 Sapporo Factory→札幌站，步行至ホクレンビル B1F；19:00到店排隊",
+                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
+                              "note": "晚餐17:00–21:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。Tabelog店家公告：12/30–1/1休業、1/2起通常營業；12/26出發前檢查再複查。19:00到店排隊，隔天滑雪，吃完早點回京王休息。",
+                              "needBooking": false,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://inline.app/booking/-Np3bkaYfnrqAO2yZn_H:inline-live-3/-Np3bkn5eObac1DOdpH0?language=zh-tw",
-                              "phone": "011-600-6672"
+                              "bookingUrl": "https://okushiba.net/soseiji/",
+                              "phone": "011-207-0266"
                         }
                   ]
             },
@@ -2294,7 +2294,7 @@
     }
 
     function isMigratableState(obj) {
-      return hasStateShape(obj) && (obj.schemaVersion === SCHEMA_VERSION || obj.schemaVersion === PREV_SCHEMA_VERSION);
+      return hasStateShape(obj) && (obj.schemaVersion === SCHEMA_VERSION || PREV_SCHEMA_VERSIONS.includes(obj.schemaVersion));
     }
 
     function migrateState(obj) {
@@ -2309,6 +2309,28 @@
           note: '已訂，NT$888 已刷卡。03:20 先準備好護照與付款卡，03:50 準時上車前往桃園機場搭 06:20 IT234。',
           needBooking: true, bookingStatus: 'done', bookingUrl: '', phone: ''
         });
+      }
+      if (day1) {
+        if (typeof day1.headline === 'string' && (day1.headline.includes('牡蠣屋') || day1.headline.includes('湯咖哩・Sports Depo'))) {
+          day1.headline = 'DAY 1｜1/2 (六) 抵達札幌・Toriton⚠️1/2休業待改・Sports Depo・Sapporo Factory・奧芝湯咖哩晚餐';
+        }
+        if (Array.isArray(day1.items)) {
+          const day1Updates = {
+            'd1-3b': { time: '13:00', category: '美食', title: '⚠️ Toriton 北8条光星店午餐（1/2休業，待改備案）', transit: '🚕 京王廣場→北8条光星約10分鐘車程；Sports Depo 光星店就在附近', address: '回転寿しトリトン 北8条光星店 札幌市東区北8条東5丁目19-1', note: '⚠️ 2026/12/17查證：Toriton官方2026–2027年末年始公告顯示北海道店1/1–1/2休業、1/3恢復通常營業，因此1/2午餐無法吃，需改其他日期或午餐備案。通常營業11:00–22:00（L.O.21:30），不可訂位、現場排隊；12/26出發前檢查再複查公告。', needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://toriton-kita1.jp/shop/kita8/', phone: '011-374-8666' },
+            'd1-4': { time: '15:00', transit: '🚶 Toriton 北8条光星店附近步行前往／地鐵東豐線北13條東站步行7分鐘', note: '營業10:00–21:00，免稅店。重點買還缺的護膝與護手（滑雪護具），約15:45離開前往 Sapporo Factory（16:00–18:30）。新年營業時間待12/26出發前檢查確認。' },
+            'd1-4b': { time: '16:00', note: '看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:30，18:30離開前往札幌站奧芝商店排19:00晚餐；新年營業時間待12/26出發前檢查確認。' },
+            'd1-5': { time: '19:00', category: '美食', title: '奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）', transit: '🚇 Sapporo Factory→札幌站，步行至ホクレンビル B1F；19:00到店排隊', address: '奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街', note: '晚餐17:00–21:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。Tabelog店家公告：12/30–1/1休業、1/2起通常營業；12/26出發前檢查再複查。19:00到店排隊，隔天滑雪，吃完早點回京王休息。', needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://okushiba.net/soseiji/', phone: '011-207-0266' }
+          };
+          Object.entries(day1Updates).forEach(([id, patch]) => {
+            const idx = day1.items.findIndex(it => it.id === id || (id === 'd1-5' && String(it.title || '').includes('牡蠣屋')));
+            if (idx >= 0) day1.items[idx] = { ...day1.items[idx], ...patch, id: day1.items[idx].id || id };
+            else day1.items.push({ id, ...patch });
+          });
+          const luggage = day1.items.find(it => it.id === 'd1-3');
+          if (luggage && luggage.time === '13:00') luggage.time = '12:50';
+          const ticket = day1.items.find(it => it.id === 'd1-2b');
+          if (ticket && typeof ticket.note === 'string') ticket.note = ticket.note.replace('領好再去寄放行李吃湯咖哩。', '領好再去寄放行李。');
+        }
       }
       const razanItem = {
         time: '18:30', category: '美食',
@@ -2345,7 +2367,7 @@
 
     function loadValidLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(PREV_STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || PREV_STORAGE_KEYS.map(k => localStorage.getItem(k)).find(Boolean);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (isMigratableState(parsed)) return migrateState(parsed);
@@ -2457,7 +2479,7 @@
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程（1/6晚餐改RAZAN炭火焼肉）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（1/2改Toriton⚠️休業待改＋奧芝晚餐、1/6 RAZAN）並同步雲端！', 4000);
           }
         } else {
           const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
