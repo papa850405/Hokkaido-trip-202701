@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v20';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 20;
-    const PREV_SCHEMA_VERSIONS = [19, 18, 17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v21';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 21;
+    const PREV_SCHEMA_VERSIONS = [20, 19, 18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 20,
+      "schemaVersion": 21,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1953,14 +1953,14 @@
                         },
                         {
                               "id": "d7-6",
-                              "time": "晚上",
+                              "time": "18:00",
                               "category": "美食",
-                              "title": "Restaurant Genova 山頂晚餐（待決定）",
-                              "transit": "🍽️ 靠窗一天最多4組，只能訂套餐含纜車來回",
+                              "title": "Restaurant Genova 山頂晚餐（已訂位 18:00）",
+                              "transit": "🍽️ 函館山纜車山頂，套餐制含纜車來回，提早搭纜車看夕陽夜景",
                               "address": "Restaurant Genova 函館山",
-                              "note": "尚未決定／未訂位，待與Luka討論。",
+                              "note": "已訂位 18:00（TableCheck 確定預約，2位）。套餐制，含纜車來回；靠窗一天最多4組。取消條件：2天前30%、1天前50%、當天100%，天氣不好無景仍收費。建議提早搭纜車上山，先看夕陽（1月日落約16:16）與夜景，再入座用餐。",
                               "needBooking": true,
-                              "bookingStatus": "pending",
+                              "bookingStatus": "done",
                               "bookingUrl": "",
                               "phone": ""
                         }
@@ -2277,7 +2277,7 @@
                   "name": "Restaurant Genova",
                   "transit": "函館山頂，靠窗限4組套餐含纜車",
                   "address": "函館山展望台2F",
-                  "note": "1/8待決定，未訂。",
+                  "note": "1/8 18:00已訂位（TableCheck確定預約，2位）。套餐制含纜車；取消2天前30%、1天前50%、當天100%，天氣不好無景仍收費。",
                   "needBooking": true,
                   "bookingUrl": "",
                   "phone": ""
@@ -2466,6 +2466,28 @@
             const entry = { id: 'fb-4b', city: '札幌', name: '海味はちきょう いくら御殿', transit: '南3条西2，招牌つっこ飯', address: '札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F', note: '1/6晚餐現場候位賭運氣：訂位只剩1/7後，可能新年休業，備案輝風拉麵。', needBooking: false, bookingUrl: '', phone: '011-522-8921' };
             if (at >= 0) migrated.foodBank.splice(at, 0, entry); else migrated.foodBank.push(entry);
           }
+        }
+      }
+
+      if (fromVersion < 21) {
+        const d7 = migrated.days.find(d => d.day === 7 || d.date === '1/8');
+        if (d7 && Array.isArray(d7.items)) {
+          const genovaItem = {
+            time: '18:00', category: '美食',
+            title: 'Restaurant Genova 山頂晚餐（已訂位 18:00）',
+            transit: '🍽️ 函館山纜車山頂，套餐制含纜車來回，提早搭纜車看夕陽夜景',
+            address: 'Restaurant Genova 函館山',
+            note: '已訂位 18:00（TableCheck 確定預約，2位）。套餐制，含纜車來回；靠窗一天最多4組。取消條件：2天前30%、1天前50%、當天100%，天氣不好無景仍收費。建議提早搭纜車上山，先看夕陽（1月日落約16:16）與夜景，再入座用餐。',
+            needBooking: true, bookingStatus: 'done',
+            bookingUrl: '', phone: ''
+          };
+          const idx7 = d7.items.findIndex(it => it.id === 'd7-6' || String(it.title || '').includes('Genova'));
+          if (idx7 >= 0) d7.items[idx7] = { ...d7.items[idx7], ...genovaItem, id: d7.items[idx7].id || 'd7-6' };
+          else d7.items.push({ id: 'd7-6', ...genovaItem });
+        }
+        if (Array.isArray(migrated.foodBank)) {
+          const fb7 = migrated.foodBank.find(it => it.id === 'fb-7' || String(it.name || '').includes('Genova'));
+          if (fb7) fb7.note = '1/8 18:00已訂位（TableCheck確定預約，2位）。套餐制含纜車；取消2天前30%、1天前50%、當天100%，天氣不好無景仍收費。';
         }
       }
       migrated.schemaVersion = SCHEMA_VERSION;
