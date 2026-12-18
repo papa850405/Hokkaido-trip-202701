@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v19';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 19;
-    const PREV_SCHEMA_VERSIONS = [18, 17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v20';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 20;
+    const PREV_SCHEMA_VERSIONS = [19, 18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 19,
+      "schemaVersion": 20,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1342,7 +1342,7 @@
                   "day": 1,
                   "date": "1/2",
                   "weekday": "六",
-                  "headline": "DAY 1｜1/2 (六) 抵達札幌・Toriton⚠️1/2休業待改・Sports Depo・Sapporo Factory・奧芝湯咖哩晚餐",
+                  "headline": "DAY 1｜1/2 (六) 抵達札幌・奧芝湯咖哩午餐・Sports Depo・Sapporo Factory・RAZAN晚餐（待訂位）",
                   "items": [
                         {
                               "id": "d1-0",
@@ -1413,21 +1413,21 @@
                               "id": "d1-3b",
                               "time": "13:00",
                               "category": "美食",
-                              "title": "⚠️ Toriton 北8条光星店午餐（1/2休業，待改備案）",
-                              "transit": "🚕 京王廣場→北8条光星約10分鐘車程；Sports Depo 光星店就在附近",
-                              "address": "回転寿しトリトン 北8条光星店 札幌市東区北8条東5丁目19-1",
-                              "note": "⚠️ 2026/12/17查證：Toriton官方2026–2027年末年始公告顯示北海道店1/1–1/2休業、1/3恢復通常營業，因此1/2午餐無法吃，需改其他日期或午餐備案。通常營業11:00–22:00（L.O.21:30），不可訂位、現場排隊；12/26出發前檢查再複查公告。",
+                              "title": "奧芝商店 駅前創成寺 湯咖哩午餐（現場排隊）",
+                              "transit": "🚶 京王廣場／札幌站步行至ホクレンビル B1F，現場排隊",
+                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
+                              "note": "午餐11:00–15:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。Tabelog店家公告：12/30–1/1休業、1/2起通常營業。12:37抵達札幌站領票寄行李後前往排隊，下午行程視排隊時間彈性調整。",
                               "needBooking": false,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://toriton-kita1.jp/shop/kita8/",
-                              "phone": "011-374-8666"
+                              "bookingUrl": "https://okushiba.net/soseiji/",
+                              "phone": "011-207-0266"
                         },
                         {
                               "id": "d1-4",
                               "time": "15:00",
                               "category": "購物",
                               "title": "Sports Depo 光星店買護膝＋護手",
-                              "transit": "🚶 Toriton 北8条光星店附近步行前往／地鐵東豐線北13條東站步行7分鐘",
+                              "transit": "🚇 札幌站→地鐵東豐線北13條東站步行7分鐘／計程車前往光星店",
                               "address": "スポーツデポ光星店 札幌市東区北9条東4丁目1-10",
                               "note": "營業10:00–21:00，免稅店。重點買還缺的護膝與護手（滑雪護具），約15:45離開前往 Sapporo Factory（16:00–18:30）。新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
@@ -1442,7 +1442,7 @@
                               "title": "Sapporo Factory 逛 mont-bell／Mammut",
                               "transit": "🚗／🚇 Sports Depo 光星店→Sapporo Factory 約15分鐘車程",
                               "address": "サッポロファクトリー 札幌市中央区北2条東4丁目",
-                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:30，18:30離開前往札幌站奧芝商店排19:00晚餐；新年營業時間待12/26出發前檢查確認。",
+                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:00，約18:00離開前往薄野RAZAN南四条店晚餐（待訂位）；新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1450,16 +1450,16 @@
                         },
                         {
                               "id": "d1-5",
-                              "time": "19:00",
+                              "time": "18:30",
                               "category": "美食",
-                              "title": "奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）",
-                              "transit": "🚇 Sapporo Factory→札幌站，步行至ホクレンビル B1F；19:00到店排隊",
-                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
-                              "note": "晚餐17:00–21:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。Tabelog店家公告：12/30–1/1休業、1/2起通常營業；12/26出發前檢查再複查。19:00到店排隊，隔天滑雪，吃完早點回京王休息。",
-                              "needBooking": false,
+                              "title": "RAZAN南四条店 晚餐（待訂位，原1/6訂位需取消改訂1/2）",
+                              "transit": "🍽️ Sapporo Factory→薄野南4西2，全席禁菸",
+                              "address": "札幌市中央区南4条西2丁目 RAZAN南四条店",
+                              "note": "⚠️ 待訂位：原1/6 18:30訂位需取消並改訂1/2，1/2是否有位尚未確認，不要當已訂位。全席禁菸，官方¥8,000/人起＋10%服務費。隔天滑雪，吃完早點回京王休息。",
+                              "needBooking": true,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://okushiba.net/soseiji/",
-                              "phone": "011-207-0266"
+                              "bookingUrl": "",
+                              "phone": ""
                         }
                   ]
             },
@@ -1467,7 +1467,7 @@
                   "day": 2,
                   "date": "1/3",
                   "weekday": "日",
-                  "headline": "DAY 2｜1/3 (日) 札幌國際滑雪教練・奧芝湯咖哩",
+                  "headline": "DAY 2｜1/3 (日) 札幌國際滑雪教練・輝風拉麵",
                   "items": [
                         {
                               "id": "d2-0",
@@ -1499,14 +1499,14 @@
                               "id": "d2-2",
                               "time": "晚上",
                               "category": "美食",
-                              "title": "奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）",
-                              "transit": "🚇 札幌站步行約2分鐘，ホクレンビル B1F｜不可訂位現場排隊",
-                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
-                              "note": "1/3滑雪回來晚餐改吃奧芝湯咖哩。晚餐17:00–21:00（L.O.），不可訂位、現場排隊；排太久（逾30分鐘）備案改吃札幌拉麵輝風薄野店（開到凌晨）。",
+                              "title": "札幌拉麵 輝風 薄野店 晚餐（現場排隊）",
+                              "transit": "🍜 薄野，免訂位現場排隊，開到半夜",
+                              "address": "札幌拉麵 輝風 薄野店 札幌市中央区南5条西3丁目",
+                              "note": "1/3滑雪回來晚餐吃輝風拉麵，現場排隊，週日營業至凌晨，滑雪回來時間彈性不怕晚。",
                               "needBooking": false,
                               "bookingStatus": "pending",
-                              "bookingUrl": "https://okushiba.net/soseiji/",
-                              "phone": "011-207-0266"
+                              "bookingUrl": "",
+                              "phone": ""
                         },
                         {
                               "id": "d2-3",
@@ -1660,7 +1660,7 @@
                   "day": 5,
                   "date": "1/6",
                   "weekday": "三",
-                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN南四条店",
+                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・はちきょういくら御殿（現場候位）",
                   "items": [
                         {
                               "id": "d5-1",
@@ -1744,12 +1744,12 @@
                               "id": "d5-7",
                               "time": "18:30",
                               "category": "美食",
-                              "title": "RAZAN南四条店 晚餐（已訂位 18:30）",
-                              "transit": "🍽️ 薄野南4西2，全席禁菸",
-                              "address": "札幌市中央区南4条西2丁目 RAZAN南四条店",
-                              "note": "已訂位 18:30（預訂已接受）。全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡，預訂將被取消，請準時到店。",
-                              "needBooking": true,
-                              "bookingStatus": "done",
+                              "title": "海味はちきょう いくら御殿 晚餐（現場候位賭運氣）",
+                              "transit": "🍽️ 南3条西2，薄野／狸小路一帶，招牌つっこ飯",
+                              "address": "海味はちきょう いくら御殿 札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F",
+                              "note": "⚠️ 訂位只剩1/7後，1/6現場候位賭運氣，可能新年休業；沒開或排不到備案改吃輝風拉麵（開到半夜）。招牌つっこ飯（鮭魚卵堆飯），預算約¥4,000–8,000/人。",
+                              "needBooking": false,
+                              "bookingStatus": "pending",
                               "bookingUrl": "",
                               "phone": ""
                         },
@@ -2200,7 +2200,7 @@
                   "name": "札幌拉麵 輝風 薄野店",
                   "transit": "免訂位排隊，週日11:00–凌晨5:00",
                   "address": "薄野 札幌",
-                  "note": "1/3晚餐備案：奧芝湯咖哩排太久時改吃輝風。",
+                  "note": "1/3晚餐；1/6はちきょう沒開或排不到時的備案。",
                   "needBooking": false,
                   "bookingUrl": "",
                   "phone": ""
@@ -2233,10 +2233,21 @@
                   "name": "RAZAN南四条店",
                   "transit": "薄野南4西2，全席禁菸",
                   "address": "札幌市中央区南4条西2丁目",
-                  "note": "1/6 18:30已訂位（預訂已接受），全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡取消。",
+                  "note": "1/2晚餐待訂位（原1/6訂位需取消改訂1/2，是否有位未確認），全席禁菸，官方¥8,000/人起＋10%服務費。",
                   "needBooking": true,
                   "bookingUrl": "",
                   "phone": ""
+            },
+            {
+                  "id": "fb-4b",
+                  "city": "札幌",
+                  "name": "海味はちきょう いくら御殿",
+                  "transit": "南3条西2，招牌つっこ飯",
+                  "address": "札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F",
+                  "note": "1/6晚餐現場候位賭運氣：訂位只剩1/7後，可能新年休業，備案輝風拉麵。",
+                  "needBooking": false,
+                  "bookingUrl": "",
+                  "phone": "011-522-8921"
             },
             {
                   "id": "fb-5",
@@ -2421,6 +2432,42 @@
           if (fb1 && String(fb1.note || '').includes('1/3')) fb1.note = '1/3晚餐備案：奧芝湯咖哩排太久時改吃輝風。';
         }
       }
+
+      if (fromVersion < 20) {
+        const patchItem = (day, id, patch, match) => {
+          if (!day || !Array.isArray(day.items)) return;
+          const idx = day.items.findIndex(it => it.id === id || (match && match(it)));
+          if (idx >= 0) day.items[idx] = { ...day.items[idx], ...patch, id: day.items[idx].id || id };
+          else day.items.push({ id, ...patch });
+        };
+        const d1 = migrated.days.find(d => d.day === 1 || d.date === '1/2');
+        if (d1) {
+          d1.headline = 'DAY 1｜1/2 (六) 抵達札幌・奧芝湯咖哩午餐・Sports Depo・Sapporo Factory・RAZAN晚餐（待訂位）';
+          patchItem(d1, 'd1-3b', { time: '13:00', category: '美食', title: '奧芝商店 駅前創成寺 湯咖哩午餐（現場排隊）', transit: '🚶 京王廣場／札幌站步行至ホクレンビル B1F，現場排隊', address: '奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街', note: '午餐11:00–15:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。Tabelog店家公告：12/30–1/1休業、1/2起通常營業。12:37抵達札幌站領票寄行李後前往排隊，下午行程視排隊時間彈性調整。', needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://okushiba.net/soseiji/', phone: '011-207-0266' });
+          patchItem(d1, 'd1-5', { time: '18:30', category: '美食', title: 'RAZAN南四条店 晚餐（待訂位，原1/6訂位需取消改訂1/2）', transit: '🍽️ Sapporo Factory→薄野南4西2，全席禁菸', address: '札幌市中央区南4条西2丁目 RAZAN南四条店', note: '⚠️ 待訂位：原1/6 18:30訂位需取消並改訂1/2，1/2是否有位尚未確認，不要當已訂位。全席禁菸，官方¥8,000/人起＋10%服務費。隔天滑雪，吃完早點回京王休息。', needBooking: true, bookingStatus: 'pending', bookingUrl: '', phone: '' });
+        }
+        const d2 = migrated.days.find(d => d.day === 2 || d.date === '1/3');
+        if (d2) {
+          d2.headline = 'DAY 2｜1/3 (日) 札幌國際滑雪教練・輝風拉麵';
+          patchItem(d2, 'd2-2', { time: '晚上', category: '美食', title: '札幌拉麵 輝風 薄野店 晚餐（現場排隊）', transit: '🍜 薄野，免訂位現場排隊，開到半夜', address: '札幌拉麵 輝風 薄野店 札幌市中央区南5条西3丁目', note: '1/3滑雪回來晚餐吃輝風拉麵，現場排隊，週日營業至凌晨，滑雪回來時間彈性不怕晚。', needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: '' });
+        }
+        const d5 = migrated.days.find(d => d.day === 5 || d.date === '1/6');
+        if (d5) {
+          d5.headline = 'DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・はちきょういくら御殿（現場候位）';
+          patchItem(d5, 'd5-7', { time: '18:30', category: '美食', title: '海味はちきょう いくら御殿 晚餐（現場候位賭運氣）', transit: '🍽️ 南3条西2，薄野／狸小路一帶，招牌つっこ飯', address: '海味はちきょう いくら御殿 札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F', note: '⚠️ 訂位只剩1/7後，1/6現場候位賭運氣，可能新年休業；沒開或排不到備案改吃輝風拉麵（開到半夜）。招牌つっこ飯（鮭魚卵堆飯），預算約¥4,000–8,000/人。', needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: '011-522-8921' });
+        }
+        if (Array.isArray(migrated.foodBank)) {
+          const fb1 = migrated.foodBank.find(it => it.id === 'fb-1');
+          if (fb1) fb1.note = '1/3晚餐；1/6はちきょう沒開或排不到時的備案。';
+          const fb4 = migrated.foodBank.find(it => it.id === 'fb-4');
+          if (fb4) fb4.note = '1/2晚餐待訂位（原1/6訂位需取消改訂1/2，是否有位未確認），全席禁菸，官方¥8,000/人起＋10%服務費。';
+          if (!migrated.foodBank.some(it => it.id === 'fb-4b')) {
+            const at = migrated.foodBank.findIndex(it => it.id === 'fb-5');
+            const entry = { id: 'fb-4b', city: '札幌', name: '海味はちきょう いくら御殿', transit: '南3条西2，招牌つっこ飯', address: '札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F', note: '1/6晚餐現場候位賭運氣：訂位只剩1/7後，可能新年休業，備案輝風拉麵。', needBooking: false, bookingUrl: '', phone: '011-522-8921' };
+            if (at >= 0) migrated.foodBank.splice(at, 0, entry); else migrated.foodBank.push(entry);
+          }
+        }
+      }
       migrated.schemaVersion = SCHEMA_VERSION;
       return migrated;
     }
@@ -2539,7 +2586,7 @@
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程（1/3晚餐改奧芝湯咖哩）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（餐廳安排更新）並同步雲端！', 4000);
           }
         } else {
           const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
