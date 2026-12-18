@@ -857,7 +857,25 @@
     .toast-box.show {
       opacity: 1;
     }
-  </style>
+  
+    /* ===== 當日天氣小動畫 ===== */
+    .weather-box{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,#eaf6ff,#fff7e6);border:1px dashed #bcd9ea}
+    .weather-anim{position:relative;width:54px;height:44px;flex:0 0 54px;overflow:hidden}
+    .weather-info{font-size:13px;font-weight:800;line-height:1.5}
+    .weather-info small{display:block;font-weight:600;opacity:.75}
+    .wx-sun{position:absolute;left:14px;top:8px;width:26px;height:26px;border-radius:50%;background:#ffd93d;box-shadow:0 0 0 5px #ffe98a;animation:wxPulse 2.2s ease-in-out infinite}
+    .wx-sun:before{content:"";position:absolute;inset:-10px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffcf3f 0 6deg,transparent 6deg 30deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%);animation:wxSpin 9s linear infinite}
+    .wx-cloud{position:absolute;left:8px;top:14px;width:38px;height:18px;border-radius:999px;background:#fff;box-shadow:10px -7px 0 -2px #fff,18px 0 0 -4px #eef4f8;animation:wxDrift 3s ease-in-out infinite}
+    .wx-cloud.grey{background:#cfd8e3;box-shadow:10px -7px 0 -2px #cfd8e3,18px 0 0 -4px #b9c6d4}
+    .wx-drop,.wx-flake{position:absolute;top:30px;font-size:11px;animation:wxFall 1.15s linear infinite}
+    .wx-drop{color:#3d9be9;font-weight:900}
+    .wx-flake{color:#7fc4ea}
+    .wx-fog{position:absolute;left:8px;width:38px;height:4px;border-radius:99px;background:#b9c6d4;animation:wxDrift 2.6s ease-in-out infinite}
+    @keyframes wxSpin{to{transform:rotate(360deg)}}
+    @keyframes wxPulse{50%{transform:scale(1.08)}}
+    @keyframes wxDrift{50%{transform:translateX(5px)}}
+    @keyframes wxFall{from{transform:translateY(-4px);opacity:0}25%{opacity:1}to{transform:translateY(13px);opacity:0}}
+</style>
 </head>
 <body>
 
@@ -903,6 +921,7 @@
           <h2 id="day-banner-title" class="day-banner-title"></h2>
           <span class="transit-badge">🚆 全程大眾運輸</span>
         </div>
+        <div id="day-weather" class="weather-box"><div class="weather-anim"><div class="wx-cloud"></div></div><div class="weather-info">天氣載入中…</div></div>
         <div class="day-banner-sub">
           <span>👈 左右滑動卡片切換天數 👉</span>
           <button class="link-btn" onclick="switchTab('foodbank')">＋ 從美食庫挑選</button>
@@ -2642,9 +2661,57 @@
       renderTimeline();
     }
 
+
+    // ==================== 當日天氣（Open-Meteo，自動更新） ====================
+    const WEATHER_SPOTS = {
+      1:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-02'},
+      2:{name:'札幌國際滑雪場',lat:43.0700,lon:141.0800,date:'2027-01-03'},
+      3:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-04'},
+      4:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-05'},
+      5:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-06'},
+      6:{name:'小樽',lat:43.1907,lon:140.9947,date:'2027-01-07'},
+      7:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-08'},
+      8:{name:'大沼・函館',lat:41.9800,lon:140.6700,date:'2027-01-09'},
+      9:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-10'}
+    };
+    const weatherCache = {};
+    function weatherAnim(kind){
+      if(kind==='sun') return '<div class="wx-sun"></div>';
+      if(kind==='cloud') return '<div class="wx-cloud"></div>';
+      if(kind==='fog') return '<div class="wx-fog" style="top:12px"></div><div class="wx-fog" style="top:22px;animation-delay:.4s"></div><div class="wx-fog" style="top:32px;animation-delay:.8s"></div>';
+      if(kind==='rain') return '<div class="wx-cloud grey"></div><span class="wx-drop" style="left:14px">╱</span><span class="wx-drop" style="left:26px;animation-delay:.35s">╱</span><span class="wx-drop" style="left:38px;animation-delay:.7s">╱</span>';
+      return '<div class="wx-cloud"></div><span class="wx-flake" style="left:12px">❄</span><span class="wx-flake" style="left:25px;animation-delay:.4s">❄</span><span class="wx-flake" style="left:38px;animation-delay:.8s">❄</span>';
+    }
+    function weatherKind(code){
+      if(code===0) return ['sun','晴天'];
+      if(code>=1&&code<=3) return ['cloud','多雲'];
+      if(code===45||code===48) return ['fog','有霧'];
+      if((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95) return ['rain','下雨'];
+      return ['snow','下雪'];
+    }
+    async function renderWeather(dayNum){
+      const box=document.getElementById('day-weather'); if(!box) return;
+      const spot=WEATHER_SPOTS[dayNum]||WEATHER_SPOTS[1];
+      const pending=()=>{ box.innerHTML=`<div class="weather-anim">${weatherAnim('snow')}</div><div class="weather-info">${spot.name}天氣預報尚未發布<small>${spot.date}・出發前打開會自動更新</small></div>`; };
+      try{
+        if(!weatherCache[spot.name]){
+          const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&forecast_days=16`;
+          const res=await fetch(url); if(!res.ok) throw new Error('weather');
+          weatherCache[spot.name]=await res.json();
+        }
+        const d=weatherCache[spot.name].daily||{}; const i=(d.time||[]).indexOf(spot.date);
+        if(i<0){ pending(); return; }
+        const [kind,label]=weatherKind(d.weather_code[i]);
+        const hi=Math.round(d.temperature_2m_max[i]), lo=Math.round(d.temperature_2m_min[i]);
+        const pop=d.precipitation_probability_max?.[i], snow=d.snowfall_sum?.[i], wind=Math.round(d.wind_speed_10m_max?.[i]||0);
+        box.innerHTML=`<div class="weather-anim">${weatherAnim(kind)}</div><div class="weather-info">${spot.name}・${label} ${lo}°～${hi}°C<small>降水機率 ${pop??'—'}%・降雪 ${snow??0}cm・最大風速 ${wind}km/h</small></div>`;
+      }catch(e){ pending(); }
+    }
+
     function renderTimeline() {
       const dayObj = getDayObj(selectedDay);
       document.getElementById('day-banner-title').textContent = dayObj.headline || `DAY ${dayObj.day || 1}｜${dayObj.date || ''}`;
+      renderWeather(Number(dayObj.day)||selectedDay);
 
       const listEl = document.getElementById('timeline-swipe-area');
       const items = Array.isArray(dayObj.items) ? dayObj.items : [];
