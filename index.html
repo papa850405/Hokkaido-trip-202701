@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v18';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 18;
-    const PREV_SCHEMA_VERSIONS = [17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v19';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 19;
+    const PREV_SCHEMA_VERSIONS = [18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 18,
+      "schemaVersion": 19,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1467,7 +1467,7 @@
                   "day": 2,
                   "date": "1/3",
                   "weekday": "日",
-                  "headline": "DAY 2｜1/3 (日) 札幌國際滑雪教練・輝風拉麵",
+                  "headline": "DAY 2｜1/3 (日) 札幌國際滑雪教練・奧芝湯咖哩",
                   "items": [
                         {
                               "id": "d2-0",
@@ -1499,14 +1499,14 @@
                               "id": "d2-2",
                               "time": "晚上",
                               "category": "美食",
-                              "title": "札幌拉麵 輝風 薄野店 晚餐",
-                              "transit": "🚇 薄野站步行｜免訂位現場排隊，週日11:00–凌晨5:00",
-                              "address": "札幌拉麵輝風薄野店",
-                              "note": "已決定1/3晚餐吃輝風。出發前再確認有無臨時休業。",
+                              "title": "奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）",
+                              "transit": "🚇 札幌站步行約2分鐘，ホクレンビル B1F｜不可訂位現場排隊",
+                              "address": "奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街",
+                              "note": "1/3滑雪回來晚餐改吃奧芝湯咖哩。晚餐17:00–21:00（L.O.），不可訂位、現場排隊；排太久（逾30分鐘）備案改吃札幌拉麵輝風薄野店（開到凌晨）。",
                               "needBooking": false,
                               "bookingStatus": "pending",
-                              "bookingUrl": "",
-                              "phone": ""
+                              "bookingUrl": "https://okushiba.net/soseiji/",
+                              "phone": "011-207-0266"
                         },
                         {
                               "id": "d2-3",
@@ -2200,7 +2200,7 @@
                   "name": "札幌拉麵 輝風 薄野店",
                   "transit": "免訂位排隊，週日11:00–凌晨5:00",
                   "address": "薄野 札幌",
-                  "note": "1/3晚餐已決定。",
+                  "note": "1/3晚餐備案：奧芝湯咖哩排太久時改吃輝風。",
                   "needBooking": false,
                   "bookingUrl": "",
                   "phone": ""
@@ -2397,6 +2397,30 @@
           bookingUrl: '', phone: ''
         });
       }
+      if (fromVersion < 19) {
+        const day2 = migrated.days.find(d => d.day === 2 || d.date === '1/3');
+        if (day2) {
+          if (typeof day2.headline === 'string') day2.headline = day2.headline.replace('輝風拉麵', '奧芝湯咖哩');
+          if (Array.isArray(day2.items)) {
+            const okushibaItem = {
+              time: '晚上', category: '美食',
+              title: '奧芝商店 駅前創成寺 湯咖哩晚餐（現場排隊）',
+              transit: '🚇 札幌站步行約2分鐘，ホクレンビル B1F｜不可訂位現場排隊',
+              address: '奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街',
+              note: '1/3滑雪回來晚餐改吃奧芝湯咖哩。晚餐17:00–21:00（L.O.），不可訂位、現場排隊；排太久（逾30分鐘）備案改吃札幌拉麵輝風薄野店（開到凌晨）。',
+              needBooking: false, bookingStatus: 'pending',
+              bookingUrl: 'https://okushiba.net/soseiji/', phone: '011-207-0266'
+            };
+            const idx2 = day2.items.findIndex(it => it.id === 'd2-2' || String(it.title || '').includes('輝風'));
+            if (idx2 >= 0) day2.items[idx2] = { ...day2.items[idx2], ...okushibaItem, id: day2.items[idx2].id || 'd2-2' };
+            else day2.items.push({ id: 'd2-2', ...okushibaItem });
+          }
+        }
+        if (Array.isArray(migrated.foodBank)) {
+          const fb1 = migrated.foodBank.find(it => it.id === 'fb-1' || String(it.name || '').includes('輝風'));
+          if (fb1 && String(fb1.note || '').includes('1/3')) fb1.note = '1/3晚餐備案：奧芝湯咖哩排太久時改吃輝風。';
+        }
+      }
       migrated.schemaVersion = SCHEMA_VERSION;
       return migrated;
     }
@@ -2515,7 +2539,7 @@
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程（1/6 RAZAN南四条店已訂位18:30）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（1/3晚餐改奧芝湯咖哩）並同步雲端！', 4000);
           }
         } else {
           const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
