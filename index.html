@@ -875,6 +875,22 @@
     @keyframes wxPulse{50%{transform:scale(1.08)}}
     @keyframes wxDrift{50%{transform:translateX(5px)}}
     @keyframes wxFall{from{transform:translateY(-4px);opacity:0}25%{opacity:1}to{transform:translateY(13px);opacity:0}}
+
+    .weather-box{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;background:#fff}
+    .wx-scene{position:relative;height:150px;overflow:hidden;background:linear-gradient(#bfe3f5,#eef9ff)}
+    .wx-scene.rain{background:linear-gradient(#93a9bd,#cfdde8)}
+    .wx-scene.snow{background:linear-gradient(#a9c6de,#eef6fc)}
+    .wx-scene.sun{background:linear-gradient(#8fd3f7,#fff3c4)}
+    .wx-scene svg{position:absolute;inset:auto 0 0 0;width:100%;height:118px}
+    .wx-particle{position:absolute;top:-14px;pointer-events:none;animation:wxSceneFall linear infinite}
+    .wx-particle.rain{width:2px;height:15px;border-radius:2px;background:#2f7fc4;transform:rotate(14deg)}
+    .wx-particle.snow{color:#fff;font-size:14px;text-shadow:0 1px 2px #7aa7c4}
+    @keyframes wxSceneFall{to{transform:translate(-22px,175px) rotate(14deg)}}
+    .wx-scene .wx-cloud{top:16px;left:26px;transform:scale(1.25)}
+    .wx-scene .wx-cloud.c2{left:auto;right:34px;top:30px;transform:scale(.9)}
+    .wx-scene .wx-sun{left:auto;right:34px;top:20px}
+    .weather-row{display:flex;align-items:center;gap:12px;padding:10px 12px}
+    .wx-place{background:#ffd97a;border:2px solid #333;border-radius:12px;padding:6px 10px;font-weight:900}
 </style>
 </head>
 <body>
@@ -2664,15 +2680,15 @@
 
     // ==================== 當日天氣（Open-Meteo，自動更新） ====================
     const WEATHER_SPOTS = {
-      1:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-02'},
-      2:{name:'札幌國際滑雪場',lat:43.0700,lon:141.0800,date:'2027-01-03'},
-      3:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-04'},
-      4:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-05'},
-      5:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-06'},
-      6:{name:'小樽',lat:43.1907,lon:140.9947,date:'2027-01-07'},
-      7:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-08'},
-      8:{name:'大沼・函館',lat:41.9800,lon:140.6700,date:'2027-01-09'},
-      9:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-10'}
+      1:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-02',scene:'sapporo'},
+      2:{name:'札幌國際滑雪場',lat:43.0700,lon:141.0800,date:'2027-01-03',scene:'ski'},
+      3:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-04',scene:'niseko'},
+      4:{name:'二世谷安努普利',lat:42.8500,lon:140.6500,date:'2027-01-05',scene:'niseko'},
+      5:{name:'札幌',lat:43.0618,lon:141.3545,date:'2027-01-06',scene:'sapporo'},
+      6:{name:'小樽',lat:43.1907,lon:140.9947,date:'2027-01-07',scene:'otaru'},
+      7:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-08',scene:'hakodate'},
+      8:{name:'大沼・函館',lat:41.9800,lon:140.6700,date:'2027-01-09',scene:'onuma'},
+      9:{name:'函館',lat:41.7687,lon:140.7288,date:'2027-01-10',scene:'hakodate'}
     };
     const weatherCache = {};
     function weatherAnim(kind){
@@ -2689,10 +2705,28 @@
       if((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95) return ['rain','下雨'];
       return ['snow','下雪'];
     }
+
+    function weatherScene(spot,kind){
+      const arts={
+        sapporo:'<polygon points="0,118 90,72 180,118" fill="#fff"/><rect x="238" y="18" width="10" height="100" fill="#c94f4f"/><polygon points="224,118 243,34 262,118" fill="none" stroke="#c94f4f" stroke-width="5"/><rect x="226" y="42" width="34" height="12" rx="3" fill="#e8f4fb" stroke="#c94f4f"/><rect x="40" y="82" width="54" height="36" fill="#f4d8a8"/><polygon points="34,82 67,64 100,82" fill="#8a5a44"/><rect x="0" y="112" width="400" height="8" fill="#fff"/>',
+        ski:'<polygon points="0,118 130,24 260,118" fill="#eaf6ff" stroke="#9fc6dd"/><polygon points="130,24 104,52 130,62 154,50" fill="#fff"/><polygon points="180,118 300,42 400,118" fill="#dceef8"/><path d="M70 104 Q150 76 230 104" stroke="#5b8db8" fill="none" stroke-width="3" stroke-dasharray="6 5"/><rect x="0" y="112" width="400" height="8" fill="#fff"/>',
+        niseko:'<polygon points="40,118 200,16 360,118" fill="#eaf6ff" stroke="#9fc6dd"/><polygon points="200,16 168,46 200,58 232,44" fill="#fff"/><circle cx="92" cy="96" r="17" fill="#7fb069"/><circle cx="318" cy="98" r="15" fill="#7fb069"/><rect x="0" y="112" width="400" height="8" fill="#fff"/>',
+        otaru:'<rect x="36" y="58" width="92" height="52" fill="#b5764f"/><polygon points="30,58 82,38 134,58" fill="#6b4a3a"/><rect x="150" y="66" width="72" height="44" fill="#c98a5e"/><polygon points="144,66 186,48 228,66" fill="#6b4a3a"/><rect x="0" y="104" width="400" height="16" fill="#6fb3d9"/><path d="M20 112 q18-7 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" stroke="#fff" fill="none" stroke-width="2"/>',
+        hakodate:'<polygon points="0,118 150,44 300,118" fill="#8fbf8f"/><polygon points="150,44 128,66 150,74 172,64" fill="#fff"/><line x1="150" y1="52" x2="340" y2="104" stroke="#555" stroke-width="2"/><rect x="238" y="72" width="24" height="17" rx="4" fill="#e4572e"/><rect x="0" y="110" width="400" height="10" fill="#6fb3d9"/>',
+        onuma:'<polygon points="230,118 330,30 400,118" fill="#dceef8"/><ellipse cx="150" cy="108" rx="150" ry="13" fill="#dff2fb" stroke="#9fc6dd"/><circle cx="70" cy="82" r="24" fill="#7fb069"/><circle cx="120" cy="88" r="18" fill="#95c47d"/><rect x="0" y="114" width="400" height="6" fill="#fff"/>'
+      };
+      let particles='';
+      if(kind==='rain'||kind==='snow'){
+        for(let i=0;i<28;i++){const left=(i*37)%100,delay=(i%9)*0.28,dur=kind==='rain'?0.85:2.6+(i%4)*0.35;
+          particles+=kind==='rain'?`<span class="wx-particle rain" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s"></span>`:`<span class="wx-particle snow" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s">❄</span>`;}
+      }
+      const sky=kind==='sun'?'<div class="wx-sun"></div>':'<div class="wx-cloud'+(kind==='rain'?' grey':'')+'"></div><div class="wx-cloud c2'+(kind==='rain'?' grey':'')+'"></div>';
+      return `<div class="wx-scene ${kind}">${sky}<svg viewBox="0 0 400 118" preserveAspectRatio="none">${arts[spot.scene]||arts.sapporo}</svg>${particles}</div>`;
+    }
     async function renderWeather(dayNum){
       const box=document.getElementById('day-weather'); if(!box) return;
       const spot=WEATHER_SPOTS[dayNum]||WEATHER_SPOTS[1];
-      const pending=()=>{ box.innerHTML=`<div class="weather-anim">${weatherAnim('snow')}</div><div class="weather-info">${spot.name}天氣預報尚未發布<small>${spot.date}・出發前打開會自動更新</small></div>`; };
+      const pending=()=>{ box.innerHTML=`${weatherScene(spot,'snow')}<div class="weather-row"><span class="wx-place">${spot.name}</span><div class="weather-info">天氣預報尚未發布<small>${spot.date}・出發前打開會自動更新</small></div></div>`; };
       try{
         if(!weatherCache[spot.name]){
           const url=`https://api.open-meteo.com/v1/forecast?latitude=${spot.lat}&longitude=${spot.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,wind_speed_10m_max&timezone=Asia%2FTokyo&forecast_days=16`;
@@ -2704,7 +2738,7 @@
         const [kind,label]=weatherKind(d.weather_code[i]);
         const hi=Math.round(d.temperature_2m_max[i]), lo=Math.round(d.temperature_2m_min[i]);
         const pop=d.precipitation_probability_max?.[i], snow=d.snowfall_sum?.[i], wind=Math.round(d.wind_speed_10m_max?.[i]||0);
-        box.innerHTML=`<div class="weather-anim">${weatherAnim(kind)}</div><div class="weather-info">${spot.name}・${label} ${lo}°～${hi}°C<small>降水機率 ${pop??'—'}%・降雪 ${snow??0}cm・最大風速 ${wind}km/h</small></div>`;
+        box.innerHTML=`${weatherScene(spot,kind)}<div class="weather-row"><span class="wx-place">${spot.name}</span><div class="weather-anim">${weatherAnim(kind)}</div><div class="weather-info">${label} ${lo}°～${hi}°C<small>降水機率 ${pop??'—'}%・降雪 ${snow??0}cm・最大風速 ${wind}km/h</small></div></div>`;
       }catch(e){ pending(); }
     }
 
