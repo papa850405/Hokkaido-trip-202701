@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v17';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 17;
-    const PREV_SCHEMA_VERSIONS = [16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v18';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 18;
+    const PREV_SCHEMA_VERSIONS = [17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 17,
+      "schemaVersion": 18,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1660,7 +1660,7 @@
                   "day": 5,
                   "date": "1/6",
                   "weekday": "三",
-                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN炭火焼肉",
+                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN南四条店",
                   "items": [
                         {
                               "id": "d5-1",
@@ -1744,14 +1744,14 @@
                               "id": "d5-7",
                               "time": "18:30",
                               "category": "美食",
-                              "title": "RAZAN炭火焼肉すすきの店 晚餐（待訂位）",
-                              "transit": "🍽️ 薄野南5西6，17:00–24:00，自己烤",
-                              "address": "札幌市中央区南5条西6丁目18 RAZAN炭火焼肉すすきの店",
-                              "note": "尚未訂位。預算約¥6,000/人，自己烤（非桌邊代烤），建議事先訂位。",
+                              "title": "RAZAN南四条店 晚餐（已訂位 18:30）",
+                              "transit": "🍽️ 薄野南4西2，全席禁菸",
+                              "address": "札幌市中央区南4条西2丁目 RAZAN南四条店",
+                              "note": "已訂位 18:30（預訂已接受）。全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡，預訂將被取消，請準時到店。",
                               "needBooking": true,
-                              "bookingStatus": "pending",
-                              "bookingUrl": "https://www.razan1990.com/susukino/",
-                              "phone": "011-211-5600"
+                              "bookingStatus": "done",
+                              "bookingUrl": "",
+                              "phone": ""
                         },
                         {
                               "id": "d5-8",
@@ -2230,13 +2230,13 @@
             {
                   "id": "fb-4",
                   "city": "札幌",
-                  "name": "RAZAN炭火焼肉すすきの店",
-                  "transit": "薄野南5西6，17:00–24:00，自己烤",
-                  "address": "札幌市中央区南5条西6丁目18",
-                  "note": "1/6 18:30待訂位，預算約¥6,000/人，自己烤。",
+                  "name": "RAZAN南四条店",
+                  "transit": "薄野南4西2，全席禁菸",
+                  "address": "札幌市中央区南4条西2丁目",
+                  "note": "1/6 18:30已訂位（預訂已接受），全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡取消。",
                   "needBooking": true,
-                  "bookingUrl": "https://www.razan1990.com/susukino/",
-                  "phone": "011-211-5600"
+                  "bookingUrl": "",
+                  "phone": ""
             },
             {
                   "id": "fb-5",
@@ -2334,8 +2334,9 @@
 
     function migrateState(obj) {
       const migrated = JSON.parse(JSON.stringify(obj));
+      const fromVersion = obj.schemaVersion;
       const day1 = migrated.days.find(d => d.day === 1) || migrated.days[0];
-      if (day1 && Array.isArray(day1.items) && !day1.items.some(it => it.id === 'd1-0' || String(it.title || '').includes('機場接送上車'))) {
+      if (fromVersion < 17 && day1 && Array.isArray(day1.items) && !day1.items.some(it => it.id === 'd1-0' || String(it.title || '').includes('機場接送上車'))) {
         day1.items.unshift({
           id: 'd1-0', time: '03:50', category: '交通',
           title: '機場接送上車前往桃園機場（已訂）',
@@ -2345,7 +2346,7 @@
           needBooking: true, bookingStatus: 'done', bookingUrl: '', phone: ''
         });
       }
-      if (day1) {
+      if (fromVersion < 17 && day1) {
         if (typeof day1.headline === 'string' && (day1.headline.includes('牡蠣屋') || day1.headline.includes('湯咖哩・Sports Depo'))) {
           day1.headline = 'DAY 1｜1/2 (六) 抵達札幌・Toriton⚠️1/2休業待改・Sports Depo・Sapporo Factory・奧芝湯咖哩晚餐';
         }
@@ -2369,31 +2370,31 @@
       }
       const razanItem = {
         time: '18:30', category: '美食',
-        title: 'RAZAN炭火焼肉すすきの店 晚餐（待訂位）',
-        transit: '🍽️ 薄野南5西6，17:00–24:00，自己烤',
-        address: '札幌市中央区南5条西6丁目18 RAZAN炭火焼肉すすきの店',
-        note: '尚未訂位。預算約¥6,000/人，自己烤（非桌邊代烤），建議事先訂位。',
-        needBooking: true, bookingStatus: 'pending',
-        bookingUrl: 'https://www.razan1990.com/susukino/', phone: '011-211-5600'
+        title: 'RAZAN南四条店 晚餐（已訂位 18:30）',
+        transit: '🍽️ 薄野南4西2，全席禁菸',
+        address: '札幌市中央区南4条西2丁目 RAZAN南四条店',
+        note: '已訂位 18:30（預訂已接受）。全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡，預訂將被取消，請準時到店。',
+        needBooking: true, bookingStatus: 'done',
+        bookingUrl: '', phone: ''
       };
       const day5 = migrated.days.find(d => d.day === 5 || d.date === '1/6');
-      if (day5) {
-        if (typeof day5.headline === 'string') day5.headline = day5.headline.replace(/Ougi/g, 'RAZAN炭火焼肉');
+      if (fromVersion < 18 && day5) {
+        if (typeof day5.headline === 'string') day5.headline = day5.headline.replace(/Ougi|RAZAN炭火焼肉/g, 'RAZAN南四条店');
         if (Array.isArray(day5.items)) {
-          const idx = day5.items.findIndex(it => it.id === 'd5-7' || String(it.title || '').includes('Ougi'));
+          const idx = day5.items.findIndex(it => it.id === 'd5-7' || String(it.title || '').includes('Ougi') || String(it.title || '').includes('RAZAN'));
           if (idx >= 0) day5.items[idx] = { ...day5.items[idx], ...razanItem, id: day5.items[idx].id || 'd5-7' };
-          else if (!day5.items.some(it => String(it.title || '').includes('RAZAN炭火焼肉'))) day5.items.push({ id: 'd5-7', ...razanItem });
+          else day5.items.push({ id: 'd5-7', ...razanItem });
         }
       }
-      if (Array.isArray(migrated.foodBank)) {
-        const fb = migrated.foodBank.find(it => it.id === 'fb-4' || String(it.name || '').includes('Ougi'));
+      if (fromVersion < 18 && Array.isArray(migrated.foodBank)) {
+        const fb = migrated.foodBank.find(it => it.id === 'fb-4' || String(it.name || '').includes('Ougi') || String(it.name || '').includes('RAZAN'));
         if (fb) Object.assign(fb, {
-          name: 'RAZAN炭火焼肉すすきの店',
-          transit: '薄野南5西6，17:00–24:00，自己烤',
-          address: '札幌市中央区南5条西6丁目18',
-          note: '1/6 18:30待訂位，預算約¥6,000/人，自己烤。',
+          name: 'RAZAN南四条店',
+          transit: '薄野南4西2，全席禁菸',
+          address: '札幌市中央区南4条西2丁目',
+          note: '1/6 18:30已訂位（預訂已接受），全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡取消。',
           needBooking: true,
-          bookingUrl: 'https://www.razan1990.com/susukino/', phone: '011-211-5600'
+          bookingUrl: '', phone: ''
         });
       }
       migrated.schemaVersion = SCHEMA_VERSION;
@@ -2514,7 +2515,7 @@
           renderAll();
           const ok = await pushToCloud(state, false);
           if (ok) {
-            showToast('✨ 已自動升級至最新行程（1/2改Toriton⚠️休業待改＋奧芝晚餐、1/6 RAZAN）並同步雲端！', 4000);
+            showToast('✨ 已自動升級至最新行程（1/6 RAZAN南四条店已訂位18:30）並同步雲端！', 4000);
           }
         } else {
           const needsMigration = cloudData.schemaVersion !== SCHEMA_VERSION;
