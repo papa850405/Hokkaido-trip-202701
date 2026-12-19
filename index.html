@@ -1315,10 +1315,10 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v22';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 22;
-    const PREV_SCHEMA_VERSIONS = [21, 20, 19, 18, 17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v23';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v22', 'hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 23;
+    const PREV_SCHEMA_VERSIONS = [22, 21, 20, 19, 18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
@@ -1660,7 +1660,7 @@
                   "day": 5,
                   "date": "1/6",
                   "weekday": "三",
-                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・はちきょういくら御殿（現場候位）",
+                  "headline": "DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN晚餐（已訂位）",
                   "items": [
                         {
                               "id": "d5-1",
@@ -1744,12 +1744,12 @@
                               "id": "d5-7",
                               "time": "18:30",
                               "category": "美食",
-                              "title": "海味はちきょう いくら御殿 晚餐（現場候位賭運氣）",
-                              "transit": "🍽️ 南3条西2，薄野／狸小路一帶，招牌つっこ飯",
-                              "address": "海味はちきょう いくら御殿 札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F",
-                              "note": "⚠️ 訂位只剩1/7後，1/6現場候位賭運氣，可能新年休業；沒開或排不到備案改吃輝風拉麵（開到半夜）。招牌つっこ飯（鮭魚卵堆飯），預算約¥4,000–8,000/人。",
-                              "needBooking": false,
-                              "bookingStatus": "pending",
+                              "title": "RAZAN南四条店 晚餐（已訂位 18:30）",
+                              "transit": "🍽️ 薄野南4西2，全席禁菸",
+                              "address": "札幌市中央区南4条西2丁目 RAZAN南四条店",
+                              "note": "已訂位 18:30（預訂已接受）。全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡，預訂將被取消，請準時到店（建議18:15前抵達）。",
+                              "needBooking": true,
+                              "bookingStatus": "done",
                               "bookingUrl": "",
                               "phone": ""
                         },
@@ -2213,7 +2213,7 @@
                   "name": "札幌拉麵 輝風 薄野店",
                   "transit": "免訂位排隊，週日11:00–凌晨5:00",
                   "address": "薄野 札幌",
-                  "note": "1/3晚餐；1/6はちきょう沒開或排不到時的備案。",
+                  "note": "1/3晚餐。",
                   "needBooking": false,
                   "bookingUrl": "",
                   "phone": ""
@@ -2250,17 +2250,6 @@
                   "needBooking": true,
                   "bookingUrl": "",
                   "phone": ""
-            },
-            {
-                  "id": "fb-4b",
-                  "city": "札幌",
-                  "name": "海味はちきょう いくら御殿",
-                  "transit": "南3条西2，招牌つっこ飯",
-                  "address": "札幌市中央区南3条西2丁目1-5 Tabist THE GREEN SAPPORO B1F",
-                  "note": "1/6晚餐現場候位賭運氣：訂位只剩1/7後，可能新年休業，備案輝風拉麵。",
-                  "needBooking": false,
-                  "bookingUrl": "",
-                  "phone": "011-522-8921"
             },
             {
                   "id": "fb-5",
@@ -2517,6 +2506,24 @@
           };
           const at = d6.items.findIndex(it => it.id === 'd6-4');
           if (at >= 0) d6.items.splice(at, 0, teaItem); else d6.items.push(teaItem);
+        }
+      }
+
+      if (fromVersion < 23) {
+        const d5 = migrated.days.find(d => d.day === 5 || d.date === '1/6');
+        if (d5) {
+          d5.headline = 'DAY 5｜1/6 (三) 北大・神宮・海膽・點心・白色戀人・T38・RAZAN晚餐（已訂位）';
+          if (Array.isArray(d5.items)) {
+            const idx = d5.items.findIndex(it => it.id === 'd5-7' || String(it.title || '').includes('はちきょう'));
+            const item = { time: '18:30', category: '美食', title: 'RAZAN南四条店 晚餐（已訂位 18:30）', transit: '🍽️ 薄野南4西2，全席禁菸', address: '札幌市中央区南4条西2丁目 RAZAN南四条店', note: '已訂位 18:30（預訂已接受）。全席禁菸，官方¥8,000/人起＋10%服務費。遲到逾15分鐘未聯絡，預訂將被取消，請準時到店（建議18:15前抵達）。', needBooking: true, bookingStatus: 'done', bookingUrl: '', phone: '' };
+            if (idx >= 0) d5.items[idx] = { ...d5.items[idx], ...item, id: d5.items[idx].id || 'd5-7' };
+            else d5.items.push({ id: 'd5-7', ...item });
+          }
+        }
+        if (Array.isArray(migrated.foodBank)) {
+          migrated.foodBank = migrated.foodBank.filter(it => it.id !== 'fb-4b' && !String(it.name || '').includes('はちきょう'));
+          const fb1 = migrated.foodBank.find(it => it.id === 'fb-1');
+          if (fb1 && String(fb1.note || '').includes('はちきょう')) fb1.note = '1/3晚餐。';
         }
       }
       migrated.schemaVersion = SCHEMA_VERSION;
