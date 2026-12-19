@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v23';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v22', 'hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 23;
-    const PREV_SCHEMA_VERSIONS = [22, 21, 20, 19, 18, 17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v24';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v23', 'hokkaido_trip_2027_v22', 'hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 24;
+    const PREV_SCHEMA_VERSIONS = [23, 22, 21, 20, 19, 18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 21,
+      "schemaVersion": 24,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -1342,7 +1342,7 @@
                   "day": 1,
                   "date": "1/2",
                   "weekday": "六",
-                  "headline": "DAY 1｜1/2 (六) 抵達札幌・奧芝湯咖哩午餐・Sports Depo・Sapporo Factory・RAZAN晚餐（待訂位）",
+                  "headline": "DAY 1｜1/2 (六) 抵達札幌・奧芝湯咖哩午餐・Sports Depo・Sapporo Factory・晚餐待決定",
                   "items": [
                         {
                               "id": "d1-0",
@@ -1442,7 +1442,7 @@
                               "title": "Sapporo Factory 逛 mont-bell／Mammut",
                               "transit": "🚗／🚇 Sports Depo 光星店→Sapporo Factory 約15分鐘車程",
                               "address": "サッポロファクトリー 札幌市中央区北2条東4丁目",
-                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:00，約18:00離開前往薄野RAZAN南四条店晚餐（待訂位）；新年營業時間待12/26出發前檢查確認。",
+                              "note": "看 mont-bell 與 Mammut（Gore-Tex 外套等）。逛16:00–18:00，約18:00離開前往晚餐（待決定）；新年營業時間待12/26出發前檢查確認。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -1452,11 +1452,11 @@
                               "id": "d1-5",
                               "time": "18:30",
                               "category": "美食",
-                              "title": "RAZAN南四条店 晚餐（待訂位，原1/6訂位需取消改訂1/2）",
-                              "transit": "🍽️ Sapporo Factory→薄野南4西2，全席禁菸",
-                              "address": "札幌市中央区南4条西2丁目 RAZAN南四条店",
-                              "note": "⚠️ 待訂位：原1/6 18:30訂位需取消並改訂1/2，1/2是否有位尚未確認，不要當已訂位。全席禁菸，官方¥8,000/人起＋10%服務費。隔天滑雪，吃完早點回京王休息。",
-                              "needBooking": true,
+                              "title": "晚餐待決定",
+                              "transit": "🍽️ Sapporo Factory逛完後前往，店家待決定",
+                              "address": "",
+                              "note": "晚餐尚未決定，待與 Luka 討論後再定。隔天滑雪，吃完早點回京王休息。",
+                              "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
                               "phone": ""
@@ -1897,7 +1897,7 @@
                   "day": 7,
                   "date": "1/8",
                   "weekday": "五",
-                  "headline": "DAY 7｜1/8 (五) 特急北斗往函館・金森・八幡坂・函館山",
+                  "headline": "DAY 7｜1/8 (五) 特急北斗往函館・小丑漢堡午餐・金森・八幡坂・函館山",
                   "items": [
                         {
                               "id": "d7-1",
@@ -1936,6 +1936,19 @@
                               "needBooking": false,
                               "bookingStatus": "done",
                               "bookingUrl": "",
+                              "phone": ""
+                        },
+                        {
+                              "id": "d7-3b",
+                              "time": "13:30",
+                              "category": "美食",
+                              "title": "小丑漢堡 Lucky Pierrot ベイエリア本店午餐",
+                              "transit": "🚶 OMO5函館→金森倉庫旁，市電末広町站步行約3分鐘",
+                              "address": "ラッキーピエロ ベイエリア本店 函館市末広町23-18",
+                              "note": "營業10:00–21:00（L.O.20:30）。金森倉庫旁順路吃，兩人分食就好，晚餐是Genova套餐，別吃太撐。",
+                              "needBooking": false,
+                              "bookingStatus": "pending",
+                              "bookingUrl": "https://luckypierrot.jp/shop/bayarea/",
                               "phone": ""
                         },
                         {
@@ -1983,16 +1996,16 @@
                   "day": 8,
                   "date": "1/9",
                   "weekday": "六",
-                  "headline": "DAY 8｜1/9 (六) 函館朝市・大沼・五稜郭・阿さ利",
+                  "headline": "DAY 8｜1/9 (六) 函館朝市帝王蟹・大沼・五稜郭・阿さ利",
                   "items": [
                         {
                               "id": "d8-1",
                               "time": "08:00",
                               "category": "美食",
-                              "title": "函館朝市早餐",
+                              "title": "函館朝市早餐＋帝王蟹（稲場魚介苑）",
                               "transit": "🚶 OMO5步行約7分鐘",
                               "address": "函館朝市",
-                              "note": "飯店不含早餐，朝市吃。",
+                              "note": "飯店不含早餐，朝市吃。稲場魚介苑活帝王蟹現挑現煮，冬季8:00–14:00；整隻價格貴，兩人挑小隻或半隻，務必先問清總價再下手。吃完再去大沼。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -2301,7 +2314,7 @@
                   "name": "函館朝市",
                   "transit": "JR函館站步行2分",
                   "address": "函館市若松町",
-                  "note": "1/9早餐。",
+                  "note": "1/9早餐＋稲場魚介苑帝王蟹，冬季8:00–14:00，兩人挑小隻或半隻先問清總價。",
                   "needBooking": false,
                   "bookingUrl": "",
                   "phone": ""
@@ -2524,6 +2537,51 @@
           migrated.foodBank = migrated.foodBank.filter(it => it.id !== 'fb-4b' && !String(it.name || '').includes('はちきょう'));
           const fb1 = migrated.foodBank.find(it => it.id === 'fb-1');
           if (fb1 && String(fb1.note || '').includes('はちきょう')) fb1.note = '1/3晚餐。';
+        }
+      }
+
+      if (fromVersion < 24) {
+        const d1 = migrated.days.find(d => d.day === 1 || d.date === '1/2');
+        if (d1) {
+          d1.headline = 'DAY 1｜1/2 (六) 抵達札幌・奧芝湯咖哩午餐・Sports Depo・Sapporo Factory・晚餐待決定';
+          if (Array.isArray(d1.items)) {
+            const lunch = d1.items.find(it => it.id === 'd1-3b' || String(it.title || '').includes('奧芝'));
+            if (lunch && !String(lunch.title || '').includes('湯咖哩午餐')) {
+              Object.assign(lunch, { time: '13:00', category: '美食', title: '奧芝商店 駅前創成寺 湯咖哩午餐（現場排隊）', transit: '🚶 京王廣場／札幌站步行至ホクレンビル B1F，現場排隊', address: '奥芝商店 駅前創成寺 札幌市中央区北4条西1丁目 ホクレンビル B1F パールタウン飲食店街', note: '午餐11:00–15:00（L.O.），不可訂位、現場排隊，預算約¥1,500–1,900/人。12:37抵達札幌站領票寄行李後前往排隊，下午行程視排隊時間彈性調整。', needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://okushiba.net/soseiji/', phone: '011-207-0266' });
+            }
+            const factory = d1.items.find(it => it.id === 'd1-4b');
+            if (factory && typeof factory.note === 'string') factory.note = factory.note.replace(/約18:00離開前往[^；。]*晚餐（待訂位）/, '約18:00離開前往晚餐（待決定）');
+            const dinnerPatch = { time: '18:30', category: '美食', title: '晚餐待決定', transit: '🍽️ Sapporo Factory逛完後前往，店家待決定', address: '', note: '晚餐尚未決定，待與 Luka 討論後再定。隔天滑雪，吃完早點回京王休息。', needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: '' };
+            const di = d1.items.findIndex(it => it.id === 'd1-5');
+            if (di >= 0) d1.items[di] = { ...d1.items[di], ...dinnerPatch, id: d1.items[di].id || 'd1-5' };
+            else d1.items.push({ id: 'd1-5', ...dinnerPatch });
+          }
+        }
+        const d7 = migrated.days.find(d => d.day === 7 || d.date === '1/8');
+        if (d7) {
+          if (typeof d7.headline === 'string' && !d7.headline.includes('小丑漢堡')) d7.headline = d7.headline.replace('往函館・', '往函館・小丑漢堡午餐・');
+          if (Array.isArray(d7.items) && !d7.items.some(it => it.id === 'd7-3b' || String(it.title || '').includes('Lucky Pierrot') || String(it.title || '').includes('小丑漢堡'))) {
+            const burgerItem = { id: 'd7-3b', time: '13:30', category: '美食', title: '小丑漢堡 Lucky Pierrot ベイエリア本店午餐', transit: '🚶 OMO5函館→金森倉庫旁，市電末広町站步行約3分鐘', address: 'ラッキーピエロ ベイエリア本店 函館市末広町23-18', note: '營業10:00–21:00（L.O.20:30）。金森倉庫旁順路吃，兩人分食就好，晚餐是Genova套餐，別吃太撐。', needBooking: false, bookingStatus: 'pending', bookingUrl: 'https://luckypierrot.jp/shop/bayarea/', phone: '' };
+            const at = d7.items.findIndex(it => it.id === 'd7-4');
+            if (at >= 0) d7.items.splice(at, 0, burgerItem); else d7.items.push(burgerItem);
+          }
+        }
+        const d8 = migrated.days.find(d => d.day === 8 || d.date === '1/9');
+        if (d8) {
+          if (typeof d8.headline === 'string' && !d8.headline.includes('帝王蟹')) d8.headline = d8.headline.replace('函館朝市', '函館朝市帝王蟹');
+          if (Array.isArray(d8.items)) {
+            const crabPatch = { time: '08:00', category: '美食', title: '函館朝市早餐＋帝王蟹（稲場魚介苑）', transit: '🚶 OMO5步行約7分鐘', address: '函館朝市 稲場魚介苑', note: '飯店不含早餐，朝市吃。稲場魚介苑活帝王蟹現挑現煮，冬季8:00–14:00；整隻價格貴，兩人挑小隻或半隻，務必先問清總價再下手。吃完再去大沼。', needBooking: false, bookingStatus: 'pending', bookingUrl: '', phone: '' };
+            const ci = d8.items.findIndex(it => it.id === 'd8-1' || String(it.title || '').includes('函館朝市'));
+            if (ci >= 0) d8.items[ci] = { ...d8.items[ci], ...crabPatch, id: d8.items[ci].id || 'd8-1' };
+            else d8.items.unshift({ id: 'd8-1', ...crabPatch });
+          }
+        }
+        if (Array.isArray(migrated.foodBank)) {
+          const fb9 = migrated.foodBank.find(it => it.id === 'fb-9' || String(it.name || '').includes('函館朝市'));
+          if (fb9) fb9.note = '1/9早餐＋稲場魚介苑帝王蟹，冬季8:00–14:00，兩人挑小隻或半隻先問清總價。';
+          if (!migrated.foodBank.some(it => it.id === 'fb-10' || String(it.name || '').includes('Lucky Pierrot'))) {
+            migrated.foodBank.push({ id: 'fb-10', city: '函館', name: '小丑漢堡 Lucky Pierrot ベイエリア本店', transit: '金森倉庫旁，市電末広町站步行約3分鐘', address: '函館市末広町23-18', note: '1/8午餐，10:00–21:00，兩人分食，晚餐Genova套餐別吃太撐。', needBooking: false, bookingUrl: 'https://luckypierrot.jp/shop/bayarea/', phone: '' });
+          }
         }
       }
       migrated.schemaVersion = SCHEMA_VERSION;
