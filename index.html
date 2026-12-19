@@ -1315,14 +1315,14 @@
     const SUPABASE_KEY = 'sb_publishable_DdOINEarAFoLK4US670TFw_Vcz7xpus';
     const TABLE_NAME = 'hokkaido_trip';
     const ROW_ID = '202701';
-    const STORAGE_KEY = 'hokkaido_trip_2027_v24';
-    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v23', 'hokkaido_trip_2027_v22', 'hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
-    const SCHEMA_VERSION = 24;
-    const PREV_SCHEMA_VERSIONS = [23, 22, 21, 20, 19, 18, 17, 16, 15];
+    const STORAGE_KEY = 'hokkaido_trip_2027_v25';
+    const PREV_STORAGE_KEYS = ['hokkaido_trip_2027_v24', 'hokkaido_trip_2027_v23', 'hokkaido_trip_2027_v22', 'hokkaido_trip_2027_v21', 'hokkaido_trip_2027_v20', 'hokkaido_trip_2027_v19', 'hokkaido_trip_2027_v18', 'hokkaido_trip_2027_v17', 'hokkaido_trip_2027_v16', 'hokkaido_trip_2027_v15'];
+    const SCHEMA_VERSION = 25;
+    const PREV_SCHEMA_VERSIONS = [24, 23, 22, 21, 20, 19, 18, 17, 16, 15];
 
     // ==================== 完整 v4 最新預設行程資料（100% 大眾運輸 + ‼️ 預約連結） ====================
     const DEFAULT_STATE = {
-      "schemaVersion": 24,
+      "schemaVersion": 25,
       "flights": {
             "outbound": {
                   "airline": "台灣虎航 IT234",
@@ -2005,7 +2005,7 @@
                               "title": "函館朝市早餐＋帝王蟹（稲場魚介苑）",
                               "transit": "🚶 OMO5步行約7分鐘",
                               "address": "函館朝市",
-                              "note": "飯店不含早餐，朝市吃。稲場魚介苑活帝王蟹現挑現煮，冬季8:00–14:00；整隻價格貴，兩人挑小隻或半隻，務必先問清總價再下手。吃完再去大沼。",
+                              "note": "飯店不含早餐，朝市吃。稲場魚介苑活帝王蟹現挑現煮，冬季8:00–14:00；整隻價格貴，兩人挑小隻或半隻，務必先問清總價再下手。吃完再去大沼。 推薦店家：成田商店（函館第二朝市、價格公道透明）、かにの北遊（水產商直營、烹調費含在價格裡、可一蟹三吃蒸／烤／刺身）、鈴木商店（駅二市場、免烹調費、有小隻公蟹；過去有調包紀錄，挑好先拍照、上桌比對）。行情：活公蟹約¥13,000–15,000/kg、母蟹約¥10,000–12,000/kg，兩人1.5–2kg約¥20,000–30,000；想省錢挑母蟹或小一點的公蟹。訣竅：先繞3家比每公斤價、確認烹調費免費、總價講定再交蟹、挑好的蟹拍照存證，認明門口有「函館朝市推奨店」標誌的店比較安心。",
                               "needBooking": false,
                               "bookingStatus": "pending",
                               "bookingUrl": "",
@@ -2581,6 +2581,15 @@
           if (fb9) fb9.note = '1/9早餐＋稲場魚介苑帝王蟹，冬季8:00–14:00，兩人挑小隻或半隻先問清總價。';
           if (!migrated.foodBank.some(it => it.id === 'fb-10' || String(it.name || '').includes('Lucky Pierrot'))) {
             migrated.foodBank.push({ id: 'fb-10', city: '函館', name: '小丑漢堡 Lucky Pierrot ベイエリア本店', transit: '金森倉庫旁，市電末広町站步行約3分鐘', address: '函館市末広町23-18', note: '1/8午餐，10:00–21:00，兩人分食，晚餐Genova套餐別吃太撐。', needBooking: false, bookingUrl: 'https://luckypierrot.jp/shop/bayarea/', phone: '' });
+          }
+        }
+      }
+      if (fromVersion < 25) {
+        const d8 = migrated.days.find(d => d.day === 8 || d.date === '1/9');
+        if (d8 && Array.isArray(d8.items)) {
+          const crab = d8.items.find(it => it.id === 'd8-1' || String(it.title || '').includes('函館朝市'));
+          if (crab && !String(crab.note || '').includes('成田商店')) {
+            crab.note = String(crab.note || '') + ' 推薦店家：成田商店（函館第二朝市、價格公道透明）、かにの北遊（水產商直營、烹調費含在價格裡、可一蟹三吃蒸／烤／刺身）、鈴木商店（駅二市場、免烹調費、有小隻公蟹；過去有調包紀錄，挑好先拍照、上桌比對）。行情：活公蟹約¥13,000–15,000/kg、母蟹約¥10,000–12,000/kg，兩人1.5–2kg約¥20,000–30,000；想省錢挑母蟹或小一點的公蟹。訣竅：先繞3家比每公斤價、確認烹調費免費、總價講定再交蟹、挑好的蟹拍照存證，認明門口有「函館朝市推奨店」標誌的店比較安心。';
           }
         }
       }
